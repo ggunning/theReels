@@ -1,2 +1,11 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Audio is stored as plain git files (NOT Git LFS - GitHub Pages can't serve LFS files)
+*.mp3  binary
+*.m4a  binary
+*.aac  binary
+*.ogg  binary
+*.opus binary
+*.flac binary
+*.wav  binary

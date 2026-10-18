@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Reels</title>
+  <meta name="description" content="A 1950s reel-to-reel tape player. Pick a tape from the shelf and thread it up.">
+  <meta name="theme-color" content="#2a1810">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="The Reels">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Special+Elite&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="room">
+
+    <!-- ===== The deck ===== -->
+    <section class="cabinet" aria-label="Tape deck">
+      <div class="faceplate">
+
+        <header class="nameplate">
+          <span class="brand">The Reels</span>
+          <span class="model">Model 57 &middot; High Fidelity &middot; 7&frac12; IPS</span>
+        </header>
+
+        <div class="reel-bay">
+          <svg id="deck" viewBox="0 0 400 240" role="img" aria-label="Reels">
+            <defs>
+              <radialGradient id="g-flange" cx="40%" cy="35%" r="75%">
+                <stop offset="0" stop-color="#f4f1ea"/>
+                <stop offset=".55" stop-color="#b9b6ae"/>
+                <stop offset="1" stop-color="#7d7a73"/>
+              </radialGradient>
+              <radialGradient id="g-pack" cx="50%" cy="50%" r="50%">
+                <stop offset=".6" stop-color="#3a2416"/>
+                <stop offset=".92" stop-color="#5a3a24"/>
+                <stop offset="1" stop-color="#2b190e"/>
+              </radialGradient>
+              <linearGradient id="g-chrome" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fafafa"/>
+                <stop offset=".45" stop-color="#a9a9a9"/>
+                <stop offset=".55" stop-color="#d6d6d6"/>
+                <stop offset="1" stop-color="#7a7a7a"/>
+              </linearGradient>
+            </defs>
+            <g id="tape-path" class="tape-path">
+              <line id="tape-left" />
+              <line x1="128" y1="214" x2="272" y2="214" />
+              <line id="tape-right" />
+            </g>
+            <g id="reel-left"></g>
+            <g id="reel-right"></g>
+            <!-- guide rollers + head cover -->
+            <circle cx="128" cy="219" r="6" fill="url(#g-chrome)" stroke="#555" stroke-width=".8"/>
+            <circle cx="272" cy="219" r="6" fill="url(#g-chrome)" stroke="#555" stroke-width=".8"/>
+            <rect x="160" y="206" width="80" height="28" rx="5" fill="url(#g-chrome)" stroke="#555" stroke-width=".8"/>
+            <rect x="170" y="213" width="60" height="4" rx="2" fill="#5b5b5b" opacity=".6"/>
+            <rect x="170" y="221" width="60" height="4" rx="2" fill="#5b5b5b" opacity=".6"/>
+          </svg>
+          <p id="deck-empty" class="deck-empty">No tape loaded &mdash; pick one from the shelf</p>
+        </div>
+
+        <div class="instruments">
+          <div class="vu" aria-hidden="true">
+            <svg viewBox="0 0 120 70">
+              <path d="M14 58 A52 52 0 0 1 106 58" fill="none" stroke="#3b2a12" stroke-width="1"/>
+              <path d="M80 15 A52 52 0 0 1 106 58" fill="none" stroke="#b3261e" stroke-width="3"/>
+              <g class="vu-ticks" stroke="#3b2a12" stroke-width="1"></g>
+              <text x="60" y="44" text-anchor="middle" class="vu-label">VU</text>
+              <text x="14" y="20" class="vu-small">-20</text>
+              <text x="98" y="20" class="vu-small vu-red">+3</text>
+              <line id="vu-needle" x1="60" y1="66" x2="60" y2="12" stroke="#1a1208" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="60" cy="66" r="4" fill="#1a1208"/>
+            </svg>
+          </div>
+
+          <div class="readout">
+            <div class="counter" aria-label="Tape counter">
+              <span class="drum" id="c0">0</span><span class="drum" id="c1">0</span><span class="sep">:</span><span class="drum" id="c2">0</span><span class="drum" id="c3">0</span>
+            </div>
+            <div class="now-playing">
+              <div id="np-tape" class="np-tape">&mdash;</div>
+              <div id="np-track" class="np-track">Select a tape</div>
+            </div>
+            <div class="lamp-row">
+              <span id="lamp" class="lamp" aria-hidden="true"></span>
+              <span class="lamp-label">Play</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="volume">
+          <span class="knob-label">Volume</span>
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume">
+        </div>
+
+        <nav class="keys" aria-label="Transport">
+          <button class="key" id="btn-rew"   aria-label="Rewind"><span>&#9664;&#9664;</span><small>Rew</small></button>
+          <button class="key" id="btn-play"  aria-label="Play / pause"><span>&#9654;</span><small>Play</small></button>
+          <button class="key" id="btn-stop"  aria-label="Stop"><span>&#9632;</span><small>Stop</small></button>
+          <button class="key" id="btn-ff"    aria-label="Fast forward"><span>&#9654;&#9654;</span><small>F.Fwd</small></button>
+          <button class="key key-red" id="btn-eject" aria-label="Eject"><span>&#9167;</span><small>Eject</small></button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===== Track card for the loaded tape ===== -->
+    <section id="reel-card" class="reel-card" hidden aria-label="Tracks on this tape">
+      <h2 id="rc-title">Tracks</h2>
+      <ol id="rc-tracks"></ol>
+    </section>
+
+    <!-- ===== Shelf of tapes ===== -->
+    <section class="shelf" aria-label="Tape shelf">
+      <h2 class="shelf-title">The Tape Library</h2>
+      <div id="shelf" class="shelf-row"><p class="loading">Dusting off the tapes&hellip;</p></div>
+    </section>
+
+    <footer class="footer">
+      <span id="status"></span>
+    </footer>
+  </main>
+
+  <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

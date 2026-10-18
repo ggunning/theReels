@@ -1,0 +1,41 @@
+{
+  "generated": "2026-10-18T21:28:16.434Z",
+  "repo": "ggunning/theReels",
+  "branch": "main",
+  "pagesUrl": "https://ggunning.github.io/theReels/",
+  "tapes": [
+    {
+      "id": "tape-01-midnight-sessions",
+      "title": "Midnight Sessions",
+      "artist": "Various Artists",
+      "year": "1957",
+      "color": "#8b2e24",
+      "notes": "Late night recordings. Drop audio files in this folder.",
+      "folder": "tapes/tape-01-midnight-sessions",
+      "githubUrl": "https://github.com/ggunning/theReels/tree/main/tapes/tape-01-midnight-sessions",
+      "tracks": []
+    },
+    {
+      "id": "tape-02-sunday-drive",
+      "title": "Sunday Drive",
+      "artist": "Various Artists",
+      "year": "1958",
+      "color": "#2f6b6a",
+      "notes": "Songs for the open road.",
+      "folder": "tapes/tape-02-sunday-drive",
+      "githubUrl": "https://github.com/ggunning/theReels/tree/main/tapes/tape-02-sunday-drive",
+      "tracks": []
+    },
+    {
+      "id": "tape-03-lounge-favourites",
+      "title": "Lounge Favourites",
+      "artist": "Various Artists",
+      "year": "1959",
+      "color": "#c08a2b",
+      "notes": "Cocktail hour classics.",
+      "folder": "tapes/tape-03-lounge-favourites",
+      "githubUrl": "https://github.com/ggunning/theReels/tree/main/tapes/tape-03-lounge-favourites",
+      "tracks": []
+    }
+  ]
+}
