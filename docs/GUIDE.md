@@ -12,7 +12,7 @@ see the [front page](../README.md).
 
 ## Addresses
 
-The site isn't published yet. Once it is, add these to its address:
+Add these to the site's address, `https://ggunning.github.io/theReels/`:
 
 | Ending | Opens |
 |---|---|
@@ -23,11 +23,15 @@ The site isn't published yet. Once it is, add these to its address:
 
 ## Hosting
 
-The player is a plain static site (HTML/CSS/JS, no server code). The repo is
-private, so the site is meant for **Cloudflare Pages**, whose free plan can
-publish from a private repo.
+The player is a plain static site (HTML/CSS/JS, no server code).
 
-One-time setup, in the Cloudflare dashboard under **Workers & Pages → Create
+**GitHub Pages** publishes it on every push to `main`, through
+`.github/workflows/pages.yml`. One-time setup: **Settings → Pages → Source →
+GitHub Actions**. On GitHub's free plan the repo has to be public for this. A
+public repo shows everything in it, including the lyrics of every song and the
+files of earlier versions.
+
+**Cloudflare Pages** can publish from a private repo for free. One-time setup, in the Cloudflare dashboard under **Workers & Pages → Create
 application → Pages → Import an existing Git repository**:
 
 | Setting | Value |
@@ -42,15 +46,11 @@ After that every push to `main` publishes the site.
 
 - `dist/` holds only what the public site needs. Songs that Hifireels doesn't mark
   as `free` are left out (see [Hifireels folders](#hifireels-folders)).
-- **The site itself is public.** The private repo only hides the code and its
-  history. Anyone with the address can play and download the songs, and
+- **The site itself is public.** Anyone with the address can play and download the songs, and
   `tapes/inventory.json` lists them all.
 - Files can be **25 MB at most**, about 25 minutes at 1 MB per minute. The
   inventory script warns above that. GitHub refuses files over 100 MB.
 - Commit audio as normal files, not with Git LFS.
-
-GitHub Pages also works if the repo is public or the account has GitHub Pro:
-start the workflow in `.github/workflows/pages.yml` from the **Actions** tab.
 
 ## Songs play from the device
 
