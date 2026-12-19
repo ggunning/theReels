@@ -1,0 +1,235 @@
+# The Reels: guide
+
+How to add music, make special links and put the player online. For what it is,
+see the [front page](../README.md).
+
+- [Addresses](#addresses)
+- [Hosting](#hosting)
+- [Songs play from the device](#songs-play-from-the-device)
+- [Adding music](#adding-music), [Hifireels folders](#hifireels-folders), [special shelves](#special-shelves)
+- [Running locally](#running-locally)
+- [Project layout](#project-layout)
+
+## Addresses
+
+The site isn't published yet. Once it is, add these to its address:
+
+| Ending | Opens |
+|---|---|
+| `?tape=tape-06-reel-to-reel-in-the-years` | a single tape, by folder name |
+| `?shelf=tomwatson` | the Tom Watson shelf |
+| `?shelf=bond` | the Bond shelf |
+| `?shelf=everything` | every tape |
+
+## Hosting
+
+The player is a plain static site (HTML/CSS/JS, no server code). The repo is
+private, so the site is meant for **Cloudflare Pages**, whose free plan can
+publish from a private repo.
+
+One-time setup, in the Cloudflare dashboard under **Workers & Pages → Create
+application → Pages → Import an existing Git repository**:
+
+| Setting | Value |
+|---|---|
+| Repository | `theReels` |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+
+After that every push to `main` publishes the site.
+
+- `dist/` holds only what the public site needs. Songs that Hifireels doesn't mark
+  as `free` are left out (see [Hifireels folders](#hifireels-folders)).
+- **The site itself is public.** The private repo only hides the code and its
+  history. Anyone with the address can play and download the songs, and
+  `tapes/inventory.json` lists them all.
+- Files can be **25 MB at most**, about 25 minutes at 1 MB per minute. The
+  inventory script warns above that. GitHub refuses files over 100 MB.
+- Commit audio as normal files, not with Git LFS.
+
+GitHub Pages also works if the repo is public or the account has GitHub Pro:
+start the workflow in `.github/workflows/pages.yml` from the **Actions** tab.
+
+## Songs play from the device
+
+Songs are downloaded whole and played from the local copy. iPhones only stream
+from servers that can send part of a file, which Cloudflare Pages doesn't do.
+
+- The current song and the next one are downloaded automatically and saved.
+- **Keep this tape on my phone**, under the track list, saves the whole tape for
+  use without a connection. Press it again later to remove the songs.
+- A song is only downloaded again when its file changes: the inventory holds a
+  fingerprint (`hash`) of each one.
+- If a download fails, the player streams the song instead.
+- `sw.js` keeps a copy of the site itself so it opens offline. It always tries
+  the network first, so updates show up straight away.
+- Phones can clear saved songs when space is low or the site hasn't been used for
+  a while. They are then downloaded again.
+- Saving needs https or `localhost`. Over plain http, such as opening
+  `http://192.168.x.x:8080` on a phone, songs are only held in memory.
+
+---
+
+## Adding music
+
+1. Put the audio files in a tape folder, e.g. `tapes/tape-01-midnight-sessions/`.
+   - Formats: `.mp3` (best everywhere), `.m4a`/`.aac`, `.ogg`/`.opus`, `.flac`, `.wav`.
+     Use compressed MP3 or M4A. WAV and FLAC are large, and iPhones won't play OGG or Opus.
+   - Track order follows the filenames, so number them:
+     `01 - Blue Moon.mp3`, `02 - Tailfins.mp3` …
+   - The title is taken from the filename without the number
+     (`03_Dance_at_the_Diner.mp3` → "Dance at the Diner").
+2. Run `npm run inventory` (or `node scripts/build-inventory.mjs`) to rebuild
+   `tapes/inventory.json`. Cloudflare also does this on every push, so
+   this step only matters for local preview.
+3. Commit and push.
+
+### Hifireels folders
+
+A folder exported by Hifireels goes into a tape folder as it is, named
+`exchange`:
+
+```
+tapes/tape-06-reel-to-reel-in-the-years/
+  tape.json            yours: colour, title, hidden ...
+  exchange/            from Hifireels, replace it as a whole
+    tracks.json
+    audio/
+    lyrics/
+```
+
+Then run `npm run inventory`. Order, titles, facts and lyrics come from
+`tracks.json`. The tape is named after the collection unless `tape.json` has a
+`title`.
+
+**Rights:** on this computer every song plays with its lyrics. `npm run build`,
+which makes the public site, leaves out songs marked `protected` or `unknown`
+and lists them. To publish those recordings too, put `"publishAll": true` in
+`tape.json`. Their lyrics stay out either way.
+
+### A new tape
+
+Make a new folder under `tapes/`. Each folder is one tape box on the shelf.
+Add a `tape.json` to set what's printed on the box (all fields are optional):
+
+```json
+{
+  "title": "Midnight Sessions",
+  "artist": "Various Artists",
+  "year": "1957",
+  "color": "#8b2e24",
+  "notes": "Late night recordings.",
+  "tracks": [
+    { "file": "02 - Tailfins.mp3", "title": "Chrome & Tailfins" }
+  ]
+}
+```
+
+`tracks` is only needed to rename a track or force an order. Listed tracks
+play first in that order and the rest follow by filename.
+
+### Song facts and lyrics (from Hifireels)
+
+Songs in a Hifireels folder have these already. For a loose audio file, put the
+song's `.json` file from Hifireels next to its audio file, with the same
+name:
+
+```
+04 - Danny Boy.mp3
+04 - Danny Boy.json     facts and lyrics, read by the player
+04 - Danny Boy.lrc      for other music players, not used here
+```
+
+The player then shows a card under the deck with the song's title, when and by
+whom it was written, its famous version and who sings it here. If the file has
+lyrics there's also a **Show lyrics** button. Lyrics are off until someone turns
+them on, and the choice is remembered on that device.
+
+- The line being sung is highlighted. Single words are only highlighted in lines
+  marked `"sure": "good"` whose words match the text of the line.
+- Tap a line to jump to it. After scrolling by hand, the lyrics stay put for 4
+  seconds before following the song again.
+- Keyboard: Tab into the lyrics, up/down arrows to move, Enter or Space to jump.
+- Lyrics without times are shown as plain text.
+- A missing or broken file never stops the song. The inventory script warns
+  about broken ones.
+
+### Special shelves
+
+`tapes/shelves.json` defines the `?shelf=<name>` links:
+
+```json
+{
+  "bond": { "title": "Bond", "tapes": ["tape-05-bond"] },
+  "everything": { "title": "Everything", "tapes": "all" }
+}
+```
+
+- The name goes in the link: lowercase letters, numbers and dashes only.
+- `title` is the heading above the shelf. `tapes` lists tape folders in the
+  order to show them, or is `"all"` for every tape, hidden ones included.
+- A tape can be on several shelves.
+- To keep a tape off the main library, add `"hidden": true` to its `tape.json`.
+- Add `&tape=<folder-name>` to open a shelf with that tape already loaded.
+- The inventory script checks this file and writes `manifests/<name>.webmanifest`
+  for each shelf, so "Add to Home Screen" reopens the same shelf.
+
+Shelves are **not private**. Anyone who looks in a public repo can find every
+shelf and song.
+
+### What's in the inventory
+
+`scripts/build-inventory.mjs` scans `tapes/*/` and writes
+`tapes/inventory.json`. Each track gets:
+
+- `url`: relative path the player downloads or streams from
+- `rawUrl`: `https://raw.githubusercontent.com/ggunning/theReels/main/tapes/...`
+- `githubUrl`: the file's page on github.com
+- `size`: file size in bytes
+- `hash`: fingerprint of the file's contents
+- `duration`: length in seconds, if the song's Hifireels file gives it
+- `infoUrl`, `infoRawUrl`: the song's Hifireels JSON file, if it has one
+
+If `inventory.json` is ever missing, the player falls back to listing
+`tapes/` live through the GitHub API (repo set in `js/config.js`).
+
+---
+
+## Running locally
+
+```sh
+npm start              # rebuild inventory + serve on http://localhost:8080
+```
+
+The server prints a network address too (`http://192.168.x.x:8080`), so you
+can open it on your phone over the same Wi-Fi.
+
+## On the phone
+
+- Open the link and use **Share → Add to Home Screen** (iOS) or **Install app**
+  (Android). It then opens full-screen like an app.
+- Lock-screen and headphone controls work (play/pause/next/previous).
+- Controls: **Play** toggles play/pause, **Stop**, **Rew / F.Fwd** wind through
+  the tape at speed (press again to release), **Eject** puts the tape back on
+  the shelf. Tap a track on the card to jump to it.
+
+## Project layout
+
+```
+index.html               the deck
+css/style.css            1950s styling (walnut, cream enamel, chrome)
+js/config.js             repo name, audio source
+js/app.js                player, reels animation, VU meter, inventory loading
+js/lyrics.js             song facts and lyrics card
+js/downloads.js          downloads and saves songs
+sw.js                    opens the player offline
+tapes/<tape>/            one folder per tape: audio files + optional tape.json
+tapes/shelves.json       special shelves for ?shelf=<name> links
+manifests/               generated home-screen manifest for each shelf
+tapes/inventory.json     generated list of tapes and track URLs
+scripts/build-inventory.mjs
+scripts/serve.mjs        local preview server
+.github/workflows/pages.yml
+```

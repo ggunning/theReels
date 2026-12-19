@@ -272,7 +272,7 @@ async function buildShelves(tapes, problems) {
 async function main() {
   // Publishing the project folder itself would put every song and lyric online.
   if (process.env.CF_PAGES && !DIST) {
-    throw new Error('Set the Cloudflare build command to "npm run build" and the output directory to "dist" (see README, Hosting).');
+    throw new Error('Set the Cloudflare build command to "npm run build" and the output directory to "dist" (see docs/GUIDE.md, Hosting).');
   }
   if (DIST) {
     await rm(OUT, { recursive: true, force: true });
