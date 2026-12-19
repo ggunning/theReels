@@ -111,6 +111,16 @@
       </div>
     </section>
 
+    <!-- ===== Facts and lyrics for the current song ===== -->
+    <section id="song-card" class="song-card" hidden aria-labelledby="song-title">
+      <h2 id="song-title">About this song</h2>
+      <dl id="song-facts"></dl>
+      <button id="btn-lyrics" class="lyrics-toggle" type="button" aria-controls="lyrics" hidden>Show lyrics</button>
+      <div id="lyrics" class="lyrics" role="group" aria-label="Lyrics" hidden>
+        <ol id="lyrics-lines" role="list"></ol>
+      </div>
+    </section>
+
     <!-- ===== Track card for the loaded tape ===== -->
     <section id="reel-card" class="reel-card" hidden aria-label="Tracks on this tape">
       <h2 id="rc-title">Tracks</h2>
@@ -130,6 +140,7 @@
 
   <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
   <script src="js/config.js"></script>
+  <script src="js/lyrics.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

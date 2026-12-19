@@ -8,6 +8,9 @@
 // track titles/order. Audio files are picked up automatically and sorted by
 // filename, so prefix them "01 - ", "02 - " ... to control the order.
 //
+// A song file from Hifireels (same name as the audio file, but .json) is linked
+// to its track, for the facts and lyrics in the player.
+//
 // Also checks tapes/shelves.json (the ?shelf=<name> links) and writes one
 // manifests/<name>.webmanifest per shelf, so a shelf added to a phone's home
 // screen opens on that shelf.
@@ -87,7 +90,13 @@ async function buildTape(folder, info, problems) {
   const meta = (await readJson(path.join(dir, 'tape.json'))) || {};
   const overrides = new Map((meta.tracks || []).map((t, i) => [t.file, { ...t, order: i }]));
 
-  const files = (await readdir(dir))
+  const names = await readdir(dir);
+  const baseName = f => path.basename(f, path.extname(f)).toLowerCase();
+  const songFiles = new Map(names
+    .filter(f => path.extname(f).toLowerCase() === '.json' && f !== 'tape.json')
+    .map(f => [baseName(f), f]));
+
+  const files = names
     .filter(f => AUDIO_EXT.has(path.extname(f).toLowerCase()))
     .sort(naturalSort);
 
@@ -98,6 +107,15 @@ async function buildTape(folder, info, problems) {
     if (size > MAX_BYTES) problems.errors.push(`${rel} is ${(size / 1048576).toFixed(1)} MB - GitHub will reject it (100 MB max).`);
     else if (size > WARN_BYTES) problems.warnings.push(`${rel} is ${(size / 1048576).toFixed(1)} MB - over the 50 MB limit, re-encode it smaller.`);
 
+    // a bad song file only costs the facts and lyrics, so warn and carry on
+    const songFile = songFiles.get(baseName(file));
+    if (songFile) {
+      try {
+        const song = await readJson(path.join(dir, songFile));
+        if (song?.format !== 'hifireels-song') problems.warnings.push(`tapes/${folder}/${songFile} is not a hifireels-song file - no facts or lyrics for this song.`);
+      } catch (err) { problems.warnings.push(`${err.message} - no facts or lyrics for this song.`); }
+    }
+
     const o = overrides.get(file) || {};
     const relUrl = urlPath('tapes', folder, file);
     tracks.push({
@@ -107,6 +125,10 @@ async function buildTape(folder, info, problems) {
       url: relUrl,                       // relative - served by GitHub Pages
       rawUrl: info.rawBase + relUrl,     // direct from the repo
       githubUrl: info.blobBase + relUrl, // page on github.com
+      ...(songFile && {                  // facts and lyrics
+        infoUrl: urlPath('tapes', folder, songFile),
+        infoRawUrl: info.rawBase + urlPath('tapes', folder, songFile),
+      }),
       _order: o.order ?? Infinity,
     });
   }

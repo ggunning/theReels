@@ -360,6 +360,81 @@ button { font: inherit; color: inherit; }
 .reel-card li.current button span:first-child::before { content: "\25B6\00a0"; font-size: .7em; }
 .reel-card .blank { margin: 0; color: #8a6f45; font-size: .85rem; }
 
+/* ---------- Song facts + lyrics ---------- */
+
+.song-card {
+  margin: 22px 6px 0;
+  padding: 16px 18px;
+  background: #fbf6e6;
+  border-radius: 2px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.5);
+}
+.song-card [hidden] { display: none; }
+.song-card h2 { margin: 0; font-size: 1.15rem; font-weight: normal; }
+.song-card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 10px 0 0;
+  font-size: .85rem;
+  line-height: 1.35;
+}
+.song-card dt { color: #75592f; }
+.song-card dd { margin: 0; overflow-wrap: anywhere; }
+
+.lyrics-toggle {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 18px;
+  border: 1px solid #8a2a20;
+  border-radius: 4px;
+  background: none;
+  color: #8a2a20;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.song-card :focus-visible { outline: 3px solid var(--enamel); outline-offset: 2px; }
+
+.lyrics {
+  position: relative; /* line offsets are measured from here */
+  height: 264px;
+  margin-top: 12px;
+  overflow-y: auto;
+  border-top: 2px solid #c9564a;
+  -webkit-overflow-scrolling: touch;
+}
+.lyrics ol { margin: 0; padding: 6px 0; list-style: none; }
+/* room to bring the last lines up to the reading position */
+.lyrics.timed ol { padding-bottom: 160px; }
+.lyrics button, .lyrics .plain {
+  display: block;
+  width: 100%;
+  padding: 9px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.lyrics button { min-height: 44px; cursor: pointer; touch-action: manipulation; }
+.lyrics button:focus-visible { outline-offset: -3px; }
+.lyrics .spoken { font-style: italic; }
+.lyrics .spoken button, .lyrics .spoken .plain { padding-left: 22px; }
+.lyrics .current button { background: var(--amber); }
+.lyrics .current.by-word button { background: #f6e8c4; }
+.lyrics .word { border-radius: 3px; }
+.lyrics .word.sung { background: #8a2a20; color: #fff; box-shadow: 0 0 0 2px #8a2a20; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ---------- Shelf ---------- */
 
 .shelf { margin-top: 28px; }

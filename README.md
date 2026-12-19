@@ -87,6 +87,31 @@ Add a `tape.json` to set what's printed on the box (all fields are optional):
 `tracks` is only needed to rename a track or force an order. Listed tracks
 play first in that order and the rest follow by filename.
 
+### Song facts and lyrics (from Hifireels)
+
+Put a song's `.json` file from Hifireels next to its audio file, with the same
+name:
+
+```
+04 - Danny Boy.mp3
+04 - Danny Boy.json     facts and lyrics, read by the player
+04 - Danny Boy.lrc      for other music players, not used here
+```
+
+The player then shows a card under the deck with the song's title, when and by
+whom it was written, its famous version and who sings it here. If the file has
+lyrics there's also a **Show lyrics** button. Lyrics are off until someone turns
+them on, and the choice is remembered on that device.
+
+- The line being sung is highlighted. Single words are only highlighted in lines
+  marked `"sure": "good"` whose words match the text of the line.
+- Tap a line to jump to it. After scrolling by hand, the lyrics stay put for 4
+  seconds before following the song again.
+- Keyboard: Tab into the lyrics, up/down arrows to move, Enter or Space to jump.
+- Lyrics without times are shown as plain text.
+- A missing or broken file never stops the song. The inventory script warns
+  about broken ones.
+
 ### Special shelves
 
 `tapes/shelves.json` defines the `?shelf=<name>` links:
@@ -119,6 +144,7 @@ shelf and song.
 - `rawUrl`: `https://raw.githubusercontent.com/ggunning/theReels/main/tapes/...`
 - `githubUrl`: the file's page on github.com
 - `size`: file size in bytes
+- `infoUrl`, `infoRawUrl`: the song's Hifireels JSON file, if it has one
 
 If `inventory.json` is ever missing, the player falls back to listing
 `tapes/` live through the GitHub API (repo set in `js/config.js`).
@@ -150,6 +176,7 @@ index.html               the deck
 css/style.css            1950s styling (walnut, cream enamel, chrome)
 js/config.js             repo name, audio source
 js/app.js                player, reels animation, VU meter, inventory loading
+js/lyrics.js             song facts and lyrics card
 tapes/<tape>/            one folder per tape: audio files + optional tape.json
 tapes/shelves.json       special shelves for ?shelf=<name> links
 manifests/               generated home-screen manifest for each shelf

@@ -9,6 +9,7 @@
   const $ = id => document.getElementById(id);
   const audio = $('audio');
   const cabinet = document.querySelector('.cabinet');
+  const songCard = window.ReelsSongCard; // facts and lyrics, js/lyrics.js
 
   const state = {
     tapes: [],           // the tapes on the shelf being shown
@@ -67,16 +68,20 @@
       const metaItem = items.find(i => i.name === 'tape.json');
       const meta = metaItem ? await fetch(metaItem.download_url).then(r => r.json()).catch(() => ({})) : {};
       const names = new Map((meta.tracks || []).map(t => [t.file, t.title]));
+      const songFiles = new Map(items.filter(i => /\.json$/i.test(i.name) && i !== metaItem)
+        .map(i => [i.name.replace(/\.json$/i, '').toLowerCase(), i]));
       const tracks = items
         .filter(i => i.type === 'file' && AUDIO_EXT.test(i.name))
         .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
-        .map(i => ({
+        .map(i => [i, songFiles.get(i.name.replace(AUDIO_EXT, '').toLowerCase())])
+        .map(([i, song]) => ({
           title: names.get(i.name) || i.name.replace(AUDIO_EXT, '').replace(/^\s*\d{1,3}\s*[-._)\s]\s*/, '').replace(/_+/g, ' '),
           file: i.name,
           size: i.size,
           url: i.path.split('/').map(encodeURIComponent).join('/'),
           rawUrl: i.download_url,
           githubUrl: i.html_url,
+          ...(song && { infoUrl: song.path.split('/').map(encodeURIComponent).join('/'), infoRawUrl: song.download_url }),
         }));
       return {
         id: f.name,
@@ -94,6 +99,7 @@
   }
 
   const trackUrl = t => (CFG.audioSource === 'raw' && t.rawUrl ? t.rawUrl : t.url);
+  const infoUrl = t => (CFG.audioSource === 'raw' && t.infoRawUrl ? t.infoRawUrl : t.infoUrl);
 
   // =====================================================================
   // Special shelves (?shelf=<name>, defined in tapes/shelves.json)
@@ -201,6 +207,7 @@
     } else {
       audio.removeAttribute('src');
       audio.load();
+      songCard?.clear();
       $('np-track').textContent = 'Blank tape';
       status(`This tape is blank — add audio files to ${tape.folder}/`);
     }
@@ -213,6 +220,7 @@
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
+    songCard?.clear();
     state.tape = null;
     setMode('stop');
     cabinet.classList.add('no-tape');
@@ -234,6 +242,7 @@
     state.index = i;
     const t = tape.tracks[i];
     audio.src = trackUrl(t);
+    songCard?.load(infoUrl(t)); // not awaited: the song plays with or without it
     $('np-track').textContent = `${i + 1}. ${t.title}`;
     highlightTrack();
     updateMediaSession();
@@ -364,6 +373,22 @@
     if (dir < 0 && audio.currentTime > 3) { audio.currentTime = 0; return; }
     if (i >= 0 && i < state.tape.tracks.length) setTrack(i, state.mode === 'play');
   }
+
+  // Jump within the current track, playing or not.
+  function seekTo(seconds) {
+    stopWinding();
+    const src = audio.src;
+    const go = () => {
+      if (audio.src !== src) return; // another track was loaded meanwhile
+      audio.currentTime = seconds;
+      updateCounter();
+      updatePositionState();
+    };
+    if (audio.readyState >= 1) go();
+    else audio.addEventListener('loadedmetadata', go, { once: true });
+  }
+
+  songCard?.init({ audio, seek: seekTo, mode: () => state.mode });
 
   audio.addEventListener('ended', () => {
     if (state.tape && state.index < state.tape.tracks.length - 1) setTrack(state.index + 1, true);
@@ -550,6 +575,7 @@
     tr.setAttribute('x1', ROLLER_R[0]); tr.setAttribute('y1', ROLLER_R[1]); tr.setAttribute('x2', rx); tr.setAttribute('y2', ry);
 
     updateVu(dt);
+    songCard?.tick();
     requestAnimationFrame(frame);
   }
 
