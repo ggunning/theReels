@@ -1,21 +1,26 @@
 #!/usr/bin/env node
 // Scans tapes/<tape-folder>/ for audio files and writes tapes/inventory.json.
 //
-//   node scripts/build-inventory.mjs
+//   node scripts/build-inventory.mjs          for use on this computer
+//   node scripts/build-inventory.mjs --dist   writes the public site to dist/
+//
+// The public site leaves out songs that Hifireels doesn't mark as "free". Put
+// "publishAll": true in a tape's tape.json to publish those recordings as well;
+// their lyrics are left out either way.
 //
 // Each sub-folder of tapes/ is one tape. An optional tape.json in the folder
 // sets the box details (title, artist, year, color, notes) and can override
 // track titles/order. Audio files are picked up automatically and sorted by
 // filename, so prefix them "01 - ", "02 - " ... to control the order.
 //
-// A song file from Hifireels (same name as the audio file, but .json) is linked
-// to its track, for the facts and lyrics in the player.
+// A tape folder can also hold a folder exported by Hifireels, as "exchange/".
+// Its tracks.json then gives the songs, and the files with facts and lyrics.
 //
 // Also checks tapes/shelves.json (the ?shelf=<name> links) and writes one
 // manifests/<name>.webmanifest per shelf, so a shelf added to a phone's home
 // screen opens on that shelf.
 
-import { mkdir, readdir, readFile, rm, writeFile, stat } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile, stat } from 'node:fs/promises';
 import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -23,10 +28,13 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TAPES_DIR = path.join(ROOT, 'tapes');
-const OUT_FILE = path.join(TAPES_DIR, 'inventory.json');
+const DIST = process.argv.includes('--dist');
+const OUT = DIST ? path.join(ROOT, 'dist') : ROOT;
+const OUT_FILE = path.join(OUT, 'tapes', 'inventory.json');
+const SITE_FILES = ['index.html', 'icon.svg', 'manifest.webmanifest', 'sw.js', 'css', 'js', 'tapes/shelves.json'];
 const SHELVES_FILE = path.join(TAPES_DIR, 'shelves.json');
 const MANIFEST_FILE = path.join(ROOT, 'manifest.webmanifest');
-const MANIFESTS_DIR = path.join(ROOT, 'manifests');
+const MANIFESTS_DIR = path.join(OUT, 'manifests');
 
 const AUDIO_EXT = new Set(['.mp3', '.m4a', '.aac', '.ogg', '.oga', '.opus', '.webm', '.flac', '.wav']);
 const WARN_BYTES = 25 * 1024 * 1024;   // Cloudflare Pages won't publish files over this
@@ -86,65 +94,132 @@ async function readJson(file) {
   }
 }
 
-async function buildTape(folder, info, problems) {
-  const dir = path.join(TAPES_DIR, folder);
-  const meta = (await readJson(path.join(dir, 'tape.json'))) || {};
-  const overrides = new Map((meta.tracks || []).map((t, i) => [t.file, { ...t, order: i }]));
+async function copyInto(source, rel) {
+  const target = path.join(OUT, rel);
+  await mkdir(path.dirname(target), { recursive: true });
+  await copyFile(source, target);
+}
 
+async function writeInto(rel, data) {
+  const target = path.join(OUT, rel);
+  await mkdir(path.dirname(target), { recursive: true });
+  await writeFile(target, JSON.stringify(data));
+}
+
+// Reads a song's Hifireels file. A bad one only costs the facts and lyrics, so
+// warn and carry on.
+async function readSong(file, problems) {
+  const rel = path.relative(ROOT, file).replaceAll('\\', '/');
+  try {
+    const song = await readJson(file);
+    if (song?.format === 'hifireels-song' && !(song.version > 1)) return song;
+    problems.warnings.push(`${rel} ${song ? 'is not a hifireels-song file this version can read' : 'is missing'} - no facts or lyrics for this song.`);
+  } catch (err) { problems.warnings.push(`${err.message} - no facts or lyrics for this song.`); }
+  return null;
+}
+
+// Songs lying loose in the tape folder: "01 - Title.mp3", with an optional
+// Hifireels file of the same name.
+async function looseSongs(dir, meta, problems) {
+  const overrides = new Map((meta.tracks || []).map((t, i) => [t.file, { ...t, order: i }]));
   const names = await readdir(dir);
   const baseName = f => path.basename(f, path.extname(f)).toLowerCase();
-  const songFiles = new Map(names
+  const infoFiles = new Map(names
     .filter(f => path.extname(f).toLowerCase() === '.json' && f !== 'tape.json')
     .map(f => [baseName(f), f]));
 
-  const files = names
-    .filter(f => AUDIO_EXT.has(path.extname(f).toLowerCase()))
-    .sort(naturalSort);
-
-  const tracks = [];
-  for (const file of files) {
-    const { size } = await stat(path.join(dir, file));
-    const rel = `tapes/${folder}/${file}`;
-    if (size > MAX_BYTES) problems.errors.push(`${rel} is ${(size / 1048576).toFixed(1)} MB - GitHub will reject it (100 MB max).`);
-    else if (size > WARN_BYTES) problems.warnings.push(`${rel} is ${(size / 1048576).toFixed(1)} MB - Cloudflare Pages allows 25 MB at most, re-encode it smaller.`);
-
-    // a bad song file only costs the facts and lyrics, so warn and carry on
-    const songFile = songFiles.get(baseName(file));
-    let duration;
-    if (songFile) {
-      try {
-        const song = await readJson(path.join(dir, songFile));
-        if (song?.format !== 'hifireels-song') problems.warnings.push(`tapes/${folder}/${songFile} is not a hifireels-song file - no facts or lyrics for this song.`);
-        if (Number.isFinite(song?.duration) && song.duration > 0) duration = song.duration;
-      } catch (err) { problems.warnings.push(`${err.message} - no facts or lyrics for this song.`); }
-    }
-
+  const songs = [];
+  for (const file of names.filter(f => AUDIO_EXT.has(path.extname(f).toLowerCase()))) {
+    const info = infoFiles.get(baseName(file)) || null;
+    const song = info ? await readSong(path.join(dir, info), problems) : null;
     const o = overrides.get(file) || {};
-    const relUrl = urlPath('tapes', folder, file);
-    tracks.push({
+    songs.push({
+      file, info, song,
       title: o.title || titleFromFilename(file),
-      file,
-      size,
-      // fingerprint: tells the player when its saved copy is out of date
-      hash: createHash('sha256').update(await readFile(path.join(dir, file))).digest('hex').slice(0, 16),
-      ...(duration && { duration }),
-      url: relUrl,                       // relative - served by GitHub Pages
-      rawUrl: info.rawBase + relUrl,     // direct from the repo
-      githubUrl: info.blobBase + relUrl, // page on github.com
-      ...(songFile && {                  // facts and lyrics
-        infoUrl: urlPath('tapes', folder, songFile),
-        infoRawUrl: info.rawBase + urlPath('tapes', folder, songFile),
-      }),
-      _order: o.order ?? Infinity,
+      duration: song?.duration,
+      rights: song?.rights,
+      order: o.order ?? Infinity,
     });
   }
   // tracks listed in tape.json come first, in that order; the rest by filename
-  tracks.sort((a, b) => (a._order - b._order) || naturalSort(a.file, b.file));
-  tracks.forEach(t => delete t._order);
+  return songs.sort((a, b) => (a.order - b.order) || naturalSort(a.file, b.file));
+}
+
+// A folder exported by Hifireels, dropped in as it is: tracks.json, audio/ and
+// lyrics/. All paths come from tracks.json.
+async function exportedSongs(dir, sub, list, problems) {
+  if (list.version > 1) throw new Error(`${path.relative(ROOT, path.join(dir, sub, 'tracks.json'))} is version ${list.version}, this script only knows version 1.`);
+  const inside = p => {
+    const rel = path.posix.join(sub, String(p));
+    if (rel.startsWith('../') || path.isAbsolute(rel)) throw new Error(`tracks.json points outside its folder: ${p}`);
+    return rel;
+  };
+  const songs = [];
+  for (const t of [...list.tracks].sort((a, b) => a.number - b.number)) {
+    const file = inside(t.audio);
+    const size = (await stat(path.join(dir, file)).catch(() => null))?.size;
+    if (size === undefined) { problems.errors.push(`${path.basename(dir)}/${file} is listed in tracks.json but missing.`); continue; }
+    if (t.bytes && size !== t.bytes) problems.warnings.push(`${path.basename(dir)}/${file} is ${size} bytes, tracks.json says ${t.bytes} - copy the folder again.`);
+    const info = t.details ? inside(t.details) : null;
+    const song = info ? await readSong(path.join(dir, info), problems) : null;
+    songs.push({ file, info, song, title: t.title || titleFromFilename(file), duration: t.duration, rights: t.rights || 'unknown' });
+  }
+  return songs;
+}
+
+async function buildTape(folder, info, problems) {
+  const dir = path.join(TAPES_DIR, folder);
+  const meta = (await readJson(path.join(dir, 'tape.json'))) || {};
+
+  let list = null, sub = '';
+  for (sub of ['exchange', '']) {
+    list = await readJson(path.join(dir, sub, 'tracks.json'));
+    if (list) break;
+  }
+  if (list && list.format !== 'hifireels-exchange') throw new Error(`tapes/${folder}: tracks.json is not a hifireels-exchange file.`);
+  const songs = list ? await exportedSongs(dir, sub, list, problems) : await looseSongs(dir, meta, problems);
+
+  const tracks = [];
+  for (const s of songs) {
+    const free = !s.rights || s.rights === 'free';
+    if (DIST && !free && meta.publishAll !== true) {
+      problems.heldBack.push(`${folder}: "${s.title}" (${s.rights})`);
+      continue;
+    }
+    const full = path.join(dir, s.file);
+    const { size } = await stat(full);
+    const rel = `tapes/${folder}/${s.file}`;
+    if (size > MAX_BYTES) problems.errors.push(`${rel} is ${(size / 1048576).toFixed(1)} MB - GitHub will reject it (100 MB max).`);
+    else if (size > WARN_BYTES) problems.warnings.push(`${rel} is ${(size / 1048576).toFixed(1)} MB - Cloudflare Pages allows 25 MB at most, re-encode it smaller.`);
+
+    const relUrl = urlPath('tapes', folder, ...s.file.split('/'));
+    const infoUrl = s.song && urlPath('tapes', folder, ...s.info.split('/'));
+    tracks.push({
+      title: s.title,
+      file: s.file,
+      size,
+      // fingerprint: tells the player when its saved copy is out of date
+      hash: createHash('sha256').update(await readFile(full)).digest('hex').slice(0, 16),
+      ...(Number.isFinite(s.duration) && s.duration > 0 && { duration: s.duration }),
+      url: relUrl,                       // relative to the site
+      rawUrl: info.rawBase + relUrl,     // direct from the repo
+      githubUrl: info.blobBase + relUrl, // page on github.com
+      ...(infoUrl && {                   // facts and lyrics
+        infoUrl,
+        infoRawUrl: info.rawBase + infoUrl,
+      }),
+    });
+
+    if (DIST) {
+      await copyInto(full, rel);
+      // lyrics still under copyright never leave this computer or the repo
+      if (s.song) await writeInto(`tapes/${folder}/${s.info}`, free ? s.song : { ...s.song, lyrics: null });
+    }
+  }
 
   return {
     id: folder,
-    title: meta.title || titleFromFolder(folder),
+    title: meta.title || list?.collection || titleFromFolder(folder),
     artist: meta.artist || '',
     year: meta.year || '',
     color: meta.color || '#8b2e24',
@@ -195,11 +270,20 @@ async function buildShelves(tapes, problems) {
 }
 
 async function main() {
+  // Publishing the project folder itself would put every song and lyric online.
+  if (process.env.CF_PAGES && !DIST) {
+    throw new Error('Set the Cloudflare build command to "npm run build" and the output directory to "dist" (see README, Hosting).');
+  }
+  if (DIST) {
+    await rm(OUT, { recursive: true, force: true });
+    for (const f of SITE_FILES) await cp(path.join(ROOT, f), path.join(OUT, f), { recursive: true });
+  }
+
   const info = repoInfo();
   const entries = await readdir(TAPES_DIR, { withFileTypes: true });
   const folders = entries.filter(e => e.isDirectory() && !e.name.startsWith('.')).map(e => e.name).sort(naturalSort);
 
-  const problems = { errors: [], warnings: [] };
+  const problems = { errors: [], warnings: [], heldBack: [] };
   const tapes = [];
   for (const folder of folders) tapes.push(await buildTape(folder, info, problems));
 
@@ -216,6 +300,10 @@ async function main() {
   for (const t of tapes) console.log(`  ${t.id.padEnd(28)} ${String(t.tracks.length).padStart(3)} track(s)  "${t.title}"`);
   console.log(`Wrote ${path.relative(ROOT, OUT_FILE)} (${tapes.length} tapes)`);
   for (const name of shelves) console.log(`  shelf: ${info.pagesUrl}?shelf=${name}`);
+  if (problems.heldBack.length) {
+    console.log(`Left out of the public site, not marked as free (${problems.heldBack.length}):`);
+    problems.heldBack.forEach(s => console.log('  ' + s));
+  }
   problems.warnings.forEach(w => console.warn('WARNING: ' + w));
   problems.errors.forEach(e => console.error('ERROR: ' + e));
   if (problems.errors.length) process.exit(1);

@@ -28,10 +28,10 @@ jobs:
         with:
           node-version: 22
       - name: Build tape inventory
-        run: node scripts/build-inventory.mjs
+        run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4

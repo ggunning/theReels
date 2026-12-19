@@ -1,0 +1,613 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Pennies from Heaven",
+  "collection": "Reel to Reel in the Years",
+  "number": 10,
+  "duration": 101.0,
+  "written": {
+    "year": 1936,
+    "by": "Johnny Burke (words), Arthur Johnston (music)"
+  },
+  "famous_version": {
+    "title": "Pennies from Heaven (Decca, from the film of the same name)",
+    "singer": "Bing Crosby",
+    "year": 1936
+  },
+  "sung_by": null,
+  "rights": "protected",
+  "note": "Crosby introduced the song in the 1936 film. The sources differ on the orchestra of the hit record: Georgie Stoll (Wikipedia) or Jimmy Dorsey (jazzstandards.com).",
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "And pennies from Heaven",
+        "start": 28.84,
+        "end": 31.22,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "And",
+            "start": 28.84,
+            "end": 29.34
+          },
+          {
+            "text": "pennies",
+            "start": 29.34,
+            "end": 30.14
+          },
+          {
+            "text": "from",
+            "start": 30.18,
+            "end": 30.46
+          },
+          {
+            "text": "Heaven",
+            "start": 30.48,
+            "end": 31.22
+          }
+        ]
+      },
+      {
+        "text": "Oh, honey, don't you know",
+        "start": 31.22,
+        "end": 35.01,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Oh,",
+            "start": 31.22,
+            "end": 32.7
+          },
+          {
+            "text": "honey,",
+            "start": 32.7,
+            "end": 33.16
+          },
+          {
+            "text": "don't",
+            "start": 33.16,
+            "end": 33.6
+          },
+          {
+            "text": "you",
+            "start": 33.6,
+            "end": 33.84
+          },
+          {
+            "text": "know",
+            "start": 33.84,
+            "end": 35.01
+          }
+        ]
+      },
+      {
+        "text": "Each cloud contains",
+        "start": 35.01,
+        "end": 36.89,
+        "sure": "poor",
+        "words": [
+          {
+            "text": "Each",
+            "start": 35.01,
+            "end": 35.62
+          },
+          {
+            "text": "cloud",
+            "start": 35.62,
+            "end": 36.02
+          },
+          {
+            "text": "contains",
+            "start": 36.02,
+            "end": 36.89
+          }
+        ]
+      },
+      {
+        "text": "And pennies from Heaven",
+        "start": 36.91,
+        "end": 40.83,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "And",
+            "start": 36.91,
+            "end": 38.92
+          },
+          {
+            "text": "pennies",
+            "start": 38.92,
+            "end": 39.9
+          },
+          {
+            "text": "from",
+            "start": 39.9,
+            "end": 40.3
+          },
+          {
+            "text": "Heaven",
+            "start": 40.3,
+            "end": 40.83
+          }
+        ]
+      },
+      {
+        "text": "You'll find your fortune",
+        "start": 40.83,
+        "end": 44.9,
+        "sure": "good",
+        "words": [
+          {
+            "text": "You'll",
+            "start": 40.83,
+            "end": 43.14
+          },
+          {
+            "text": "find",
+            "start": 43.14,
+            "end": 43.74
+          },
+          {
+            "text": "your",
+            "start": 43.74,
+            "end": 44.18
+          },
+          {
+            "text": "fortune",
+            "start": 44.18,
+            "end": 44.9
+          }
+        ]
+      },
+      {
+        "text": "Falling all over town",
+        "start": 44.9,
+        "end": 49.3,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Falling",
+            "start": 44.9,
+            "end": 46.42
+          },
+          {
+            "text": "all",
+            "start": 46.42,
+            "end": 47.56
+          },
+          {
+            "text": "over",
+            "start": 47.62,
+            "end": 48.29
+          },
+          {
+            "text": "town",
+            "start": 48.3,
+            "end": 49.3
+          }
+        ]
+      },
+      {
+        "text": "Make sure that your umbrella",
+        "start": 50.45,
+        "end": 54.04,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Make",
+            "start": 50.45,
+            "end": 51.84
+          },
+          {
+            "text": "sure",
+            "start": 51.84,
+            "end": 52.6
+          },
+          {
+            "text": "that",
+            "start": 52.6,
+            "end": 53.24
+          },
+          {
+            "text": "your",
+            "start": 53.24,
+            "end": 53.66
+          },
+          {
+            "text": "umbrella",
+            "start": 53.66,
+            "end": 54.04
+          }
+        ]
+      },
+      {
+        "text": "Is upside down",
+        "start": 54.04,
+        "end": 58.39,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Is",
+            "start": 54.04,
+            "end": 56.0
+          },
+          {
+            "text": "upside",
+            "start": 56.0,
+            "end": 56.82
+          },
+          {
+            "text": "down",
+            "start": 56.82,
+            "end": 58.39
+          }
+        ]
+      },
+      {
+        "text": "Oh, trade them for a",
+        "start": 58.39,
+        "end": 62.39,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Oh,",
+            "start": 58.39,
+            "end": 59.8
+          },
+          {
+            "text": "trade",
+            "start": 59.82,
+            "end": 60.42
+          },
+          {
+            "text": "them",
+            "start": 60.42,
+            "end": 61.15
+          },
+          {
+            "text": "for",
+            "start": 61.92,
+            "end": 62.39
+          },
+          {
+            "text": "a",
+            "start": 62.46,
+            "end": 62.51
+          }
+        ]
+      },
+      {
+        "text": "Package of sunshine and flowers",
+        "start": 62.39,
+        "end": 66.15,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Package",
+            "start": 62.39,
+            "end": 62.93
+          },
+          {
+            "text": "of",
+            "start": 62.94,
+            "end": 63.39
+          },
+          {
+            "text": "sunshine",
+            "start": 63.4,
+            "end": 64.66
+          },
+          {
+            "text": "and",
+            "start": 64.66,
+            "end": 65.22
+          },
+          {
+            "text": "flowers",
+            "start": 65.22,
+            "end": 66.15
+          }
+        ]
+      },
+      {
+        "text": "When you want the things you want",
+        "start": 67.71,
+        "end": 71.36,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "When",
+            "start": 67.71,
+            "end": 68.34
+          },
+          {
+            "text": "you",
+            "start": 68.34,
+            "end": 68.92
+          },
+          {
+            "text": "want",
+            "start": 68.92,
+            "end": 69.28
+          },
+          {
+            "text": "the",
+            "start": 69.28,
+            "end": 70.22
+          },
+          {
+            "text": "things",
+            "start": 70.22,
+            "end": 70.78
+          },
+          {
+            "text": "you",
+            "start": 70.82,
+            "end": 71.02
+          },
+          {
+            "text": "want",
+            "start": 71.02,
+            "end": 71.36
+          }
+        ]
+      },
+      {
+        "text": "You must have showers",
+        "start": 71.36,
+        "end": 75.85,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "You",
+            "start": 71.36,
+            "end": 73.18
+          },
+          {
+            "text": "must",
+            "start": 73.18,
+            "end": 73.78
+          },
+          {
+            "text": "have",
+            "start": 73.78,
+            "end": 74.22
+          },
+          {
+            "text": "showers",
+            "start": 74.22,
+            "end": 75.85
+          }
+        ]
+      },
+      {
+        "text": "Oh, when you hear it thunder",
+        "start": 76.66,
+        "end": 80.89,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Oh,",
+            "start": 76.66,
+            "end": 77.57
+          },
+          {
+            "text": "when",
+            "start": 77.66,
+            "end": 78.06
+          },
+          {
+            "text": "you",
+            "start": 78.06,
+            "end": 78.62
+          },
+          {
+            "text": "hear",
+            "start": 78.62,
+            "end": 79.92
+          },
+          {
+            "text": "it",
+            "start": 79.92,
+            "end": 79.98
+          },
+          {
+            "text": "thunder",
+            "start": 79.98,
+            "end": 80.89
+          }
+        ]
+      },
+      {
+        "text": "Don't you run under a tree",
+        "start": 80.89,
+        "end": 83.12,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Don't",
+            "start": 80.89,
+            "end": 81.54
+          },
+          {
+            "text": "you",
+            "start": 81.54,
+            "end": 81.66
+          },
+          {
+            "text": "run",
+            "start": 81.66,
+            "end": 82.06
+          },
+          {
+            "text": "under",
+            "start": 82.06,
+            "end": 82.46
+          },
+          {
+            "text": "a",
+            "start": 82.46,
+            "end": 82.52
+          },
+          {
+            "text": "tree",
+            "start": 82.52,
+            "end": 83.12
+          }
+        ]
+      },
+      {
+        "text": "There'll be pennies from Heaven",
+        "start": 83.12,
+        "end": 86.85,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "There'll",
+            "start": 83.12,
+            "end": 85.1
+          },
+          {
+            "text": "be",
+            "start": 85.1,
+            "end": 85.2
+          },
+          {
+            "text": "pennies",
+            "start": 85.2,
+            "end": 85.6
+          },
+          {
+            "text": "from",
+            "start": 85.6,
+            "end": 86.08
+          },
+          {
+            "text": "Heaven",
+            "start": 86.08,
+            "end": 86.85
+          }
+        ]
+      },
+      {
+        "text": "For you, baby, and me",
+        "start": 87.09,
+        "end": 91.22,
+        "sure": "good",
+        "words": [
+          {
+            "text": "For",
+            "start": 87.09,
+            "end": 87.36
+          },
+          {
+            "text": "you,",
+            "start": 87.36,
+            "end": 87.96
+          },
+          {
+            "text": "baby,",
+            "start": 87.96,
+            "end": 89.34
+          },
+          {
+            "text": "and",
+            "start": 89.34,
+            "end": 89.72
+          },
+          {
+            "text": "me",
+            "start": 89.72,
+            "end": 91.22
+          }
+        ]
+      },
+      {
+        "text": "Trade it for a",
+        "start": 91.91,
+        "end": 94.34,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Trade",
+            "start": 91.91,
+            "end": 92.24
+          },
+          {
+            "text": "it",
+            "start": 92.28,
+            "end": 92.56
+          },
+          {
+            "text": "for",
+            "start": 92.56,
+            "end": 93.14
+          },
+          {
+            "text": "a",
+            "start": 94.06,
+            "end": 94.34
+          }
+        ]
+      },
+      {
+        "text": "Package of sunshine and flowers",
+        "start": 94.34,
+        "end": 97.77,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Package",
+            "start": 94.34,
+            "end": 94.72
+          },
+          {
+            "text": "of",
+            "start": 94.78,
+            "end": 95.99
+          },
+          {
+            "text": "sunshine",
+            "start": 96.0,
+            "end": 96.46
+          },
+          {
+            "text": "and",
+            "start": 96.46,
+            "end": 97.06
+          },
+          {
+            "text": "flowers",
+            "start": 97.06,
+            "end": 97.77
+          }
+        ]
+      },
+      {
+        "text": "Oh, baby, when",
+        "start": 99.03,
+        "end": 100.22,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Oh,",
+            "start": 99.03,
+            "end": 99.22
+          },
+          {
+            "text": "baby,",
+            "start": 99.24,
+            "end": 99.76
+          },
+          {
+            "text": "when",
+            "start": 99.76,
+            "end": 100.22
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -4,6 +4,7 @@
   "description": "A 1950s reel-to-reel tape player for the web, hosted on GitHub Pages.",
   "type": "module",
   "scripts": {
+    "build": "node scripts/build-inventory.mjs --dist",
     "inventory": "node scripts/build-inventory.mjs",
     "serve": "node scripts/serve.mjs",
     "start": "node scripts/build-inventory.mjs && node scripts/serve.mjs"

@@ -45,7 +45,7 @@ window.ReelsSongCard = (() => {
 
   function readSong(raw) {
     const data = object(raw);
-    if (data.format !== 'hifireels-song') return null;
+    if (data.format !== 'hifireels-song' || data.version > 1) return null;
     const written = object(data.written), famous = object(data.famous_version);
     return {
       title: text(data.title),

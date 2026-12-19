@@ -31,11 +31,13 @@ application → Pages → Import an existing Git repository**:
 | Repository | `theReels` |
 | Production branch | `main` |
 | Framework preset | None |
-| Build command | `node scripts/build-inventory.mjs` |
-| Build output directory | `/` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
 
 After that every push to `main` publishes the site.
 
+- `dist/` holds only what the public site needs. Songs that Hifireels doesn't mark
+  as `free` are left out (see [Hifireels folders](#hifireels-folders)).
 - **The site itself is public.** The private repo only hides the code and its
   history. Anyone with the address can play and download the songs, and
   `tapes/inventory.json` lists them all.
@@ -80,6 +82,29 @@ from servers that can send part of a file, which Cloudflare Pages doesn't do.
    this step only matters for local preview.
 3. Commit and push.
 
+### Hifireels folders
+
+A folder exported by Hifireels goes into a tape folder as it is, named
+`exchange`:
+
+```
+tapes/tape-06-reel-to-reel-in-the-years/
+  tape.json            yours: colour, title, hidden ...
+  exchange/            from Hifireels, replace it as a whole
+    tracks.json
+    audio/
+    lyrics/
+```
+
+Then run `npm run inventory`. Order, titles, facts and lyrics come from
+`tracks.json`. The tape is named after the collection unless `tape.json` has a
+`title`.
+
+**Rights:** on this computer every song plays with its lyrics. `npm run build`,
+which makes the public site, leaves out songs marked `protected` or `unknown`
+and lists them. To publish those recordings too, put `"publishAll": true` in
+`tape.json`. Their lyrics stay out either way.
+
 ### A new tape
 
 Make a new folder under `tapes/`. Each folder is one tape box on the shelf.
@@ -103,7 +128,8 @@ play first in that order and the rest follow by filename.
 
 ### Song facts and lyrics (from Hifireels)
 
-Put a song's `.json` file from Hifireels next to its audio file, with the same
+Songs in a Hifireels folder have these already. For a loose audio file, put the
+song's `.json` file from Hifireels next to its audio file, with the same
 name:
 
 ```
