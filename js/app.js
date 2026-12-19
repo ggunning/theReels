@@ -11,7 +11,7 @@
   const cabinet = document.querySelector('.cabinet');
 
   const state = {
-    tapes: [],
+    tapes: [],           // the tapes on the shelf being shown
     tape: null,
     index: 0,
     mode: 'stop',        // stop | play | pause | ff | rew
@@ -85,6 +85,7 @@
         year: meta.year || '',
         color: meta.color || '#8b2e24',
         notes: meta.notes || '',
+        hidden: meta.hidden === true,
         folder: f.path,
         githubUrl: f.html_url,
         tracks,
@@ -93,6 +94,40 @@
   }
 
   const trackUrl = t => (CFG.audioSource === 'raw' && t.rawUrl ? t.rawUrl : t.url);
+
+  // =====================================================================
+  // Special shelves (?shelf=<name>, defined in tapes/shelves.json)
+  // =====================================================================
+
+  async function loadShelves() {
+    try {
+      const res = await fetch(CFG.shelvesUrl || 'tapes/shelves.json', { cache: 'no-cache' });
+      return res.ok ? await res.json() : {};
+    } catch {
+      return {};
+    }
+  }
+
+  // Returns the tapes to show. Without a (known) shelf name that's every tape
+  // not marked "hidden" in its tape.json.
+  function openShelf(allTapes, shelves, name) {
+    const id = (name || '').trim().toLowerCase();
+    const shelf = Object.hasOwn(shelves, id) ? shelves[id] : null;
+    if (!shelf) {
+      if (id) status(`There's no shelf called "${id}", so here's the main library.`);
+      return allTapes.filter(t => !t.hidden);
+    }
+
+    const title = shelf.title || id;
+    $('shelf-title').textContent = title;
+    document.title = `${title} · The Reels`;
+    // so "Add to Home Screen" reopens this shelf rather than the main library
+    document.querySelector('link[rel="manifest"]').href = `manifests/${id}.webmanifest`;
+    document.querySelector('meta[name="apple-mobile-web-app-title"]').content = title;
+
+    if (shelf.tapes === 'all') return allTapes;
+    return (shelf.tapes || []).map(tid => allTapes.find(t => t.id === tid)).filter(Boolean);
+  }
 
   // =====================================================================
   // Shelf
@@ -588,11 +623,11 @@
   cabinet.classList.add('no-tape');
   requestAnimationFrame(frame);
 
-  loadInventory().then(tapes => {
-    state.tapes = tapes;
+  Promise.all([loadInventory(), loadShelves()]).then(([allTapes, shelves]) => {
+    const params = new URLSearchParams(location.search);
+    state.tapes = openShelf(allTapes, shelves, params.get('shelf'));
     renderShelf();
-    const wanted = new URLSearchParams(location.search).get('tape');
-    const tape = tapes.find(t => t.id === wanted);
+    const tape = allTapes.find(t => t.id === params.get('tape'));
     if (tape) loadTape(tape);
   }).catch(err => {
     $('shelf').replaceChildren(el('p', { class: 'loading' }, 'Could not reach the tape library.'));

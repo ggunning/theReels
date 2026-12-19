@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T21:28:16.434Z",
+  "generated": "2026-12-19T16:56:22.465Z",
   "repo": "ggunning/theReels",
   "branch": "main",
   "pagesUrl": "https://ggunning.github.io/theReels/",
@@ -11,6 +11,7 @@
       "year": "1957",
       "color": "#8b2e24",
       "notes": "Late night recordings. Drop audio files in this folder.",
+      "hidden": false,
       "folder": "tapes/tape-01-midnight-sessions",
       "githubUrl": "https://github.com/ggunning/theReels/tree/main/tapes/tape-01-midnight-sessions",
       "tracks": []
@@ -22,6 +23,7 @@
       "year": "1958",
       "color": "#2f6b6a",
       "notes": "Songs for the open road.",
+      "hidden": false,
       "folder": "tapes/tape-02-sunday-drive",
       "githubUrl": "https://github.com/ggunning/theReels/tree/main/tapes/tape-02-sunday-drive",
       "tracks": []
@@ -33,8 +35,33 @@
       "year": "1959",
       "color": "#c08a2b",
       "notes": "Cocktail hour classics.",
+      "hidden": false,
       "folder": "tapes/tape-03-lounge-favourites",
       "githubUrl": "https://github.com/ggunning/theReels/tree/main/tapes/tape-03-lounge-favourites",
+      "tracks": []
+    },
+    {
+      "id": "tape-04-tom-watson",
+      "title": "Tom Watson",
+      "artist": "",
+      "year": "",
+      "color": "#3f5f3a",
+      "notes": "",
+      "hidden": true,
+      "folder": "tapes/tape-04-tom-watson",
+      "githubUrl": "https://github.com/ggunning/theReels/tree/main/tapes/tape-04-tom-watson",
+      "tracks": []
+    },
+    {
+      "id": "tape-05-bond",
+      "title": "Bond",
+      "artist": "",
+      "year": "",
+      "color": "#2b3a4f",
+      "notes": "",
+      "hidden": true,
+      "folder": "tapes/tape-05-bond",
+      "githubUrl": "https://github.com/ggunning/theReels/tree/main/tapes/tape-05-bond",
       "tracks": []
     }
   ]

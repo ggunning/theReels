@@ -1,0 +1,19 @@
+{
+  "name": "Tom Watson - The Reels",
+  "short_name": "Tom Watson",
+  "description": "A 1950s reel-to-reel tape player.",
+  "start_url": "../?shelf=tomwatson",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d120c",
+  "theme_color": "#2a1810",
+  "icons": [
+    {
+      "src": "../icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -8,6 +8,12 @@ threads onto the deck and plays through the reels.
 **Share a single tape:** add `?tape=<folder-name>`, e.g.
 `https://ggunning.github.io/theReels/?tape=tape-01-midnight-sessions`
 
+**Special shelves:** each link shows its own set of tapes (see [Special shelves](#special-shelves)):
+
+- https://ggunning.github.io/theReels/?shelf=tomwatson
+- https://ggunning.github.io/theReels/?shelf=bond
+- https://ggunning.github.io/theReels/?shelf=everything
+
 ---
 
 ## Hosting log: can the whole site be served from GitHub?
@@ -81,6 +87,29 @@ Add a `tape.json` to set what's printed on the box (all fields are optional):
 `tracks` is only needed to rename a track or force an order. Listed tracks
 play first in that order and the rest follow by filename.
 
+### Special shelves
+
+`tapes/shelves.json` defines the `?shelf=<name>` links:
+
+```json
+{
+  "bond": { "title": "Bond", "tapes": ["tape-05-bond"] },
+  "everything": { "title": "Everything", "tapes": "all" }
+}
+```
+
+- The name goes in the link: lowercase letters, numbers and dashes only.
+- `title` is the heading above the shelf. `tapes` lists tape folders in the
+  order to show them, or is `"all"` for every tape, hidden ones included.
+- A tape can be on several shelves.
+- To keep a tape off the main library, add `"hidden": true` to its `tape.json`.
+- Add `&tape=<folder-name>` to open a shelf with that tape already loaded.
+- The inventory script checks this file and writes `manifests/<name>.webmanifest`
+  for each shelf, so "Add to Home Screen" reopens the same shelf.
+
+Shelves are **not private**. Anyone who looks in a public repo can find every
+shelf and song.
+
 ### What's in the inventory
 
 `scripts/build-inventory.mjs` scans `tapes/*/` and writes
@@ -122,6 +151,8 @@ css/style.css            1950s styling (walnut, cream enamel, chrome)
 js/config.js             repo name, audio source
 js/app.js                player, reels animation, VU meter, inventory loading
 tapes/<tape>/            one folder per tape: audio files + optional tape.json
+tapes/shelves.json       special shelves for ?shelf=<name> links
+manifests/               generated home-screen manifest for each shelf
 tapes/inventory.json     generated list of tapes and track URLs
 scripts/build-inventory.mjs
 scripts/serve.mjs        local preview server

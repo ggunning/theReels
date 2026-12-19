@@ -7,8 +7,12 @@
 // sets the box details (title, artist, year, color, notes) and can override
 // track titles/order. Audio files are picked up automatically and sorted by
 // filename, so prefix them "01 - ", "02 - " ... to control the order.
+//
+// Also checks tapes/shelves.json (the ?shelf=<name> links) and writes one
+// manifests/<name>.webmanifest per shelf, so a shelf added to a phone's home
+// screen opens on that shelf.
 
-import { readdir, readFile, writeFile, stat } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile, stat } from 'node:fs/promises';
 import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +20,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TAPES_DIR = path.join(ROOT, 'tapes');
 const OUT_FILE = path.join(TAPES_DIR, 'inventory.json');
+const SHELVES_FILE = path.join(TAPES_DIR, 'shelves.json');
+const MANIFEST_FILE = path.join(ROOT, 'manifest.webmanifest');
+const MANIFESTS_DIR = path.join(ROOT, 'manifests');
 
 const AUDIO_EXT = new Set(['.mp3', '.m4a', '.aac', '.ogg', '.oga', '.opus', '.webm', '.flac', '.wav']);
 const WARN_BYTES = 50 * 1024 * 1024;   // our own limit (GitHub also warns here)
@@ -114,10 +121,49 @@ async function buildTape(folder, info, problems) {
     year: meta.year || '',
     color: meta.color || '#8b2e24',
     notes: meta.notes || '',
+    hidden: meta.hidden === true,
     folder: `tapes/${folder}`,
     githubUrl: `https://github.com/${info.repo}/tree/${info.branch}/tapes/${encodeURIComponent(folder)}`,
     tracks,
   };
+}
+
+async function buildShelves(tapes, problems) {
+  const shelves = (await readJson(SHELVES_FILE)) || {};
+  const base = await readJson(MANIFEST_FILE);
+  const ids = new Set(tapes.map(t => t.id));
+
+  await rm(MANIFESTS_DIR, { recursive: true, force: true }); // drop removed shelves
+  await mkdir(MANIFESTS_DIR, { recursive: true });
+
+  const names = [];
+  for (const [name, shelf] of Object.entries(shelves)) {
+    if (!/^[a-z0-9-]+$/.test(name)) {
+      problems.errors.push(`Shelf "${name}" in tapes/shelves.json: use only lowercase letters, numbers and dashes.`);
+      continue;
+    }
+    if (shelf.tapes !== 'all') {
+      if (!Array.isArray(shelf.tapes)) {
+        problems.errors.push(`Shelf "${name}" in tapes/shelves.json: "tapes" must be a list of tape folders or "all".`);
+        continue;
+      }
+      for (const id of shelf.tapes) {
+        if (!ids.has(id)) problems.errors.push(`Shelf "${name}" in tapes/shelves.json: there is no tape folder "${id}".`);
+      }
+    }
+    const title = shelf.title || name;
+    const manifest = {
+      ...base,
+      name: `${title} - ${base.name}`,
+      short_name: title,
+      start_url: `../?shelf=${name}`,
+      scope: '../',
+      icons: base.icons.map(i => ({ ...i, src: `../${i.src}` })),
+    };
+    await writeFile(path.join(MANIFESTS_DIR, `${name}.webmanifest`), JSON.stringify(manifest, null, 2) + '\n');
+    names.push(name);
+  }
+  return names;
 }
 
 async function main() {
@@ -137,9 +183,11 @@ async function main() {
     tapes,
   };
   await writeFile(OUT_FILE, JSON.stringify(inventory, null, 2) + '\n');
+  const shelves = await buildShelves(tapes, problems);
 
   for (const t of tapes) console.log(`  ${t.id.padEnd(28)} ${String(t.tracks.length).padStart(3)} track(s)  "${t.title}"`);
   console.log(`Wrote ${path.relative(ROOT, OUT_FILE)} (${tapes.length} tapes)`);
+  for (const name of shelves) console.log(`  shelf: ${info.pagesUrl}?shelf=${name}`);
   problems.warnings.forEach(w => console.warn('WARNING: ' + w));
   problems.errors.forEach(e => console.error('ERROR: ' + e));
   if (problems.errors.length) process.exit(1);
