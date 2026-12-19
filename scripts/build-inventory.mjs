@@ -17,6 +17,7 @@
 
 import { mkdir, readdir, readFile, rm, writeFile, stat } from 'node:fs/promises';
 import { execSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,13 +29,13 @@ const MANIFEST_FILE = path.join(ROOT, 'manifest.webmanifest');
 const MANIFESTS_DIR = path.join(ROOT, 'manifests');
 
 const AUDIO_EXT = new Set(['.mp3', '.m4a', '.aac', '.ogg', '.oga', '.opus', '.webm', '.flac', '.wav']);
-const WARN_BYTES = 50 * 1024 * 1024;   // our own limit (GitHub also warns here)
+const WARN_BYTES = 25 * 1024 * 1024;   // Cloudflare Pages won't publish files over this
 const MAX_BYTES = 100 * 1024 * 1024;   // GitHub rejects pushes with files over this
 
 function repoInfo() {
   // In GitHub Actions these are provided; locally fall back to the git remote.
   let repo = process.env.GITHUB_REPOSITORY;
-  let branch = process.env.GITHUB_REF_NAME;
+  let branch = process.env.GITHUB_REF_NAME || process.env.CF_PAGES_BRANCH;
   if (!repo) {
     try {
       const remote = execSync('git config --get remote.origin.url', { cwd: ROOT }).toString().trim();
@@ -105,14 +106,16 @@ async function buildTape(folder, info, problems) {
     const { size } = await stat(path.join(dir, file));
     const rel = `tapes/${folder}/${file}`;
     if (size > MAX_BYTES) problems.errors.push(`${rel} is ${(size / 1048576).toFixed(1)} MB - GitHub will reject it (100 MB max).`);
-    else if (size > WARN_BYTES) problems.warnings.push(`${rel} is ${(size / 1048576).toFixed(1)} MB - over the 50 MB limit, re-encode it smaller.`);
+    else if (size > WARN_BYTES) problems.warnings.push(`${rel} is ${(size / 1048576).toFixed(1)} MB - Cloudflare Pages allows 25 MB at most, re-encode it smaller.`);
 
     // a bad song file only costs the facts and lyrics, so warn and carry on
     const songFile = songFiles.get(baseName(file));
+    let duration;
     if (songFile) {
       try {
         const song = await readJson(path.join(dir, songFile));
         if (song?.format !== 'hifireels-song') problems.warnings.push(`tapes/${folder}/${songFile} is not a hifireels-song file - no facts or lyrics for this song.`);
+        if (Number.isFinite(song?.duration) && song.duration > 0) duration = song.duration;
       } catch (err) { problems.warnings.push(`${err.message} - no facts or lyrics for this song.`); }
     }
 
@@ -122,6 +125,9 @@ async function buildTape(folder, info, problems) {
       title: o.title || titleFromFilename(file),
       file,
       size,
+      // fingerprint: tells the player when its saved copy is out of date
+      hash: createHash('sha256').update(await readFile(path.join(dir, file))).digest('hex').slice(0, 16),
+      ...(duration && { duration }),
       url: relUrl,                       // relative - served by GitHub Pages
       rawUrl: info.rawBase + relUrl,     // direct from the repo
       githubUrl: info.blobBase + relUrl, // page on github.com

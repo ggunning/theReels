@@ -4,7 +4,8 @@ A 1950s reel-to-reel tape player that runs in the browser, built for phones.
 Visitors pick a tape box off the shelf (each box label lists its tracks), it
 threads onto the deck and plays through the reels.
 
-**Live site:** https://ggunning.github.io/theReels/
+**Live site:** not published yet (see [Hosting](#hosting)). The addresses below change to
+the Cloudflare one once it is.
 **Share a single tape:** add `?tape=<folder-name>`, e.g.
 `https://ggunning.github.io/theReels/?tape=tape-01-midnight-sessions`
 
@@ -16,39 +17,52 @@ threads onto the deck and plays through the reels.
 
 ---
 
-## Hosting log: can the whole site be served from GitHub?
+## Hosting
 
-**Yes.** The player is a plain static site (HTML/CSS/JS, no server code), and
-the audio files are static files, so **GitHub Pages** serves both the site and
-the music from this repo for free.
+The player is a plain static site (HTML/CSS/JS, no server code). The repo is
+private, so the site is meant for **Cloudflare Pages**, whose free plan can
+publish from a private repo.
 
-How it's set up:
+One-time setup, in the Cloudflare dashboard under **Workers & Pages → Create
+application → Pages → Import an existing Git repository**:
 
-- `.github/workflows/pages.yml` runs on every push to `main`. It rebuilds
-  `tapes/inventory.json` from the `tapes/` folder and publishes the repo to
-  GitHub Pages.
-- **One-time setup:** on GitHub go to **Settings → Pages → Build and deployment
-  → Source** and choose **GitHub Actions**. After that, every push deploys
-  automatically (watch it in the **Actions** tab).
-- Audio is streamed from the same site (`audioSource: 'pages'` in
-  `js/config.js`). Setting it to `'raw'` streams from
-  `raw.githubusercontent.com` instead, but Pages is the better option because
-  it's served from a CDN.
+| Setting | Value |
+|---|---|
+| Repository | `theReels` |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | `node scripts/build-inventory.mjs` |
+| Build output directory | `/` |
 
-GitHub limits to keep in mind:
+After that every push to `main` publishes the site.
 
-| Limit | Value | What it means for us |
-|---|---|---|
-| Single file | warning over 50 MB, **rejected over 100 MB** | Keep every song under 50 MB. A 128–192 kbps MP3 is about 1–1.5 MB per minute. The inventory script warns over 50 MB and fails over 100 MB. |
-| Published Pages site | **1 GB max** | Room for roughly 150–250 songs at typical MP3 sizes. |
-| Pages bandwidth | ~100 GB/month (soft limit) | Around 15,000–20,000 full song plays a month. Fine for sharing with friends. |
-| Repo size | under 1 GB recommended | Same ballpark as the Pages limit. |
-| Git LFS | **not supported by Pages** | Commit audio as normal files. LFS files get served as text pointers and won't play. |
-| Private repo | Pages on a private repo needs a paid plan | On the free plan the repo must be public, so the songs are publicly downloadable. |
+- **The site itself is public.** The private repo only hides the code and its
+  history. Anyone with the address can play and download the songs, and
+  `tapes/inventory.json` lists them all.
+- Files can be **25 MB at most**, about 25 minutes at 1 MB per minute. The
+  inventory script warns above that. GitHub refuses files over 100 MB.
+- Commit audio as normal files, not with Git LFS.
 
-If the library outgrows these limits, the player code doesn't change. Only
-the track URLs do, and they could point at Cloudflare R2, Backblaze B2 or
-similar storage.
+GitHub Pages also works if the repo is public or the account has GitHub Pro:
+start the workflow in `.github/workflows/pages.yml` from the **Actions** tab.
+
+## Songs play from the device
+
+Songs are downloaded whole and played from the local copy. iPhones only stream
+from servers that can send part of a file, which Cloudflare Pages doesn't do.
+
+- The current song and the next one are downloaded automatically and saved.
+- **Keep this tape on my phone**, under the track list, saves the whole tape for
+  use without a connection. Press it again later to remove the songs.
+- A song is only downloaded again when its file changes: the inventory holds a
+  fingerprint (`hash`) of each one.
+- If a download fails, the player streams the song instead.
+- `sw.js` keeps a copy of the site itself so it opens offline. It always tries
+  the network first, so updates show up straight away.
+- Phones can clear saved songs when space is low or the site hasn't been used for
+  a while. They are then downloaded again.
+- Saving needs https or `localhost`. Over plain http, such as opening
+  `http://192.168.x.x:8080` on a phone, songs are only held in memory.
 
 ---
 
@@ -62,7 +76,7 @@ similar storage.
    - The title is taken from the filename without the number
      (`03_Dance_at_the_Diner.mp3` → "Dance at the Diner").
 2. Run `npm run inventory` (or `node scripts/build-inventory.mjs`) to rebuild
-   `tapes/inventory.json`. The deploy workflow also does this on every push, so
+   `tapes/inventory.json`. Cloudflare also does this on every push, so
    this step only matters for local preview.
 3. Commit and push.
 
@@ -140,10 +154,12 @@ shelf and song.
 `scripts/build-inventory.mjs` scans `tapes/*/` and writes
 `tapes/inventory.json`. Each track gets:
 
-- `url`: relative path the player streams from (GitHub Pages)
+- `url`: relative path the player downloads or streams from
 - `rawUrl`: `https://raw.githubusercontent.com/ggunning/theReels/main/tapes/...`
 - `githubUrl`: the file's page on github.com
 - `size`: file size in bytes
+- `hash`: fingerprint of the file's contents
+- `duration`: length in seconds, if the song's Hifireels file gives it
 - `infoUrl`, `infoRawUrl`: the song's Hifireels JSON file, if it has one
 
 If `inventory.json` is ever missing, the player falls back to listing
@@ -177,6 +193,8 @@ css/style.css            1950s styling (walnut, cream enamel, chrome)
 js/config.js             repo name, audio source
 js/app.js                player, reels animation, VU meter, inventory loading
 js/lyrics.js             song facts and lyrics card
+js/downloads.js          downloads and saves songs
+sw.js                    opens the player offline
 tapes/<tape>/            one folder per tape: audio files + optional tape.json
 tapes/shelves.json       special shelves for ?shelf=<name> links
 manifests/               generated home-screen manifest for each shelf

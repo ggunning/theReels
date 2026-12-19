@@ -10,6 +10,7 @@
   const audio = $('audio');
   const cabinet = document.querySelector('.cabinet');
   const songCard = window.ReelsSongCard; // facts and lyrics, js/lyrics.js
+  const downloads = window.ReelsDownloads; // local copies of songs, js/downloads.js
 
   const state = {
     tapes: [],           // the tapes on the shelf being shown
@@ -18,6 +19,11 @@
     mode: 'stop',        // stop | play | pause | ff | rew
     durations: [],
     windTimer: null,
+    wantPlay: false,     // the listener pressed play (the song may not be here yet)
+    loading: false,      // waiting for the current song to download
+    source: '',          // local | stream
+    startAt: null,       // seconds into the song, or 'end', once it's ready
+    ticket: 0,           // tells a finished download whether it's still wanted
   };
 
   // ---------- small DOM helper ----------
@@ -78,6 +84,7 @@
           title: names.get(i.name) || i.name.replace(AUDIO_EXT, '').replace(/^\s*\d{1,3}\s*[-._)\s]\s*/, '').replace(/_+/g, ' '),
           file: i.name,
           size: i.size,
+          hash: i.sha,
           url: i.path.split('/').map(encodeURIComponent).join('/'),
           rawUrl: i.download_url,
           githubUrl: i.html_url,
@@ -185,7 +192,7 @@
 
   function loadTape(tape, { scroll = false, autoplay = false } = {}) {
     stopWinding();
-    audio.pause();
+    unloadTrack();
     state.tape = tape;
     state.index = 0;
     state.durations = tape.tracks.map(() => NaN);
@@ -205,8 +212,6 @@
       status('');
       probeDurations(tape);
     } else {
-      audio.removeAttribute('src');
-      audio.load();
       songCard?.clear();
       $('np-track').textContent = 'Blank tape';
       status(`This tape is blank — add audio files to ${tape.folder}/`);
@@ -217,9 +222,7 @@
 
   function ejectTape() {
     stopWinding();
-    audio.pause();
-    audio.removeAttribute('src');
-    audio.load();
+    unloadTrack();
     songCard?.clear();
     state.tape = null;
     setMode('stop');
@@ -236,24 +239,104 @@
     document.querySelector('.shelf').scrollIntoView({ behavior: 'smooth' });
   }
 
-  function setTrack(i, autoplay) {
+  // A breath of silence. iPhones only let a page start sound in answer to a
+  // tap, so this plays from the tap until the song has been downloaded.
+  const SILENCE = (() => {
+    const rate = 8000, n = rate, v = new DataView(new ArrayBuffer(44 + n));
+    const str = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+    str(0, 'RIFF'); v.setUint32(4, 36 + n, true); str(8, 'WAVEfmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+    str(36, 'data'); v.setUint32(40, n, true);
+    new Uint8Array(v.buffer, 44).fill(128);
+    return URL.createObjectURL(new Blob([v], { type: 'audio/wav' }));
+  })();
+
+  function setLoading(on) {
+    state.loading = on;
+    cabinet.classList.toggle('loading', on);
+    $('deck-loading').textContent = on ? 'Threading tape…' : '';
+    $('deck-progress').textContent = '';
+  }
+
+  function emptyAudio() {
+    audio.pause();
+    audio.loop = false;
+    audio.removeAttribute('src');
+    audio.load();
+  }
+
+  function unloadTrack() {
+    state.ticket++;
+    state.wantPlay = false;
+    state.startAt = null;
+    setLoading(false);
+    emptyAudio();
+    downloads?.focusOn([]);
+  }
+
+  // Play was pressed but the song isn't here yet.
+  function playSilence() {
+    setMode('pause');
+    audio.loop = true;
+    audio.src = SILENCE;
+    audio.play().catch(() => {});
+  }
+
+  function useSource(url, source) {
+    setLoading(false);
+    state.source = source;
+    audio.loop = false;
+    audio.src = url;
+    if (state.wantPlay) play();
+    else if (state.mode !== 'ff' && state.mode !== 'rew') fetchNext();
+  }
+
+  // Have the next song ready before this one ends: with the screen locked
+  // there may be no chance to download it then.
+  function fetchNext() {
+    const next = state.tape?.tracks[state.index + 1];
+    if (next && !state.loading) downloads?.load(next).catch(() => {});
+  }
+
+  function setTrack(i, autoplay, startAt = null) {
     const tape = state.tape;
     if (!tape || !tape.tracks[i]) return;
     state.index = i;
     const t = tape.tracks[i];
-    audio.src = trackUrl(t);
+    state.startAt = startAt;
+    state.wantPlay = !!autoplay;
+    const ticket = ++state.ticket;
+
+    const local = downloads?.ready(t);
+    if (local || !downloads) {
+      useSource(local || trackUrl(t), local ? 'local' : 'stream');
+    } else {
+      setLoading(true);
+      emptyAudio();
+      if (autoplay) playSilence();
+      downloads.load(t).then(
+        url => { if (ticket === state.ticket) useSource(url, 'local'); },
+        err => {
+          if (ticket !== state.ticket) return;
+          console.warn(`Streaming "${t.title}" instead of downloading it:`, err.message);
+          useSource(trackUrl(t), 'stream');
+        });
+    }
+    downloads?.focusOn([t, tape.tracks[i + 1]].filter(Boolean));
+
     songCard?.load(infoUrl(t)); // not awaited: the song plays with or without it
     $('np-track').textContent = `${i + 1}. ${t.title}`;
     highlightTrack();
     updateMediaSession();
-    if (autoplay) play();
   }
 
   // Read each track's length (metadata only) so the card can show durations.
   async function probeDurations(tape) {
     for (let i = 0; i < tape.tracks.length; i++) {
       if (state.tape !== tape) return;
-      const d = await new Promise(resolve => {
+      const known = tape.tracks[i].duration;
+      const d = known || await new Promise(resolve => {
         const a = new Audio();
         a.preload = 'metadata';
         const done = v => { a.removeAttribute('src'); a.load(); resolve(v); };
@@ -285,7 +368,58 @@
     });
     card.hidden = false;
     highlightTrack();
+    renderKeep();
   }
+
+  // ---------- Keep this tape on my phone ----------
+  let keeping = null; // { tape, controller }
+  const DEVICE = matchMedia('(pointer: coarse)').matches ? 'my phone' : 'this device';
+
+  async function renderKeep(note = '') {
+    const btn = $('btn-keep'), tape = state.tape;
+    $('keep-note').textContent = note;
+    if (!downloads?.canSave || !tape || !tape.tracks.length) { btn.hidden = true; return; }
+    if (keeping?.tape === tape) return; // it's showing its progress
+    const count = await downloads.savedCount(tape.tracks);
+    if (state.tape !== tape || keeping?.tape === tape) return;
+    const all = count === tape.tracks.length;
+    const mb = tape.tracks.reduce((sum, t) => sum + (t.size || 0), 0) / 1048576;
+    btn.dataset.kept = all ? 'yes' : '';
+    btn.textContent = all
+      ? `Saved on ${DEVICE} · Remove`
+      : `Keep this tape on ${DEVICE}${mb ? ` (${mb < 1 ? '<1' : Math.round(mb)} MB)` : ''}`;
+    btn.hidden = false;
+  }
+
+  $('btn-keep').addEventListener('click', async () => {
+    const btn = $('btn-keep'), tape = state.tape;
+    if (!tape) return;
+    if (keeping?.tape === tape) { // pressed again: stop
+      keeping.controller.abort();
+      keeping = null;
+      renderKeep();
+      return;
+    }
+    if (btn.dataset.kept) {
+      await downloads.removeAll(tape.tracks);
+      renderKeep();
+      return;
+    }
+    keeping?.controller.abort(); // one tape at a time
+    const job = keeping = { tape, controller: new AbortController() };
+    let note = '';
+    try {
+      await downloads.keepAll(tape.tracks, {
+        signal: job.controller.signal,
+        onProgress: i => { if (state.tape === tape) btn.textContent = `Saving ${i + 1} of ${tape.tracks.length}… · Stop`; },
+      });
+    } catch (err) {
+      note = `Couldn't save the whole tape: ${err.message}.`;
+    }
+    if (keeping !== job) return;
+    keeping = null;
+    if (state.tape === tape) renderKeep(note);
+  });
 
   function highlightTrack() {
     document.querySelectorAll('#rc-tracks li').forEach(li =>
@@ -311,26 +445,37 @@
     if (!state.tape || !state.tape.tracks.length) return;
     stopWinding();
     setupAnalyser();
+    state.wantPlay = true;
+    if (state.loading) { playSilence(); return; }
+    const { ticket, source } = state;
+    const replaced = () => ticket !== state.ticket || source !== state.source;
     try {
       await audio.play();
+      if (replaced()) return;
       setMode('play');
       status('');
+      fetchNext();
     } catch (err) {
-      if (err.name !== 'AbortError') status('Could not play this track: ' + err.message);
+      if (replaced()) return;
+      if (err.name === 'NotSupportedError') return; // the audio error handler deals with it
+      state.wantPlay = false;
+      if (err.name === 'NotAllowedError') status('Ready. Press Play to start.');
+      else if (err.name !== 'AbortError') status('Could not play this track: ' + err.message);
       setMode('pause');
     }
   }
 
-  function pause() { audio.pause(); setMode('pause'); }
+  function pause() { state.wantPlay = false; audio.pause(); setMode('pause'); }
 
   function stop() {
     stopWinding();
+    state.wantPlay = false;
     audio.pause();
     setMode('stop');
   }
 
   function togglePlay() {
-    if (state.mode === 'play') pause(); else play();
+    if (state.mode === 'play' || (state.loading && state.wantPlay)) pause(); else play();
   }
 
   // Fast wind: move through the tape at ~15x, crossing track boundaries.
@@ -340,19 +485,19 @@
     if (!state.tape || !state.tape.tracks.length) return;
     if (state.mode === (dir > 0 ? 'ff' : 'rew')) { stop(); return; } // press again to release
     stopWinding();
+    state.wantPlay = false;
     audio.pause();
     setMode(dir > 0 ? 'ff' : 'rew');
     state.windTimer = setInterval(() => {
       const dur = audio.duration;
-      if (!isFinite(dur)) return; // waiting on metadata
+      if (state.loading || !isFinite(dur)) return; // waiting for the song
       const next = audio.currentTime + dir * WIND_STEP;
       if (dir > 0 && next >= dur - 0.25) {
         if (state.index < state.tape.tracks.length - 1) setTrack(state.index + 1, false);
         else { audio.currentTime = dur; stop(); }
       } else if (dir < 0 && next <= 0) {
         if (state.index > 0) {
-          setTrack(state.index - 1, false);
-          audio.addEventListener('loadedmetadata', () => { audio.currentTime = Math.max(0, audio.duration - 0.5); }, { once: true });
+          setTrack(state.index - 1, false, 'end');
         } else { audio.currentTime = 0; stop(); }
       } else {
         audio.currentTime = next;
@@ -371,40 +516,55 @@
     if (!state.tape) return;
     const i = state.index + dir;
     if (dir < 0 && audio.currentTime > 3) { audio.currentTime = 0; return; }
-    if (i >= 0 && i < state.tape.tracks.length) setTrack(i, state.mode === 'play');
+    if (i >= 0 && i < state.tape.tracks.length) setTrack(i, state.mode === 'play' || state.wantPlay);
   }
 
   // Jump within the current track, playing or not.
   function seekTo(seconds) {
     stopWinding();
-    const src = audio.src;
-    const go = () => {
-      if (audio.src !== src) return; // another track was loaded meanwhile
-      audio.currentTime = seconds;
-      updateCounter();
-      updatePositionState();
-    };
-    if (audio.readyState >= 1) go();
-    else audio.addEventListener('loadedmetadata', go, { once: true });
+    if (state.loading || audio.readyState < 1) { state.startAt = seconds; return; }
+    audio.currentTime = seconds;
+    updateCounter();
+    updatePositionState();
   }
 
+  downloads?.init({ addressOf: trackUrl });
   songCard?.init({ audio, seek: seekTo, mode: () => state.mode });
 
+  // While a song is loading, these events are about the silence: ignore them.
   audio.addEventListener('ended', () => {
+    if (state.loading) return;
     if (state.tape && state.index < state.tape.tracks.length - 1) setTrack(state.index + 1, true);
-    else setMode('stop');
+    else { state.wantPlay = false; setMode('stop'); }
   });
-  audio.addEventListener('pause', () => { if (state.mode === 'play') setMode('pause'); });
-  audio.addEventListener('play', () => { if (state.mode !== 'play') setMode('play'); });
+  audio.addEventListener('pause', () => {
+    if (state.loading || state.mode !== 'play') return;
+    if (!audio.ended) state.wantPlay = false;
+    setMode('pause');
+  });
+  audio.addEventListener('play', () => { if (!state.loading && state.mode !== 'play') setMode('play'); });
   audio.addEventListener('timeupdate', updateCounter);
   audio.addEventListener('loadedmetadata', () => {
+    if (state.loading) return;
+    if (state.startAt !== null) {
+      audio.currentTime = state.startAt === 'end' ? Math.max(0, audio.duration - 0.5) : state.startAt;
+      state.startAt = null;
+    }
     state.durations[state.index] = audio.duration;
     updatePositionState();
   });
   audio.addEventListener('error', () => {
-    if (!audio.getAttribute('src')) return;
+    if (state.loading || !audio.getAttribute('src')) return;
     const t = state.tape?.tracks[state.index];
-    status(`Couldn't load "${t?.title}". Check the file is pushed to GitHub.`);
+    if (t && state.source === 'local') { // a bad copy: drop it and stream instead
+      downloads.forget(t);
+      useSource(trackUrl(t), 'stream');
+      return;
+    }
+    state.wantPlay = false;
+    status(navigator.onLine
+      ? `Couldn't load "${t?.title}". Check the file is pushed to GitHub.`
+      : `You're offline, and "${t?.title}" isn't saved on ${DEVICE}.`);
     setMode('stop');
   });
 
@@ -443,7 +603,7 @@
 
   function updatePositionState() {
     if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
-    if (!isFinite(audio.duration)) return;
+    if (state.loading || !isFinite(audio.duration)) return;
     try {
       navigator.mediaSession.setPositionState({
         duration: audio.duration, playbackRate: 1, position: Math.min(audio.currentTime, audio.duration),
@@ -543,7 +703,7 @@
     const tape = state.tape;
     if (!tape || !tape.tracks.length) return 0;
     const n = tape.tracks.length;
-    const f = isFinite(audio.duration) && audio.duration > 0 ? audio.currentTime / audio.duration : 0;
+    const f = !state.loading && isFinite(audio.duration) && audio.duration > 0 ? audio.currentTime / audio.duration : 0;
     return Math.min(1, (state.index + f) / n);
   }
 
@@ -575,8 +735,15 @@
     tr.setAttribute('x1', ROLLER_R[0]); tr.setAttribute('y1', ROLLER_R[1]); tr.setAttribute('x2', rx); tr.setAttribute('y2', ry);
 
     updateVu(dt);
-    songCard?.tick();
+    if (!state.loading) songCard?.tick();
+    else if (state.tape) showProgress();
     requestAnimationFrame(frame);
+  }
+
+  function showProgress() {
+    const p = Math.floor((downloads?.progress(state.tape.tracks[state.index]) || 0) * 10) * 10;
+    const text = p ? `${p}%` : '';
+    if ($('deck-progress').textContent !== text) $('deck-progress').textContent = text;
   }
 
   // =====================================================================
@@ -633,7 +800,7 @@
 
   let lastPos = 0;
   function updateCounter() {
-    const digits = fmt(state.tape ? audio.currentTime : 0).replace(':', '');
+    const digits = fmt(state.tape && !state.loading ? audio.currentTime : 0).replace(':', '');
     for (let i = 0; i < 4; i++) {
       const d = $('c' + i);
       if (d.textContent !== digits[i]) d.textContent = digits[i];
@@ -655,8 +822,12 @@
     renderShelf();
     const tape = allTapes.find(t => t.id === params.get('tape'));
     if (tape) loadTape(tape);
+    downloads?.prune(allTapes.flatMap(t => t.tracks));
   }).catch(err => {
     $('shelf').replaceChildren(el('p', { class: 'loading' }, 'Could not reach the tape library.'));
     status(err.message);
   });
+
+  // Opens the player without a connection (needs https or localhost).
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

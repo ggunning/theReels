@@ -147,6 +147,21 @@ button { font: inherit; color: inherit; }
   transition: opacity .3s;
 }
 .cabinet:not(.no-tape) .deck-empty { opacity: 0; }
+.deck-loading {
+  position: absolute;
+  inset: auto 0 34%;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: .8rem;
+  color: #6b5634;
+  background: rgba(251, 246, 230, .9);
+  pointer-events: none;
+  opacity: 0;
+}
+/* the delay keeps it from flashing up for songs that are nearly there */
+.cabinet.loading .deck-loading { opacity: 1; transition: opacity .2s .3s; }
 
 /* ---------- Instruments ---------- */
 
@@ -359,6 +374,22 @@ button { font: inherit; color: inherit; }
 .reel-card li.current button { color: #8a2a20; }
 .reel-card li.current button span:first-child::before { content: "\25B6\00a0"; font-size: .7em; }
 .reel-card .blank { margin: 0; color: #8a6f45; font-size: .85rem; }
+
+.keep {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 1px solid #8a6f45;
+  border-radius: 4px;
+  background: #fbf6e6;
+  color: #5e4520;
+  font-size: .85rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.keep[hidden] { display: none; }
+.keep-note { margin: 6px 0 0; font-size: .8rem; color: #8a2a20; }
+.keep-note:empty { display: none; }
 
 /* ---------- Song facts + lyrics ---------- */
 

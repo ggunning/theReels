@@ -1,10 +1,10 @@
 # Builds tapes/inventory.json from the tapes/ folder and publishes the site
-# to GitHub Pages on every push to main.
+# to GitHub Pages. Only runs when started by hand from the Actions tab: the
+# site is meant for Cloudflare Pages, as GitHub Pages can't publish a private
+# repo on the free plan. To use it again, add "push: branches: [main]".
 name: Deploy to GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

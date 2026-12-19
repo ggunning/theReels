@@ -65,6 +65,7 @@
             <rect x="170" y="221" width="60" height="4" rx="2" fill="#5b5b5b" opacity=".6"/>
           </svg>
           <p id="deck-empty" class="deck-empty">No tape loaded &mdash; pick one from the shelf</p>
+          <p class="deck-loading"><span id="deck-loading" role="status"></span> <span id="deck-progress" aria-hidden="true"></span></p>
         </div>
 
         <div class="instruments">
@@ -125,6 +126,8 @@
     <section id="reel-card" class="reel-card" hidden aria-label="Tracks on this tape">
       <h2 id="rc-title">Tracks</h2>
       <ol id="rc-tracks"></ol>
+      <button id="btn-keep" class="keep" type="button" hidden></button>
+      <p id="keep-note" class="keep-note" role="status"></p>
     </section>
 
     <!-- ===== Shelf of tapes ===== -->
@@ -140,6 +143,7 @@
 
   <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
   <script src="js/config.js"></script>
+  <script src="js/downloads.js"></script>
   <script src="js/lyrics.js"></script>
   <script src="js/app.js"></script>
 </body>
