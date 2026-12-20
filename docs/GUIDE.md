@@ -1,12 +1,12 @@
 # The Reels: guide
 
-How to add music, make special links and put the player online. For what it is,
+How to add music, give albums a code and put the player online. For what it is,
 see the [front page](../README.md).
 
 - [Addresses](#addresses)
 - [Hosting](#hosting)
 - [Songs play from the device](#songs-play-from-the-device)
-- [Adding music](#adding-music), [Hifireels folders](#hifireels-folders), [special shelves](#special-shelves)
+- [Adding music](#adding-music), [Hifireels folders](#hifireels-folders), [album codes](#album-codes)
 - [Running locally](#running-locally)
 - [Project layout](#project-layout)
 
@@ -16,10 +16,11 @@ Add these to the site's address, `https://ggunning.github.io/theReels/`:
 
 | Ending | Opens |
 |---|---|
-| `?tape=tape-06-reel-to-reel-in-the-years` | a single tape, by folder name |
-| `?shelf=tomwatson` | the Tom Watson shelf |
-| `?shelf=bond` | the Bond shelf |
-| `?shelf=everything` | every tape |
+| nothing | the albums this device already has, or just the **+** |
+| `?code=<code>` | the same, and adds the album with that code |
+| `?code=<code>,<code>` | adds several albums |
+
+See [album codes](#album-codes). `npm run inventory` prints the link of every album.
 
 ## Hosting
 
@@ -46,8 +47,7 @@ After that every push to `main` publishes the site.
 
 - `dist/` holds only what the public site needs. Songs that Hifireels doesn't mark
   as `free` are left out (see [Hifireels folders](#hifireels-folders)).
-- **The site itself is public.** Anyone with the address can play and download the songs, and
-  `tapes/inventory.json` lists them all.
+- **The site itself is public.** Anyone with an album's code can play and download its songs.
 - Files can be **25 MB at most**, about 25 minutes at 1 MB per minute. The
   inventory script warns above that. GitHub refuses files over 100 MB.
 - Commit audio as normal files, not with Git LFS.
@@ -87,7 +87,7 @@ from servers that can send part of a file, which Cloudflare Pages doesn't do.
    - The title is taken from the filename without the number
      (`03_Dance_at_the_Diner.mp3` → "Dance at the Diner").
 2. Run `npm run inventory` (or `node scripts/build-inventory.mjs`) to rebuild
-   `tapes/inventory.json`. Cloudflare also does this on every push, so
+   the lists the player reads. The site does this itself on every push, so
    this step only matters for local preview.
 3. Commit and push.
 
@@ -98,7 +98,7 @@ A folder exported by Hifireels goes into a tape folder as it is, named
 
 ```
 tapes/tape-06-reel-to-reel-in-the-years/
-  tape.json            yours: colour, title, hidden ...
+  tape.json            yours: code, colour, title ...
   exchange/            from Hifireels, replace it as a whole
     tracks.json
     audio/
@@ -123,10 +123,12 @@ the `.json` with `"lyrics": null` in the tape's `facts` folder.
 ### A new tape
 
 Make a new folder under `tapes/`. Each folder is one tape box on the shelf.
-Add a `tape.json` to set what's printed on the box (all fields are optional):
+Add a `tape.json` with its [code](#album-codes) and what's printed on the box (all other
+fields are optional):
 
 ```json
 {
+  "code": "midnight",
   "title": "Midnight Sessions",
   "artist": "Various Artists",
   "year": "1957",
@@ -193,33 +195,32 @@ choice is remembered on that device.
 - A missing or broken file never stops the song. The inventory script warns
   about broken ones.
 
-### Special shelves
+### Album codes
 
-`tapes/shelves.json` defines the `?shelf=<name>` links:
+An album only appears for people who have its code. Set it in the album's `tape.json`,
+in lowercase letters and numbers. Every album needs its own:
 
 ```json
-{
-  "bond": { "title": "Bond", "tapes": ["tape-05-bond"] },
-  "everything": { "title": "Everything", "tapes": "all" }
-}
+{ "code": "mycode" }
 ```
 
-- The name goes in the link: lowercase letters, numbers and dashes only.
-- `title` is the heading above the shelf. `tapes` lists tape folders in the
-  order to show them, or is `"all"` for every tape, hidden ones included.
-- A tape can be on several shelves.
-- To keep a tape off the main library, add `"hidden": true` to its `tape.json`.
-- Add `&tape=<folder-name>` to open a shelf with that tape already loaded.
-- The inventory script checks this file and writes `manifests/<name>.webmanifest`
-  for each shelf, so "Add to Home Screen" reopens the same shelf.
+- Listeners open a link with `?code=mycode`, or tap **+** and type the code. Capitals,
+  spaces and punctuation don't matter when typing.
+- The album stays on that device. It goes, with its saved songs, once its folder
+  is taken off the site or its code is changed. To get it back they enter the new code.
+- Devices that had saved songs of an album before there were codes keep that album.
+- An iPhone's Home Screen app doesn't share anything with Safari. So on iPhones the codes
+  stay in the address, and the icon opens with the same albums.
+- An album without a code can't be opened by anyone. The inventory script warns about it.
 
-Shelves are **not private**. Anyone who looks in a public repo can find every
-shelf and song.
+Codes are **not a lock**. The site has no list of them, but this repo is public, and the
+codes and songs can be found in it.
 
-### What's in the inventory
+### What the build makes
 
-`scripts/build-inventory.mjs` scans `tapes/*/` and writes
-`tapes/inventory.json`. Each track gets:
+`scripts/build-inventory.mjs` scans `tapes/*/` and writes `codes/<code>.json` for each
+album, and `tapes/inventory.json` with the version of the player. None of them are kept in
+git. Each track gets:
 
 - `url`: relative path the player downloads or streams from
 - `rawUrl`: `https://raw.githubusercontent.com/ggunning/theReels/main/tapes/...`
@@ -228,9 +229,6 @@ shelf and song.
 - `hash`: fingerprint of the file's contents
 - `duration`: length in seconds, if the song's Hifireels file gives it
 - `infoUrl`, `infoRawUrl`: the song's Hifireels JSON file, if it has one
-
-If `inventory.json` is ever missing, the player falls back to listing
-`tapes/` live through the GitHub API (repo set in `js/config.js`).
 
 ---
 
@@ -263,7 +261,7 @@ can open it on your phone over the same Wi-Fi.
 ```
 index.html               the deck
 css/style.css            the look: metal faceplate, bakelite keys, projection
-js/config.js             repo name, audio source
+js/config.js             audio source, listening log
 js/app.js                player, reels animation, magic eye, inventory loading
 js/lyrics.js             song facts, and the projected lyrics
 js/art.js                pictures, and drawn covers where there are none
@@ -275,9 +273,8 @@ icons/                   home screen icons, made from icon.svg
 js/downloads.js          downloads and saves songs
 sw.js                    opens the player offline
 tapes/<tape>/            one folder per tape: audio files + optional tape.json
-tapes/shelves.json       special shelves for ?shelf=<name> links
-manifests/               generated home-screen manifest for each shelf
-tapes/inventory.json     generated list of tapes and track URLs
+codes/                   generated: one album per code
+tapes/inventory.json     generated: version of the player
 scripts/build-inventory.mjs
 scripts/serve.mjs        local preview server
 .github/workflows/pages.yml

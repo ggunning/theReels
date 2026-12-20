@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Scans tapes/<tape-folder>/ for audio files and writes tapes/inventory.json.
+// Scans tapes/<tape-folder>/ for audio files and writes one codes/<code>.json per
+// tape, which the player asks for when somebody enters that code, and
+// tapes/inventory.json with the version of the player.
 //
 //   node scripts/build-inventory.mjs          for use on this computer
 //   node scripts/build-inventory.mjs --dist   writes the public site to dist/
@@ -16,9 +18,9 @@
 // A tape folder can also hold a folder exported by Hifireels, as "exchange/".
 // Its tracks.json then gives the songs, and the files with facts and lyrics.
 //
-// Also checks tapes/shelves.json (the ?shelf=<name> links) and writes one
-// manifests/<name>.webmanifest per shelf, so a shelf added to a phone's home
-// screen opens on that shelf.
+// The "code" in tape.json is what listeners need to get the tape. There is no
+// list of codes on the site. codes/by-folder/ gives devices that had a tape
+// before codes existed the code for it.
 
 import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile, stat } from 'node:fs/promises';
 import { execSync } from 'node:child_process';
@@ -30,11 +32,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TAPES_DIR = path.join(ROOT, 'tapes');
 const DIST = process.argv.includes('--dist');
 const OUT = DIST ? path.join(ROOT, 'dist') : ROOT;
-const OUT_FILE = path.join(OUT, 'tapes', 'inventory.json');
-const SITE_FILES = ['index.html', 'icon.svg', 'icons', 'manifest.webmanifest', 'sw.js', 'css', 'js', 'tapes/shelves.json'];
-const SHELVES_FILE = path.join(TAPES_DIR, 'shelves.json');
-const MANIFEST_FILE = path.join(ROOT, 'manifest.webmanifest');
-const MANIFESTS_DIR = path.join(OUT, 'manifests');
+const SITE_FILES = ['index.html', 'icon.svg', 'icons', 'manifest.webmanifest', 'sw.js', 'css', 'js'];
+const CODES_DIR = path.join(OUT, 'codes');
 
 const AUDIO_EXT = new Set(['.mp3', '.m4a', '.aac', '.ogg', '.oga', '.opus', '.webm', '.flac', '.wav']);
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.svg']);
@@ -106,7 +105,7 @@ async function siteFingerprint() {
     if ((await stat(full)).isDirectory()) for (const f of (await readdir(full)).sort()) await add(`${rel}/${f}`);
     else parts.push(rel, fingerprint(await readFile(full)));
   };
-  for (const f of SITE_FILES) if (!f.startsWith('tapes/')) await add(f);
+  for (const f of SITE_FILES) await add(f);
   return fingerprint(parts.join('\n'));
 }
 
@@ -119,7 +118,7 @@ async function copyInto(source, rel) {
 async function writeInto(rel, data) {
   const target = path.join(OUT, rel);
   await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, JSON.stringify(data));
+  await writeFile(target, JSON.stringify(data) + '\n');
 }
 
 // Reads a song's Hifireels file. A bad one only costs the facts and lyrics, so
@@ -297,57 +296,34 @@ async function buildTape(folder, info, problems) {
     }
   }
 
-  return {
+  const tape = {
     id: folder,
     title: meta.title || list?.collection || titleFromFolder(folder),
     artist: meta.artist || '',
     year: meta.year || '',
     color: meta.color || '#8b2e24',
     notes: meta.notes || '',
-    hidden: meta.hidden === true,
     ...(art.tape.length && { art: art.tape.map(a => a.url) }),
     folder: `tapes/${folder}`,
     githubUrl: `https://github.com/${info.repo}/tree/${info.branch}/tapes/${encodeURIComponent(folder)}`,
     tracks,
   };
+  return { code: meta.code, tape };
 }
 
-async function buildShelves(tapes, problems) {
-  const shelves = (await readJson(SHELVES_FILE)) || {};
-  const base = await readJson(MANIFEST_FILE);
-  const ids = new Set(tapes.map(t => t.id));
-
-  await rm(MANIFESTS_DIR, { recursive: true, force: true }); // drop removed shelves
-  await mkdir(MANIFESTS_DIR, { recursive: true });
-
-  const names = [];
-  for (const [name, shelf] of Object.entries(shelves)) {
-    if (!/^[a-z0-9-]+$/.test(name)) {
-      problems.errors.push(`Shelf "${name}" in tapes/shelves.json: use only lowercase letters, numbers and dashes.`);
-      continue;
+async function writeCodes(albums, problems) {
+  await rm(CODES_DIR, { recursive: true, force: true }); // drop removed albums and old codes
+  const taken = new Map();
+  for (const { code, tape } of albums) {
+    if (!code) problems.warnings.push(`${tape.folder}/tape.json has no "code", so nobody can open this tape.`);
+    else if (!/^[a-z0-9]+$/.test(code)) problems.errors.push(`${tape.folder}/tape.json: the code "${code}" may only have lowercase letters and numbers.`);
+    else if (taken.has(code)) problems.errors.push(`${tape.folder} has the same code as ${taken.get(code)}: "${code}".`);
+    else {
+      taken.set(code, tape.folder);
+      await writeInto(`codes/${code}.json`, tape);
+      await writeInto(`codes/by-folder/${tape.id}.json`, { code });
     }
-    if (shelf.tapes !== 'all') {
-      if (!Array.isArray(shelf.tapes)) {
-        problems.errors.push(`Shelf "${name}" in tapes/shelves.json: "tapes" must be a list of tape folders or "all".`);
-        continue;
-      }
-      for (const id of shelf.tapes) {
-        if (!ids.has(id)) problems.errors.push(`Shelf "${name}" in tapes/shelves.json: there is no tape folder "${id}".`);
-      }
-    }
-    const title = shelf.title || name;
-    const manifest = {
-      ...base,
-      name: `${title} - ${base.name}`,
-      short_name: title,
-      start_url: `../?shelf=${name}`,
-      scope: '../',
-      icons: base.icons.map(i => ({ ...i, src: `../${i.src}` })),
-    };
-    await writeFile(path.join(MANIFESTS_DIR, `${name}.webmanifest`), JSON.stringify(manifest, null, 2) + '\n');
-    names.push(name);
   }
-  return names;
 }
 
 async function main() {
@@ -365,23 +341,16 @@ async function main() {
   const folders = entries.filter(e => e.isDirectory() && !e.name.startsWith('.')).map(e => e.name).sort(naturalSort);
 
   const problems = { errors: [], warnings: [], heldBack: [] };
-  const tapes = [];
-  for (const folder of folders) tapes.push(await buildTape(folder, info, problems));
+  const albums = [];
+  for (const folder of folders) albums.push(await buildTape(folder, info, problems));
 
-  const inventory = {
-    generated: new Date().toISOString(),
-    repo: info.repo,
-    branch: info.branch,
-    pagesUrl: info.pagesUrl,
-    app: await siteFingerprint(),
-    tapes,
-  };
-  await writeFile(OUT_FILE, JSON.stringify(inventory, null, 2) + '\n');
-  const shelves = await buildShelves(tapes, problems);
+  await writeInto('tapes/inventory.json', { generated: new Date().toISOString(), app: await siteFingerprint() });
+  await writeCodes(albums, problems);
 
-  for (const t of tapes) console.log(`  ${t.id.padEnd(28)} ${String(t.tracks.length).padStart(3)} track(s)  "${t.title}"`);
-  console.log(`Wrote ${path.relative(ROOT, OUT_FILE)} (${tapes.length} tapes)`);
-  for (const name of shelves) console.log(`  shelf: ${info.pagesUrl}?shelf=${name}`);
+  for (const { code, tape } of albums) {
+    console.log(`  "${tape.title}", ${tape.tracks.length} song(s)`);
+    if (code) console.log(`      ${info.pagesUrl}?code=${code}`);
+  }
   if (problems.heldBack.length) {
     console.log(`Left out of the public site (${problems.heldBack.length}):`);
     problems.heldBack.forEach(s => console.log('  ' + s));

@@ -5,6 +5,7 @@
   const AUDIO_EXT = /\.(mp3|m4a|aac|ogg|oga|opus|webm|flac|wav)$/i;
   const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const INSTALLED = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 
   const $ = id => document.getElementById(id);
   const audio = $('audio');
@@ -14,7 +15,7 @@
   const downloads = window.ReelsDownloads; // local copies of songs, js/downloads.js
 
   const state = {
-    tapes: [],           // the tapes on the shelf being shown
+    tapes: [],           // the tapes in the library
     tape: null,
     index: 0,
     mode: 'stop',        // stop | play | pause
@@ -64,121 +65,139 @@
   });
 
   // =====================================================================
-  // Inventory
+  // Albums. Each one opens with its code, from the link (?code=...) or typed in
+  // after tapping +. An album stays on this device until it's taken off the site.
   // =====================================================================
 
-  async function fetchInventory() {
-    const res = await fetch(CFG.inventoryUrl || 'tapes/inventory.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error(res.status);
-    const { tapes, app } = await res.json();
-    if (!Array.isArray(tapes)) throw new Error('not a tape inventory');
-    return { tapes, app };
+  const CODES = 'reels.albums';
+  let heldCodes = null; // for browsers that don't let us save anything
+
+  const cleanCode = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const codesIn = text => (text || '').split(/[\s,+]+/).map(cleanCode).filter(Boolean);
+  const albumUrl = code => `codes/${code}.json`;
+
+  // null: this device never had any
+  function savedCodes() {
+    try { return JSON.parse(localStorage.getItem(CODES)) || heldCodes; } catch { return heldCodes; }
   }
 
-  // "complete" is false for the stand-in list from GitHub: saved songs are only
-  // cleared out on the word of the real inventory.
-  async function loadInventory() {
-    try {
-      return { ...await fetchInventory(), complete: true };
-    } catch {
-      return { tapes: await discoverFromGitHub(), complete: false };
+  function saveCodes(codes) {
+    heldCodes = [...new Set(codes)];
+    try { localStorage.setItem(CODES, JSON.stringify(heldCodes)); } catch { /* until the page is closed */ }
+    // Nothing in the Home Screen app comes from Safari, except the address
+    if (IS_IOS && !INSTALLED) {
+      const url = new URL(location.href);
+      url.search = heldCodes.length ? `?code=${heldCodes.join(',')}` : '';
+      history.replaceState(null, '', url);
     }
   }
 
-  // Fallback: list tapes/ live from the GitHub API (60 requests/hour limit
-  // for anonymous visitors, so the generated inventory.json is preferred).
-  async function discoverFromGitHub() {
-    if (!CFG.repo) return [];
-    const branch = CFG.branch || 'main';
-    const api = p => fetch(`https://api.github.com/repos/${CFG.repo}/contents/${p}?ref=${branch}`)
-      .then(r => (r.ok ? r.json() : []));
-    const folders = (await api('tapes')).filter(i => i.type === 'dir');
+  // Resolves to null if the site doesn't have the file, fails if it can't be reached.
+  async function getJson(url) {
+    const res = await fetch(url, { cache: 'no-cache' });
+    // some hosts send the front page instead of "not found"
+    if (res.status === 404 || (res.ok && /text\/html/.test(res.headers.get('Content-Type')))) return null;
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
 
-    return Promise.all(folders.map(async f => {
-      const items = await api(f.path);
-      const metaItem = items.find(i => i.name === 'tape.json');
-      const meta = metaItem ? await fetch(metaItem.download_url).then(r => r.json()).catch(() => ({})) : {};
-      const names = new Map((meta.tracks || []).map(t => [t.file, t.title]));
-      const songFiles = new Map(items.filter(i => /\.json$/i.test(i.name) && i !== metaItem)
-        .map(i => [i.name.replace(/\.json$/i, '').toLowerCase(), i]));
-      const tracks = items
-        .filter(i => i.type === 'file' && AUDIO_EXT.test(i.name))
-        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
-        .map(i => [i, songFiles.get(i.name.replace(AUDIO_EXT, '').toLowerCase())])
-        .map(([i, song]) => ({
-          title: names.get(i.name) || i.name.replace(AUDIO_EXT, '').replace(/^\s*\d{1,3}\s*[-._)\s]\s*/, '').replace(/_+/g, ' '),
-          file: i.name,
-          size: i.size,
-          hash: i.sha,
-          url: i.path.split('/').map(encodeURIComponent).join('/'),
-          rawUrl: i.download_url,
-          githubUrl: i.html_url,
-          ...(song && { infoUrl: song.path.split('/').map(encodeURIComponent).join('/'), infoRawUrl: song.download_url }),
-        }));
-      return {
-        id: f.name,
-        title: meta.title || f.name,
-        artist: meta.artist || '',
-        year: meta.year || '',
-        color: meta.color || '#8b2e24',
-        notes: meta.notes || '',
-        hidden: meta.hidden === true,
-        folder: f.path,
-        githubUrl: f.html_url,
-        tracks,
-      };
-    }));
+  // Gets the albums with these codes. An album only counts as gone if the site
+  // itself is there; otherwise "complete" is false and nothing may be deleted.
+  async function fetchLibrary(codes, known = []) {
+    const [site, ...found] = await Promise.all([
+      getJson(CFG.inventoryUrl || 'tapes/inventory.json').catch(() => null),
+      ...codes.map(code => getJson(albumUrl(code)).catch(() => undefined)),
+    ]);
+    const albums = [], gone = [];
+    let complete = !!site;
+    codes.forEach((code, i) => {
+      if (found[i]) { albums.push({ code, tape: found[i] }); return; }
+      if (found[i] === null && site) { gone.push(code); return; }
+      complete = false;
+      const old = known.find(a => a.code === code);
+      if (old) albums.push(old);
+    });
+    return { app: site?.app, albums, gone, complete };
+  }
+
+  // Devices that were used before there were codes keep the tapes they had.
+  async function codesOfSavedSongs() {
+    const folders = await downloads?.savedTapes() || [];
+    const found = await Promise.all(folders.map(f => getJson(`codes/by-folder/${f}.json`).catch(() => undefined)));
+    return { codes: found.filter(Boolean).map(f => f.code), sure: !found.includes(undefined) };
+  }
+
+  // ---------- The + ----------
+  const addBox = $('add'), addCode = $('add-code');
+
+  function askForCode() {
+    if (!library || addBox.open) return;
+    addCode.value = '';
+    $('add-error').textContent = '';
+    addBox.showModal();
+  }
+
+  $('add-cancel').addEventListener('click', () => addBox.close());
+  $('add-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const code = cleanCode(addCode.value);
+    const go = $('add-go'), error = $('add-error');
+    if (!code || go.disabled) return;
+    go.disabled = true;
+    error.textContent = '';
+    try {
+      const tape = await getJson(albumUrl(code));
+      if (!tape) {
+        error.textContent = 'No album has that code. Check the spelling and try again.';
+        addCode.select();
+        return;
+      }
+      if (addBox.open) addAlbum(code, tape); // not if it was cancelled meanwhile
+    } catch {
+      error.textContent = "Can't reach the library. Check your connection and try again.";
+    } finally {
+      go.disabled = false;
+    }
+  });
+
+  function addAlbum(code, tape) {
+    if (!library.albums.some(a => a.code === code)) {
+      library.albums.push({ code, tape });
+      saveCodes([...savedCodes() || [], code]);
+      downloads?.saveExtra(albumUrl(code));
+    }
+    showLibrary();
+    addBox.close();
+    setView('tapes');
+    status('');
+    const box = document.querySelector(`.tape-box[data-id="${CSS.escape(tape.id)}"]`);
+    box.scrollIntoView({ inline: 'center', block: 'nearest' });
+    box.classList.add('new');
+    box.focus({ preventScroll: true });
   }
 
   const trackUrl = t => (CFG.audioSource === 'raw' && t.rawUrl ? t.rawUrl : t.url);
   const infoUrl = t => (CFG.audioSource === 'raw' && t.infoRawUrl ? t.infoRawUrl : t.infoUrl);
 
   // =====================================================================
-  // Special shelves (?shelf=<name>, defined in tapes/shelves.json)
-  // =====================================================================
-
-  async function loadShelves(otherwise = {}) {
-    try {
-      const res = await fetch(CFG.shelvesUrl || 'tapes/shelves.json', { cache: 'no-cache' });
-      return res.ok ? await res.json() : otherwise;
-    } catch {
-      return otherwise;
-    }
-  }
-
-  // Returns the tapes to show. Without a (known) shelf name that's every tape
-  // not marked "hidden" in its tape.json.
-  function openShelf(allTapes, shelves, name) {
-    const id = (name || '').trim().toLowerCase();
-    const shelf = Object.hasOwn(shelves, id) ? shelves[id] : null;
-    if (!shelf) {
-      if (id) status(`There's no shelf called "${id}", so here's the main library.`);
-      // blank tapes go to the back of the shelf
-      return allTapes.filter(t => !t.hidden).sort((a, b) => !a.tracks.length - !b.tracks.length);
-    }
-
-    const title = shelf.title || id;
-    $('shelf-title').textContent = title;
-    document.title = `${title} · The Reels`;
-    // so "Add to Home Screen" reopens this shelf rather than the main library
-    document.querySelector('link[rel="manifest"]').href = `manifests/${id}.webmanifest`;
-    document.querySelector('meta[name="apple-mobile-web-app-title"]').content = title;
-
-    if (shelf.tapes === 'all') return [...allTapes].sort((a, b) => !a.tracks.length - !b.tracks.length);
-    return (shelf.tapes || []).map(tid => allTapes.find(t => t.id === tid)).filter(Boolean);
-  }
-
-  // =====================================================================
   // Shelf
   // =====================================================================
+
+  function showLibrary() {
+    state.tapes = library.albums.map(a => a.tape);
+    renderShelf();
+    const none = !state.tapes.length;
+    $('slot-big').textContent = none ? 'Add an album' : 'Select a tape';
+    $('slot-small').textContent = none ? 'with its code' : 'from the library';
+    $('deck-empty').textContent = none
+      ? 'No tape loaded, and the library is empty. Add an album with its code.'
+      : 'No tape loaded. Select one from the library above, or press Play for the first one.';
+    if (!state.tape) $('np-track').textContent = $('slot-big').textContent;
+  }
 
   function renderShelf() {
     const shelf = $('shelf');
     shelf.replaceChildren();
-    if (!state.tapes.length) {
-      shelf.append(el('p', { class: 'loading-note' }, 'The shelf is empty. Add a folder to tapes/ and rebuild the inventory.'));
-      return;
-    }
     for (const tape of state.tapes) {
       const pictures = art.forTape(tape);
       shelf.append(el('button', {
@@ -198,6 +217,7 @@
             tape.tracks.length ? `${tape.tracks.length} songs` : 'Blank tape', tape.year,
           ].filter(Boolean).join(' · ')))));
     }
+    shelf.append(el('button', { type: 'button', class: 'add-box', 'aria-label': 'Add an album', onclick: askForCode }, '+'));
     markLoadedBox();
   }
 
@@ -221,7 +241,7 @@
     $('np-tape').textContent = tape.title + (tape.artist ? ` · ${tape.artist}` : '');
 
     const url = new URL(location.href);
-    url.searchParams.set('tape', tape.id);
+    if (!IS_IOS || INSTALLED) url.searchParams.set('tape', tape.id); // an iPhone's icon should open on the library
     history.replaceState(null, '', url);
 
     renderReelCard();
@@ -234,7 +254,7 @@
     } else {
       songCard?.clear();
       $('np-track').textContent = 'Blank tape';
-      status(`This tape is blank — add audio files to ${tape.folder}/`);
+      status('This tape is blank.');
     }
     updateCounter();
   }
@@ -246,7 +266,7 @@
     setMode('stop');
     cabinet.classList.add('no-tape');
     $('np-tape').textContent = '—';
-    $('np-track').textContent = 'Select a tape';
+    $('np-track').textContent = $('slot-big').textContent;
     const url = new URL(location.href);
     url.searchParams.delete('tape');
     history.replaceState(null, '', url);
@@ -459,6 +479,7 @@
   }
 
   async function play() {
+    if (!state.tape && !state.tapes.length) { askForCode(); return; }
     if (!state.tape && state.tapes.length) { // nothing loaded: take the first tape
       setupAnalyser(); // while the tap still counts as one
       loadTape(state.tapes[0], { autoplay: true });
@@ -570,7 +591,7 @@
     }
     state.wantPlay = false;
     status(navigator.onLine
-      ? `Couldn't load "${t?.title}". Check the file is pushed to GitHub.`
+      ? `Couldn't load "${t?.title}". Try again later.`
       : `You're offline, and "${t?.title}" isn't saved on ${DEVICE}.`);
     setMode('stop');
   });
@@ -578,6 +599,7 @@
   // Tapping the empty spindle points to the tapes.
   $('slot').addEventListener('click', () => {
     setView('tapes');
+    if (!state.tapes.length) { askForCode(); return; }
     const shelf = $('shelf');
     shelf.classList.remove('nudge');
     void shelf.offsetWidth; // start the animation afresh
@@ -599,7 +621,7 @@
   }
 
   document.addEventListener('keydown', e => {
-    if (e.target.closest('input, textarea')) return;
+    if (e.target.closest('input, textarea, dialog')) return;
     if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
     else if (e.code === 'ArrowRight') skip(1);
     else if (e.code === 'ArrowLeft') skip(-1);
@@ -870,20 +892,22 @@
   // =====================================================================
 
   const CHECK_EVERY = 10 * 60 * 1000, CHECK_GAP = 60 * 1000;
-  let library = null;      // { tapes, shelves, app } as last seen on the site
+  let library = null;      // { albums: [{ code, tape }], app } as last seen on the site
   let checkedAt = 0, newPlayer = false;
 
   async function checkForUpdates() {
     if (!library || Date.now() - checkedAt < CHECK_GAP) return;
     checkedAt = Date.now();
-    let found;
-    try { found = await fetchInventory(); } catch { return; } // no connection: later
-    const shelves = await loadShelves(library.shelves);
-    if (found.app && library.app && found.app !== library.app) newPlayer = true;
-    if (JSON.stringify([found.tapes, shelves]) !== JSON.stringify([library.tapes, library.shelves])) {
-      library = { tapes: found.tapes, shelves, app: library.app };
+    const codes = savedCodes() || [];
+    const found = await fetchLibrary(codes, library.albums);
+    if (!found.app) return; // no connection: later
+    if (String(codes) !== String(savedCodes() || [])) { checkedAt = 0; return; } // an album was added meanwhile
+    if (library.app && found.app !== library.app) newPlayer = true;
+    if (found.gone.length) saveCodes(codes.filter(c => !found.gone.includes(c)));
+    if (JSON.stringify(found.albums) !== JSON.stringify(library.albums)) {
+      library = { albums: found.albums, app: library.app || found.app };
       applyLibrary();
-      clearOut();
+      if (found.complete) clearOut();
     }
     reloadIfNew();
   }
@@ -898,19 +922,20 @@
   // versions of songs that had been saved.
   async function clearOut() {
     if (!downloads) return;
-    const tracks = library.tapes.flatMap(t => t.tracks);
-    const extras = [...library.tapes, ...tracks].flatMap(x => [x.infoUrl, ...(x.art || [])]).filter(Boolean);
+    const tapes = library.albums.map(a => a.tape);
+    const tracks = tapes.flatMap(t => t.tracks);
+    const extras = [...tapes, ...tracks].flatMap(x => [x.infoUrl, ...(x.art || [])]).filter(Boolean);
+    extras.push(...library.albums.map(a => albumUrl(a.code)));
     const changed = await downloads.prune(tracks, extras);
     if (changed.length) downloads.keepAll(changed, { signal: new AbortController().signal });
   }
 
   // Show the new library without disturbing a song that's still the same.
   function applyLibrary() {
-    state.tapes = openShelf(library.tapes, library.shelves, new URLSearchParams(location.search).get('shelf'));
-    renderShelf();
+    showLibrary();
     const old = state.tape;
     if (!old) return;
-    const tape = library.tapes.find(t => t.id === old.id);
+    const tape = state.tapes.find(t => t.id === old.id);
     if (!tape) {
       ejectTape();
       status('That tape is no longer in the library.');
@@ -955,21 +980,36 @@
   setView('tapes');
   requestAnimationFrame(frame);
 
-  Promise.all([loadInventory(), loadShelves()]).then(([{ tapes: allTapes, app, complete }, shelves]) => {
-    if (complete) {
-      library = { tapes: allTapes, shelves, app };
-      checkedAt = Date.now();
-    }
+  async function boot() {
     const params = new URLSearchParams(location.search);
-    state.tapes = openShelf(allTapes, shelves, params.get('shelf'));
-    renderShelf();
-    const tape = allTapes.find(t => t.id === params.get('tape'));
+    const asked = codesIn(params.get('code'));
+    let known = savedCodes(), sure = true;
+    if (!known) ({ codes: known, sure } = await codesOfSavedSongs());
+
+    const codes = [...new Set([...known, ...asked])];
+    const found = await fetchLibrary(codes);
+    library = { albums: found.albums, app: found.app };
+    if (found.app) checkedAt = Date.now();
+    if (sure) saveCodes(codes.filter(c => !found.gone.includes(c)));
+    found.albums.forEach(a => downloads?.saveExtra(albumUrl(a.code)));
+    showLibrary();
+
+    const tape = state.tapes.find(t => t.id === params.get('tape'));
     if (tape) loadTape(tape);
-    if (complete) clearOut();
-  }).catch(err => {
-    $('shelf').replaceChildren(el('p', { class: 'loading-note' }, 'Could not reach the tape library.'));
-    status(err.message);
-  });
+
+    const lost = found.gone.filter(c => known.includes(c));
+    const wrong = found.gone.filter(c => !known.includes(c));
+    if (lost.length) status(`No longer in the library: ${lost.join(', ')}.`);
+    else if (wrong.length && !INSTALLED) status(`No album has the code "${wrong.join('" or "')}".`);
+    else if (found.albums.length + found.gone.length < codes.length) status("Can't reach the library. Check your connection.");
+
+    if (found.complete && sure) clearOut();
+  }
+
+  // Without a manifest an iPhone's Home Screen icon opens the address as it is now,
+  // with the codes in it. Other phones share what's saved with the browser.
+  if (IS_IOS) document.querySelector('link[rel="manifest"]')?.remove();
+  boot();
 
   // Opens the player without a connection (needs https or localhost).
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -8,7 +8,7 @@ const APP = 'reels-app-v1'; // shared with js/downloads.js
 const PATIENCE_MS = 4000;
 const SHELL = [
   './', 'css/style.css', 'js/config.js', 'js/downloads.js', 'js/art.js', 'js/lyrics.js', 'js/beam.js', 'js/log.js', 'js/app.js', 'js/install.js',
-  'icon.svg', 'icons/apple-touch-icon.png', 'manifest.webmanifest', 'tapes/inventory.json', 'tapes/shelves.json',
+  'icon.svg', 'icons/apple-touch-icon.png', 'manifest.webmanifest', 'tapes/inventory.json',
 ];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const AUDIO = /\.(mp3|m4a|aac|ogg|oga|opus|webm|flac|wav)$/i;
@@ -41,7 +41,7 @@ async function keptFirst(request) {
 async function networkFirst(e) {
   const { request } = e;
   const app = await caches.open(APP);
-  // ?shelf= and ?tape= are read by the page: it's one and the same file
+  // ?code= and ?tape= are read by the page: it's one and the same file
   const name = request.mode === 'navigate' ? new URL('./', self.registration.scope).href : request;
 
   // "no-cache": ask the server whether it changed, whatever the browser remembers

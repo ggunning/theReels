@@ -97,8 +97,8 @@
         <g id="slot" class="slot" transform="translate(100 104)">
           <circle class="slot-ring" r="91"/>
           <path class="slot-arrow" d="M0-77L15-60H6V-47H-6V-60H-15Z"/>
-          <text y="43" class="slot-big">Select a tape</text>
-          <text y="60" class="slot-small">from the library</text>
+          <text id="slot-big" y="43" class="slot-big">Select a tape</text>
+          <text id="slot-small" y="60" class="slot-small">from the library</text>
         </g>
         <g id="left-mount"><g id="reel-left"></g></g>
         <g id="reel-right"></g>
@@ -176,6 +176,20 @@
       </nav>
     </div>
   </main>
+
+  <!-- ===== What the + asks ===== -->
+  <dialog id="add" class="add" aria-labelledby="add-title">
+    <form id="add-form">
+      <h2 id="add-title">Add an album</h2>
+      <label for="add-code">Type in its code</label>
+      <input id="add-code" type="text" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="add-error" autofocus>
+      <p id="add-error" class="add-error" role="alert"></p>
+      <div class="add-buttons">
+        <button id="add-cancel" type="button">Cancel</button>
+        <button id="add-go" type="submit">Add</button>
+      </div>
+    </form>
+  </dialog>
 
   <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
   <script src="js/config.js"></script>

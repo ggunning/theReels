@@ -169,6 +169,16 @@ window.ReelsDownloads = (() => {
     }
   }
 
+  // The folders of the tapes that have songs on this device.
+  async function savedTapes() {
+    if (!canSave) return [];
+    try {
+      const tapes = new URL('tapes/', document.baseURI).href;
+      const songs = await (await openSongs()).keys();
+      return [...new Set(songs.filter(r => r.url.startsWith(tapes)).map(r => r.url.slice(tapes.length).split('/')[0]))];
+    } catch { return []; }
+  }
+
   // Deletes songs, lyrics and pictures that were replaced or taken off the site.
   // Returns the songs that have a new version, as the old one had been saved.
   async function prune(tracks, extras) {
@@ -184,11 +194,11 @@ window.ReelsDownloads = (() => {
       }
 
       const wanted = new Set(extras.map(url => new URL(url, document.baseURI).href));
-      const tapes = new URL('tapes/', document.baseURI).href;
+      wanted.add(new URL('tapes/inventory.json', document.baseURI).href);
+      const ours = ['tapes/', 'codes/'].map(dir => new URL(dir, document.baseURI).href);
       const app = await caches.open(APP);
       for (const req of await app.keys()) {
-        const isList = /^(inventory|shelves)\.json$/.test(req.url.slice(tapes.length));
-        if (req.url.startsWith(tapes) && !isList && !wanted.has(req.url)) await app.delete(req);
+        if (ours.some(dir => req.url.startsWith(dir)) && !wanted.has(req.url)) await app.delete(req);
       }
       return tracks.filter(t => gone.has(new URL(t.url, document.baseURI).href));
     } catch { return []; } // tidy up another time
@@ -199,6 +209,6 @@ window.ReelsDownloads = (() => {
     init: o => { addressOf = o.addressOf; },
     ready: t => urls.get(key(t)) || null,
     progress: t => inFlight.get(key(t))?.progress || 0,
-    load, focusOn, forget, keepAll, prune,
+    load, focusOn, forget, keepAll, saveExtra, savedTapes, prune,
   };
 })();

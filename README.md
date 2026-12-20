@@ -5,9 +5,9 @@
 **A 1950s reel-to-reel tape player for your phone.**<br>
 Pick a tape off the shelf, press Play and watch the reels turn.
 
-### [▶ Open the player](https://ggunning.github.io/theReels/?tape=tape-06-reel-to-reel-in-the-years)
+### [▶ Open the player](https://ggunning.github.io/theReels/)
 
-<a href="https://ggunning.github.io/theReels/?tape=tape-06-reel-to-reel-in-the-years"><img src="docs/images/player.jpg" width="340" alt="The Reels playing Danny Boy: a metal tape deck with the track list at the top, and a glowing green magic eye that projects the song's title and story over the turning reels"></a>
+<a href="https://ggunning.github.io/theReels/"><img src="docs/images/player.jpg" width="340" alt="The Reels playing Danny Boy: a metal tape deck with the track list at the top, and a glowing green magic eye that projects the song's title and story over the turning reels"></a>
 <img src="docs/images/tapes.jpg" width="340" alt="The empty deck: the painted cover of a tape in the library at the top, a bare spindle on the left saying Select a tape, and an empty reel on the right">
 
 </div>
@@ -31,7 +31,7 @@ Pick a tape off the shelf, press Play and watch the reels turn.
 
 ## Listen
 
-**[Open the player](https://ggunning.github.io/theReels/?tape=tape-06-reel-to-reel-in-the-years)** in any browser, on a phone or a computer.
+**[Open the player](https://ggunning.github.io/theReels/)** in any browser, on a phone or a computer. Albums open with a code: use the link you were given, or tap **+** and type the code in. Each album then stays on your device.
 
 **On a phone,** use **Share → Add to Home Screen** on iPhone or **Install app** on Android, and it opens like any other app.
 
@@ -41,8 +41,8 @@ To run it on your own computer instead, you need [Node.js](https://nodejs.org) a
 npm start
 ```
 
-Then open **http://localhost:8080** and pick a tape.
+Then open **http://localhost:8080** and tap **+**. The codes are in each tape's `tape.json`.
 
 ## Want to add your own tapes?
 
-The [guide](docs/GUIDE.md) explains how to add music, make special links for friends and put the player online.
+The [guide](docs/GUIDE.md) explains how to add music, give your albums a code and put the player online.

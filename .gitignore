@@ -25,3 +25,7 @@ art-drafts/
 
 # the listening log of this computer
 log-service/data/
+
+# made by the build
+/codes/
+/tapes/inventory.json
