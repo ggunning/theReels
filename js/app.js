@@ -530,6 +530,13 @@
 
   downloads?.init({ addressOf: trackUrl });
   songCard?.init({ audio, seek: seekTo, mode: () => state.mode });
+  window.ReelsLog?.init({
+    audio,
+    nowOn: () => {
+      const t = !state.loading && state.tape?.tracks[state.index];
+      return t ? { tape: state.tape.title, song: t.title, length: Math.round(audio.duration) || Math.round(t.duration) || 0 } : null;
+    },
+  });
 
   // While a song is loading, these events are about the silence: ignore them.
   audio.addEventListener('ended', () => {
@@ -665,6 +672,7 @@
     const spin = svg('g', {});
     const pack = svg('circle', { class: 'pack', r: R_MAX });
     const song = svg('circle', { class: 'song-tape' });
+    const winding = svg('circle', { class: 'winding' });
     const sheen = svg('path', { class: 'sheen' });
 
     // flange: a disc with three windows cut out (evenodd fill)
@@ -687,10 +695,9 @@
     }
     hub.append(svg('circle', { class: 'hub-hole', r: 5.5 }));
 
-    spin.append(pack, song, sheen, flange, rim, hub);
-    group.append(svg('circle', { class: 'shade', cx: 2, cy: 7, r: R_FLANGE + 8 }));
+    spin.append(pack, song, winding, sheen, flange, rim, hub);
     group.append(spin);
-    return { spin, pack, song, sheen, cx, cy, turn, angle: Math.random() * 360 };
+    return { spin, pack, song, winding, sheen, cx, cy, turn, angle: Math.random() * 360 };
   }
 
   const reels = {
@@ -701,6 +708,7 @@
   function setPack(reel, r) {
     reel.r = r;
     reel.pack.setAttribute('r', r.toFixed(2));
+    reel.winding.setAttribute('r', (r - TAPE / 2).toFixed(2));
     const [x1, y1] = polar(r - 5, 200), [x2, y2] = polar(r - 5, 250);
     reel.sheen.setAttribute('d', `M ${x1} ${y1} A ${r - 5} ${r - 5} 0 0 1 ${x2} ${y2}`);
   }
@@ -715,10 +723,15 @@
     return [point(from), point(to)];
   }
 
+  // The tape peels off the outermost winding and becomes it on the other side:
+  // same colour, same thickness, edge to edge, so there's no end to be seen.
+  const TAPE = 2.2; // thickness, as in css/style.css
+  const outermost = reel => ({ cx: reel.cx, cy: reel.cy, r: reel.r - TAPE / 2, turn: reel.turn });
+
   function threadTape() {
-    const [off, inL] = straight(reels.left, PIVOT_L);
+    const [off, inL] = straight(outermost(reels.left), PIVOT_L);
     const [outL, inR] = straight(PIVOT_L, PIVOT_R);
-    const [outR, on] = straight(PIVOT_R, reels.right);
+    const [outR, on] = straight(PIVOT_R, outermost(reels.right));
     const round = (pivot, end) => `A${pivot.r} ${pivot.r} 0 0 0 ${end}`;
     $('tape-line').setAttribute('d', `M${off}L${inL}${round(PIVOT_L, outL)}L${inR}${round(PIVOT_R, outR)}L${on}`);
   }
@@ -779,6 +792,7 @@
     threadTape();
 
     updateVu(dt);
+    window.ReelsBeam?.tick(vuLevel);
     if (!state.loading) songCard?.tick();
     else if (state.tape) showProgress();
     requestAnimationFrame(frame);

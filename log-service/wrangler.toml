@@ -1,0 +1,12 @@
+# Settings for Cloudflare. See README.md.
+name = "the-reels-log"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SITE = "https://ggunning.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "the-reels-log"
+database_id = "PASTE-THE-ID-HERE"

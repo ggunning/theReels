@@ -163,7 +163,7 @@ async function looseSongs(dir, meta, problems) {
 
 // A folder exported by Hifireels, dropped in as it is: tracks.json, audio/ and
 // lyrics/. All paths come from tracks.json.
-async function exportedSongs(dir, sub, list, problems) {
+async function exportedSongs(dir, sub, list, meta, problems) {
   if (list.version > 1) throw new Error(`${path.relative(ROOT, path.join(dir, sub, 'tracks.json'))} is version ${list.version}, this script only knows version 1.`);
   const inside = p => {
     const rel = path.posix.join(sub, String(p));
@@ -174,6 +174,7 @@ async function exportedSongs(dir, sub, list, problems) {
   for (const t of [...list.tracks].sort((a, b) => a.number - b.number)) {
     const file = inside(t.audio);
     const size = (await stat(path.join(dir, file)).catch(() => null))?.size;
+    if (size === undefined && (meta.leaveOut || []).includes(t.title)) continue; // not in the public repo
     if (size === undefined) { problems.errors.push(`${path.basename(dir)}/${file} is listed in tracks.json but missing.`); continue; }
     if (t.bytes && size !== t.bytes) problems.warnings.push(`${path.basename(dir)}/${file} is ${size} bytes, tracks.json says ${t.bytes} - copy the folder again.`);
     let info = t.details ? inside(t.details) : null;
@@ -233,7 +234,7 @@ async function buildTape(folder, info, problems) {
     if (list) break;
   }
   if (list && list.format !== 'hifireels-exchange') throw new Error(`tapes/${folder}: tracks.json is not a hifireels-exchange file.`);
-  const songs = list ? await exportedSongs(dir, sub, list, problems) : await looseSongs(dir, meta, problems);
+  const songs = list ? await exportedSongs(dir, sub, list, meta, problems) : await looseSongs(dir, meta, problems);
 
   const art = await findArt(dir, folder, problems, list, sub);
   if (DIST) for (const a of art.tape) await copyInto(path.join(ROOT, a.rel), a.rel);
@@ -241,9 +242,15 @@ async function buildTape(folder, info, problems) {
   const tracks = [];
   for (const [i, s] of songs.entries()) {
     const number = s.number ?? i + 1;
+    // songs are named in tape.json by title: Hifireels may renumber them
+    const named = list => (list || []).some(x => x === number || x === s.title);
+    if (DIST && named(meta.leaveOut)) {
+      problems.heldBack.push(`${folder}: "${s.title}" (leaveOut)`);
+      continue;
+    }
     const songArt = art.songs.get(number) || [];
-    // the owner can settle songs Hifireels couldn't ("unknown"), not protected ones
-    if ((meta.freeSongs || []).includes(number)) {
+    // the owner can settle songs that Hifireels couldn't ("unknown"), not protected ones
+    if (named(meta.freeSongs)) {
       if (s.rights === 'protected') problems.warnings.push(`${folder}: "${s.title}" is protected, "freeSongs" doesn't change that.`);
       else {
         s.rights = 'free';
@@ -264,7 +271,7 @@ async function buildTape(folder, info, problems) {
     const relUrl = urlPath('tapes', folder, ...s.file.split('/'));
     const infoPath = s.song && urlPath('tapes', folder, ...s.info.split('/'));
     // lyrics still under copyright never leave this computer or the repo
-    const details = s.song && DIST && (!free || (meta.holdLyrics || []).includes(number)) ? { ...s.song, lyrics: null } : s.song;
+    const details = s.song && DIST && (!free || named(meta.holdLyrics)) ? { ...s.song, lyrics: null } : s.song;
     const infoUrl = s.song && `${infoPath}?v=${fingerprint(JSON.stringify(details))}`;
     tracks.push({
       title: s.title,
@@ -376,7 +383,7 @@ async function main() {
   console.log(`Wrote ${path.relative(ROOT, OUT_FILE)} (${tapes.length} tapes)`);
   for (const name of shelves) console.log(`  shelf: ${info.pagesUrl}?shelf=${name}`);
   if (problems.heldBack.length) {
-    console.log(`Left out of the public site, not marked as free (${problems.heldBack.length}):`);
+    console.log(`Left out of the public site (${problems.heldBack.length}):`);
     problems.heldBack.forEach(s => console.log('  ' + s));
   }
   problems.warnings.forEach(w => console.warn('WARNING: ' + w));

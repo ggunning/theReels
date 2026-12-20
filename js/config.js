@@ -15,4 +15,7 @@ window.REELS_CONFIG = {
   //   'pages' - same site as the player (GitHub Pages). Recommended.
   //   'raw'   - raw.githubusercontent.com straight from the repo.
   audioSource: 'pages',
+
+  // Where plays are counted (log-service/README.md). Empty: not at all.
+  logUrl: '',
 };

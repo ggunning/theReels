@@ -113,8 +113,9 @@ Then run `npm run inventory`. Order, titles, facts and lyrics come from
 which makes the public site, leaves out songs marked `protected` or `unknown`
 and lists them. To publish those recordings too, put `"publishAll": true` in
 `tape.json`. Their lyrics stay out either way. If you know that a song marked
-`unknown` is free, add its number, as in `"freeSongs": [8]`, and its lyrics are
-published too. `"holdLyrics": [3]` keeps the lyrics of a song off the public site
+`unknown` is free, add its title, as in `"freeSongs": ["The Cobbler"]`, and its lyrics are
+published too. `"leaveOut": ["..."]` keeps a recording off the public site altogether.
+`"holdLyrics": ["..."]` keeps the lyrics of a song off the public site
 whatever its mark says; the recording is still published. To keep the words out of a
 public repo as well, list the song's `.json` and `.lrc` in `.gitignore` and put a copy of
 the `.json` with `"lyrics": null` in the tape's `facts` folder.
@@ -266,6 +267,9 @@ js/config.js             repo name, audio source
 js/app.js                player, reels animation, magic eye, inventory loading
 js/lyrics.js             song facts, and the projected lyrics
 js/art.js                pictures, and drawn covers where there are none
+js/beam.js               the eye's light: a soft beam to the line being sung
+js/log.js                counts plays per visit, see log-service/README.md
+log-service/             keeps the counts and shows the report
 js/install.js            how to add the app on an iPhone
 icons/                   home screen icons, made from icon.svg
 js/downloads.js          downloads and saves songs

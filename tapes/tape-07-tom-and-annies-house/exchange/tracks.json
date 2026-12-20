@@ -42,7 +42,7 @@
       "lrc": "lyrics/03-hello-hello.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "unknown",
+      "rights": "free",
       "art": []
     },
     {
@@ -56,7 +56,7 @@
       "lrc": "lyrics/04-a-few-sung-lines-and-testing-one-two-three.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "unknown",
+      "rights": "free",
       "art": []
     },
     {
@@ -140,7 +140,7 @@
       "lrc": "lyrics/10-prayer-for-peace.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "protected",
+      "rights": "free",
       "art": [
         "art/10.jpg"
       ]
@@ -188,7 +188,7 @@
       "lrc": "lyrics/13-older-recording-singing-far-away.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "unknown",
+      "rights": "free",
       "art": []
     },
     {
@@ -202,7 +202,7 @@
       "lrc": "lyrics/14-jack-in-the-box-childrens-song.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "unknown",
+      "rights": "free",
       "art": [
         "art/14.jpg"
       ]
@@ -218,7 +218,7 @@
       "lrc": null,
       "has_lyrics": false,
       "timed": false,
-      "rights": "unknown",
+      "rights": "free",
       "art": []
     },
     {
@@ -232,7 +232,7 @@
       "lrc": null,
       "has_lyrics": false,
       "timed": false,
-      "rights": "unknown",
+      "rights": "free",
       "art": []
     },
     {
@@ -262,7 +262,7 @@
       "lrc": null,
       "has_lyrics": false,
       "timed": false,
-      "rights": "unknown",
+      "rights": "free",
       "art": []
     },
     {
@@ -276,224 +276,10 @@
       "lrc": "lyrics/19-scarlet-ribbons-for-her-hair.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "protected",
+      "rights": "free",
       "art": [
         "art/19.jpg"
       ]
-    },
-    {
-      "number": 20,
-      "id": "20-theres-a-heartache-following-me",
-      "title": "There's a Heartache Following Me",
-      "duration": 46.8,
-      "audio": "audio/20-theres-a-heartache-following-me.mp3",
-      "bytes": 738907,
-      "details": "lyrics/20-theres-a-heartache-following-me.json",
-      "lrc": "lyrics/20-theres-a-heartache-following-me.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "protected",
-      "art": [
-        "art/20.jpg"
-      ]
-    },
-    {
-      "number": 21,
-      "id": "21-talk-between-two-songs",
-      "title": "Talk between two songs",
-      "duration": 29.15,
-      "audio": "audio/21-talk-between-two-songs.mp3",
-      "bytes": 457832,
-      "details": "lyrics/21-talk-between-two-songs.json",
-      "lrc": "lyrics/21-talk-between-two-songs.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "unknown",
-      "art": []
-    },
-    {
-      "number": 22,
-      "id": "22-whos-sorry-now",
-      "title": "Who's Sorry Now?",
-      "duration": 56.45,
-      "audio": "audio/22-whos-sorry-now.mp3",
-      "bytes": 850496,
-      "details": "lyrics/22-whos-sorry-now.json",
-      "lrc": "lyrics/22-whos-sorry-now.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "protected",
-      "art": [
-        "art/22.jpg"
-      ]
-    },
-    {
-      "number": 23,
-      "id": "23-talk-and-laughter-at-the-party",
-      "title": "Talk and laughter at the party",
-      "duration": 114.3,
-      "audio": "audio/23-talk-and-laughter-at-the-party.mp3",
-      "bytes": 1879304,
-      "details": "lyrics/23-talk-and-laughter-at-the-party.json",
-      "lrc": "lyrics/23-talk-and-laughter-at-the-party.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "unknown",
-      "art": []
-    },
-    {
-      "number": 24,
-      "id": "24-the-tape-starts-up",
-      "title": "The tape starts up",
-      "duration": 4.84,
-      "audio": "audio/24-the-tape-starts-up.mp3",
-      "bytes": 38336,
-      "details": "lyrics/24-the-tape-starts-up.json",
-      "lrc": null,
-      "has_lyrics": false,
-      "timed": false,
-      "rights": "unknown",
-      "art": []
-    },
-    {
-      "number": 25,
-      "id": "25-home-boys-home",
-      "title": "Home Boys Home",
-      "duration": 156.12,
-      "audio": "audio/25-home-boys-home.mp3",
-      "bytes": 2346488,
-      "details": "lyrics/25-home-boys-home.json",
-      "lrc": "lyrics/25-home-boys-home.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "free",
-      "art": []
-    },
-    {
-      "number": 26,
-      "id": "26-noes-demure",
-      "title": "Noes Demure",
-      "duration": 51.04,
-      "audio": "audio/26-noes-demure.mp3",
-      "bytes": 797696,
-      "details": "lyrics/26-noes-demure.json",
-      "lrc": "lyrics/26-noes-demure.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "unknown",
-      "art": []
-    },
-    {
-      "number": 27,
-      "id": "27-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill",
-      "title": "From the Candy Store on the Corner to the Chapel on the Hill",
-      "duration": 121.58,
-      "audio": "audio/27-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.mp3",
-      "bytes": 1806455,
-      "details": "lyrics/27-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.json",
-      "lrc": "lyrics/27-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "free",
-      "art": []
-    },
-    {
-      "number": 28,
-      "id": "28-danny-boy",
-      "title": "Danny Boy",
-      "duration": 166.7,
-      "audio": "audio/28-danny-boy.mp3",
-      "bytes": 2533520,
-      "details": "lyrics/28-danny-boy.json",
-      "lrc": "lyrics/28-danny-boy.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "free",
-      "art": []
-    },
-    {
-      "number": 29,
-      "id": "29-i-may-never-pass-this-way-again",
-      "title": "I May Never Pass This Way Again",
-      "duration": 95.21,
-      "audio": "audio/29-i-may-never-pass-this-way-again.mp3",
-      "bytes": 1463466,
-      "details": "lyrics/29-i-may-never-pass-this-way-again.json",
-      "lrc": "lyrics/29-i-may-never-pass-this-way-again.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "free",
-      "art": []
-    },
-    {
-      "number": 30,
-      "id": "30-the-holy-ground",
-      "title": "The Holy Ground",
-      "duration": 144.16,
-      "audio": "audio/30-the-holy-ground.mp3",
-      "bytes": 2211800,
-      "details": "lyrics/30-the-holy-ground.json",
-      "lrc": "lyrics/30-the-holy-ground.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "free",
-      "art": []
-    },
-    {
-      "number": 31,
-      "id": "31-courting-in-the-kitchen",
-      "title": "Courting in the Kitchen",
-      "duration": 95.96,
-      "audio": "audio/31-courting-in-the-kitchen.mp3",
-      "bytes": 1529624,
-      "details": "lyrics/31-courting-in-the-kitchen.json",
-      "lrc": "lyrics/31-courting-in-the-kitchen.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "free",
-      "art": []
-    },
-    {
-      "number": 32,
-      "id": "32-the-day-we-went-to-rothesay-o",
-      "title": "The Day We Went to Rothesay, O",
-      "duration": 147.85,
-      "audio": "audio/32-the-day-we-went-to-rothesay-o.mp3",
-      "bytes": 2199872,
-      "details": "lyrics/32-the-day-we-went-to-rothesay-o.json",
-      "lrc": "lyrics/32-the-day-we-went-to-rothesay-o.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "unknown",
-      "art": []
-    },
-    {
-      "number": 33,
-      "id": "33-the-cobbler",
-      "title": "The Cobbler",
-      "duration": 127.63,
-      "audio": "audio/33-the-cobbler.mp3",
-      "bytes": 1888568,
-      "details": "lyrics/33-the-cobbler.json",
-      "lrc": "lyrics/33-the-cobbler.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "free",
-      "art": []
-    },
-    {
-      "number": 34,
-      "id": "34-pennies-from-heaven",
-      "title": "Pennies from Heaven",
-      "duration": 101.0,
-      "audio": "audio/34-pennies-from-heaven.mp3",
-      "bytes": 1596848,
-      "details": "lyrics/34-pennies-from-heaven.json",
-      "lrc": "lyrics/34-pennies-from-heaven.lrc",
-      "has_lyrics": true,
-      "timed": true,
-      "rights": "free",
-      "art": []
     }
   ],
   "art": [

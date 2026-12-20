@@ -13,6 +13,7 @@ import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
+import { start as startLog } from '../log-service/local.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.argv[2] || process.env.PORT || 8080);
@@ -58,3 +59,5 @@ createServer(async (req, res) => {
     for (const n of nets || []) if (n.family === 'IPv4' && !n.internal) console.log(`  on your network:  http://${n.address}:${PORT}`);
   }
 });
+
+if (!process.env.NO_LOG) startLog();

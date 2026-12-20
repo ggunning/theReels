@@ -59,7 +59,7 @@
               <radialGradient id="g-pack" cx="50%" cy="50%" r="50%">
                 <stop offset=".6" stop-color="#3a2416"/>
                 <stop offset=".92" stop-color="#5a3a24"/>
-                <stop offset="1" stop-color="#2b190e"/>
+                <stop offset="1" stop-color="#4a2f1d"/>
               </radialGradient>
               <linearGradient id="g-chrome" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#fafafa"/>
@@ -81,6 +81,9 @@
                 <stop offset="1" stop-color="#b9ffd2"/>
               </radialGradient>
             </defs>
+        <!-- the reels' shadows lie under the tape, so it keeps one colour all the way -->
+        <circle id="shade-left" class="shade" cx="102" cy="111" r="100"/>
+        <circle class="shade" cx="302" cy="111" r="100"/>
         <g id="tape-path" class="tape-path">
           <path id="tape-line" />
         </g>
@@ -108,7 +111,7 @@
       </svg>
       <p id="deck-empty" class="sr-only">No tape loaded. Select one from the library above, or press Play for the first one.</p>
       <p class="deck-label deck-loading"><span id="deck-loading" role="status"></span> <span id="deck-progress" aria-hidden="true"></span></p>
-      <div class="beam" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"><canvas id="beam"></canvas></div>
       <div id="lyrics" class="lyrics" role="group" aria-label="Lyrics" hidden>
         <div id="song-card" class="song-card" hidden>
           <h2 id="song-title">About this song</h2>
@@ -116,6 +119,7 @@
         </div>
         <ol id="lyrics-lines" role="list"></ol>
       </div>
+      <p id="log-note" class="log-note" hidden>Plays are counted, without names or cookies.</p>
       <p id="status" class="status" role="status"></p>
       <aside id="install" class="install" hidden aria-label="Add The Reels to your Home Screen">
         <img src="icons/apple-touch-icon.png" width="48" height="48" alt="">
@@ -178,6 +182,8 @@
   <script src="js/downloads.js"></script>
   <script src="js/art.js"></script>
   <script src="js/lyrics.js"></script>
+  <script src="js/beam.js"></script>
+  <script src="js/log.js"></script>
   <script src="js/app.js"></script>
   <script src="js/install.js"></script>
 </body>

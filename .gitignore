@@ -6,19 +6,30 @@ Thumbs.db
 art-drafts/
 
 # Words of songs by other writers: they stay on this computer (facts/ has the rest)
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/01-theres-a-heartache-following-me.json
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/01-theres-a-heartache-following-me.lrc
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/02-talk-between-two-songs.json
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/02-talk-between-two-songs.lrc
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/02-talk-between-two-songs.mp3
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/art/02.jpg
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/03-whos-sorry-now.json
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/03-whos-sorry-now.lrc
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/04-talk-and-laughter-at-the-party.json
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/04-talk-and-laughter-at-the-party.lrc
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/04-talk-and-laughter-at-the-party.mp3
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/art/04.jpg
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/07-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.json
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/07-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.lrc
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/09-i-may-never-pass-this-way-again.json
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/09-i-may-never-pass-this-way-again.lrc
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/14-pennies-from-heaven.json
+/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/14-pennies-from-heaven.lrc
 /tapes/tape-07-tom-and-annies-house/exchange/lyrics/10-prayer-for-peace.json
 /tapes/tape-07-tom-and-annies-house/exchange/lyrics/10-prayer-for-peace.lrc
 /tapes/tape-07-tom-and-annies-house/exchange/lyrics/14-jack-in-the-box-childrens-song.json
 /tapes/tape-07-tom-and-annies-house/exchange/lyrics/14-jack-in-the-box-childrens-song.lrc
 /tapes/tape-07-tom-and-annies-house/exchange/lyrics/19-scarlet-ribbons-for-her-hair.json
 /tapes/tape-07-tom-and-annies-house/exchange/lyrics/19-scarlet-ribbons-for-her-hair.lrc
-/tapes/tape-07-tom-and-annies-house/exchange/lyrics/20-theres-a-heartache-following-me.json
-/tapes/tape-07-tom-and-annies-house/exchange/lyrics/20-theres-a-heartache-following-me.lrc
-/tapes/tape-07-tom-and-annies-house/exchange/lyrics/22-whos-sorry-now.json
-/tapes/tape-07-tom-and-annies-house/exchange/lyrics/22-whos-sorry-now.lrc
-/tapes/tape-07-tom-and-annies-house/exchange/lyrics/27-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.json
-/tapes/tape-07-tom-and-annies-house/exchange/lyrics/27-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.lrc
-/tapes/tape-07-tom-and-annies-house/exchange/lyrics/29-i-may-never-pass-this-way-again.json
-/tapes/tape-07-tom-and-annies-house/exchange/lyrics/29-i-may-never-pass-this-way-again.lrc
-/tapes/tape-07-tom-and-annies-house/exchange/lyrics/34-pennies-from-heaven.json
-/tapes/tape-07-tom-and-annies-house/exchange/lyrics/34-pennies-from-heaven.lrc
+
+# the listening log of this computer
+log-service/data/

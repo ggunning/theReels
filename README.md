@@ -25,7 +25,9 @@ Pick a tape off the shelf, press Play and watch the reels turn.
 
 ## Now on the shelf
 
-**Reel to Reel in the Years**: ten songs from old tape recordings, from *Home Boys Home* to *Pennies from Heaven*.
+**Reel to Reel in the Years**: songs from old tape recordings, from *Home Boys Home* to *Pennies from Heaven*.
+
+**Tom and Annie's House**: a family tape, with nursery rhymes, singing and talk.
 
 ## Listen
 

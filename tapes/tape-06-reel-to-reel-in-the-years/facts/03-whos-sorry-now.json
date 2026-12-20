@@ -1,0 +1,22 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Who's Sorry Now?",
+  "collection": "Reel to Reel in the Years",
+  "number": 3,
+  "duration": 56.45,
+  "written": {
+    "year": 1923,
+    "by": "Ted Snyder (music), Bert Kalmar and Harry Ruby (words)"
+  },
+  "famous_version": {
+    "title": "Who's Sorry Now",
+    "singer": "Connie Francis",
+    "year": 1957
+  },
+  "sung_by": null,
+  "rights": "free",
+  "note": "A song from 1923, a hit for Connie Francis in 1958. Free in the United States, in Europe protected until the end of 2044, because Harry Ruby died in 1974. Marked as public domain on the owner's word, 20 December 2026.",
+  "language": "en",
+  "lyrics": null
+}
