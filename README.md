@@ -5,7 +5,9 @@
 **A 1950s reel-to-reel tape player for your phone.**<br>
 Pick a tape off the shelf, press Play and watch the reels turn.
 
-<img src="docs/images/player.jpg" width="380" alt="The Reels playing Danny Boy: two tape reels, a glowing VU meter, a tape counter and chunky cream buttons, with a card about the song underneath">
+### [▶ Open the player](https://ggunning.github.io/theReels/?tape=tape-06-reel-to-reel-in-the-years)
+
+<a href="https://ggunning.github.io/theReels/?tape=tape-06-reel-to-reel-in-the-years"><img src="docs/images/player.jpg" width="380" alt="The Reels playing Danny Boy: two tape reels, a glowing VU meter, a tape counter and chunky cream buttons, with a card about the song underneath"></a>
 
 </div>
 
@@ -30,15 +32,17 @@ Pick a tape off the shelf, press Play and watch the reels turn.
 
 ## Listen
 
-The player isn't online yet. To run it on your own computer you need [Node.js](https://nodejs.org) and a copy of this project. In its folder, run:
+**[Open the player](https://ggunning.github.io/theReels/?tape=tape-06-reel-to-reel-in-the-years)** in any browser, on a phone or a computer.
+
+**On a phone,** use **Share → Add to Home Screen** on iPhone or **Install app** on Android, and it opens like any other app.
+
+To run it on your own computer instead, you need [Node.js](https://nodejs.org) and a copy of this project. In its folder, run:
 
 ```sh
 npm start
 ```
 
 Then open **http://localhost:8080** and pick a tape.
-
-**On a phone,** once it is online, use **Share → Add to Home Screen** on iPhone or **Install app** on Android, and it opens like any other app.
 
 ## Want to add your own tapes?
 
