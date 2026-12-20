@@ -225,7 +225,7 @@ window.ReelsSongCard = (() => {
   }
 
   // Called on every animation frame. The audio element is the only clock, so
-  // pausing, seeking and winding need no handling of their own.
+  // pausing, seeking and changing songs need no handling of their own.
   function tick() {
     if (!player || box.hidden || !song || !song.lyrics || !song.lyrics.timed) return;
     const t = player.audio.currentTime;

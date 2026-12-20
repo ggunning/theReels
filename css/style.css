@@ -147,8 +147,6 @@ ol { list-style: none; }
 .rc-art img { flex: none; width: 96px; height: 96px; object-fit: cover; border-radius: 4px; scroll-snap-align: start; box-shadow: 0 4px 10px rgba(0,0,0,.5); }
 #rc-title { font-family: var(--script); font-weight: normal; font-size: 1.5rem; line-height: 1.15; color: #f6e3b8; }
 #rc-about { font-size: .8rem; color: #d9bd8c; }
-.keep { min-height: 44px; margin-top: 4px; padding: 6px 12px; border: 1px solid rgba(243, 196, 107, .55); border-radius: 4px; background: rgba(0,0,0,.25); color: #f6e3b8; font-size: .78rem; text-align: left; cursor: pointer; }
-.keep-note { font-size: .78rem; color: #ffb59f; }
 
 .tracks button {
   display: flex;
@@ -264,12 +262,17 @@ ol { list-style: none; }
 
 .reel .flange { fill: url(#g-flange); stroke: #6b6861; stroke-width: 1; }
 .reel .pack { fill: url(#g-pack); }
+/* the tape of the current song: to come on the left, played on the right */
+.reel .song-tape { fill: none; stroke: #ffc978; opacity: .34; transition: opacity 1s; }
+#reel-right .song-tape { opacity: .28; }
+.playing #reel-left .song-tape { animation: breathe 5s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .48; } }
 .reel .hub { fill: url(#g-chrome); stroke: #555; stroke-width: 1; }
 .reel .hub-hole { fill: #2a2a2a; }
 .reel .sheen { stroke: rgba(255,255,255,.18); stroke-width: 1.2; fill: none; }
-.tape-path line { stroke: #1d0f07; stroke-width: 2; }
+.tape-path path { fill: none; stroke: #a3714a; stroke-width: 2.2; }
 .tape-path { transition: opacity .4s; }
-.no-tape .tape-path, .no-tape .pack, .no-tape .sheen { opacity: 0; }
+.no-tape .tape-path, .no-tape .pack, .no-tape .sheen, .no-tape .song-tape { opacity: 0 !important; }
 
 .eye { cursor: pointer; }
 .eye-light { transition: opacity .6s; }
@@ -344,5 +347,5 @@ ol { list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .view, .art img, .beam, .tape-box, .key, .eye-light { transition: none !important; }
-  .projecting.playing .beam { animation: none; }
+  .projecting.playing .beam, .playing #reel-left .song-tape { animation: none; }
 }

@@ -57,9 +57,10 @@ After that every push to `main` publishes the site.
 Songs are downloaded whole and played from the local copy. iPhones only stream
 from servers that can send part of a file, which Cloudflare Pages doesn't do.
 
-- The current song and the next one are downloaded automatically and saved.
-- **Keep this tape on my phone**, above the track list, saves the whole tape for
-  use without a connection. Press it again later to remove the songs.
+- The current song and the next one are downloaded first. Then the rest of the tape
+  follows and stays saved, so every tape that has been opened plays without a
+  connection. That takes about 1 MB per minute of music, also over mobile data.
+- Songs that are replaced or taken off the site are cleared from the device.
 - A song is only downloaded again when its file changes: the inventory holds a
   fingerprint (`hash`) of each one.
 - If a download fails, the player streams the song instead.
@@ -231,12 +232,13 @@ can open it on your phone over the same Wi-Fi.
 - Open the link and use **Share → Add to Home Screen** (iOS) or **Install app**
   (Android). It then opens full-screen like an app. iPhones and iPads get a short
   note explaining this (`js/install.js`), which stays away for 30 days once closed.
-- On an iPhone, save tapes from the Home Screen app: it doesn't share saved songs
-  with Safari.
+- On an iPhone, open a tape once in the Home Screen app to have it offline there:
+  the app doesn't share saved songs with Safari.
 - Lock-screen and headphone controls work (play/pause/next/previous).
-- Controls: **Play** toggles play/pause, **Stop**, **Rew / F.Fwd** wind through
-  the tape at speed (press again to release), **Eject** puts the tape back on
-  the shelf.
+- Controls: **Play** toggles play/pause, **Stop**, **Rew / F.Fwd** go to the
+  previous or next song, **Eject** puts the tape back on the shelf.
+- The soft glow on the left reel is the tape the current song will still use up, and
+  on the right reel what it has used. Its width follows the song's length.
 - **Tapes**, **Songs** and **Playing** at the top change what's shown above the reels.
   The music plays on. Tap a song in the list to jump to it.
 

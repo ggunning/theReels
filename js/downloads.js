@@ -142,42 +142,31 @@ window.ReelsDownloads = (() => {
   // Whole tapes
   // =====================================================================
 
-  async function savedCount(tracks) {
-    if (!canSave) return 0;
-    try {
-      const have = new Set((await (await openSongs()).keys()).map(r => r.url));
-      return tracks.filter(t => have.has(new URL(key(t)).href)).length;
-    } catch { return 0; }
-  }
-
-  async function keepAll(tracks, { onProgress, signal, extras = [] }) {
+  // Saves all songs of a tape, one after the other. A song that fails is skipped;
+  // it gets another chance the next time.
+  async function keepAll(tracks, { signal, extras = [] }) {
+    if (!canSave) return;
+    // ask the browser not to clear them out (Firefox would bother the listener about it)
+    if (!/Firefox/.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => {});
     extras.forEach(saveExtra);
-    navigator.storage?.persist?.().catch(() => {}); // ask not to be cleared out
-    for (let i = 0; i < tracks.length; i++) {
+    for (const t of tracks) {
       if (signal.aborted) return;
-      onProgress(i);
       const stop = () => {
-        const k = key(tracks[i]), entry = inFlight.get(k);
+        const k = key(t), entry = inFlight.get(k);
         if (!entry) return;
         entry.keep = false;
         if (!focus.has(k)) cancel(k);
       };
       signal.addEventListener('abort', stop, { once: true });
       try {
-        const { stored } = await download(tracks[i], { keep: true });
-        if (!stored) throw new Error('there is no room left on this device');
+        const { stored } = await download(t, { keep: true });
+        if (!stored) return; // no room left on this device
       } catch (err) {
-        if (signal.aborted) return;
-        throw err;
+        if (!signal.aborted) console.warn(`Couldn't save "${t.title}":`, err.message);
       } finally {
         signal.removeEventListener('abort', stop);
       }
     }
-  }
-
-  async function removeAll(tracks) {
-    const songs = await openSongs();
-    await Promise.all(tracks.map(t => songs.delete(key(t))));
   }
 
   // Clears out songs that were replaced or taken off the site.
@@ -195,6 +184,6 @@ window.ReelsDownloads = (() => {
     init: o => { addressOf = o.addressOf; },
     ready: t => urls.get(key(t)) || null,
     progress: t => inFlight.get(key(t))?.progress || 0,
-    load, focusOn, forget, savedCount, keepAll, removeAll, prune,
+    load, focusOn, forget, keepAll, prune,
   };
 })();

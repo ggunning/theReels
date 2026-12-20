@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Tiny static server for previewing the site locally, with HTTP Range support
-// so audio seeking and fast-wind work like they do on GitHub Pages.
+// so audio seeking works like they do on GitHub Pages.
 //
 //   node scripts/serve.mjs [port]      then open http://localhost:8080
 //

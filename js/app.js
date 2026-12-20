@@ -17,13 +17,13 @@
     tapes: [],           // the tapes on the shelf being shown
     tape: null,
     index: 0,
-    mode: 'stop',        // stop | play | pause | ff | rew
+    mode: 'stop',        // stop | play | pause
     durations: [],
-    windTimer: null,
+    whirl: null,         // { dir, until }: the reels racing to another song
     wantPlay: false,     // the listener pressed play (the song may not be here yet)
     loading: false,      // waiting for the current song to download
     source: '',          // local | stream
-    startAt: null,       // seconds into the song, or 'end', once it's ready
+    startAt: null,       // seconds into the song, once it's ready
     ticket: 0,           // tells a finished download whether it's still wanted
   };
 
@@ -204,7 +204,6 @@
   // =====================================================================
 
   function loadTape(tape, { autoplay = false } = {}) {
-    stopWinding();
     unloadTrack();
     state.tape = tape;
     state.index = 0;
@@ -234,7 +233,6 @@
   }
 
   function ejectTape() {
-    stopWinding();
     unloadTrack();
     songCard?.clear();
     state.tape = null;
@@ -284,6 +282,7 @@
     state.startAt = null;
     setLoading(false);
     emptyAudio();
+    keeping?.abort();
     downloads?.focusOn([]);
   }
 
@@ -301,7 +300,8 @@
     audio.loop = false;
     audio.src = url;
     if (state.wantPlay) play();
-    else if (state.mode !== 'ff' && state.mode !== 'rew') fetchNext();
+    else fetchNext();
+    if (!keeping || keeping.signal.aborted) keepTape();
   }
 
   // Have the next song ready before this one ends: with the screen locked
@@ -311,12 +311,12 @@
     if (next && !state.loading) downloads?.load(next).catch(() => {});
   }
 
-  function setTrack(i, autoplay, startAt = null) {
+  function setTrack(i, autoplay) {
     const tape = state.tape;
     if (!tape || !tape.tracks[i]) return;
     state.index = i;
     const t = tape.tracks[i];
-    state.startAt = startAt;
+    state.startAt = null;
     state.wantPlay = !!autoplay;
     const ticket = ++state.ticket;
 
@@ -336,6 +336,7 @@
         });
     }
     downloads?.focusOn([t, tape.tracks[i + 1]].filter(Boolean));
+    if (state.loading) keeping?.abort(); // this song first, saving the rest goes on after
 
     songCard?.load(infoUrl(t)); // not awaited: the song plays with or without it
     $('np-track').textContent = `${i + 1}. ${t.title}`;
@@ -376,14 +377,13 @@
     }
     tape.tracks.forEach((t, i) => {
       list.append(el('li', { 'data-i': i },
-        el('button', { onclick: () => { stopWinding(); setView('playing'); setTrack(i, true); } },
+        el('button', { onclick: () => { setView('playing'); setTrack(i, true); } },
           el('img', { src: art.forTrack(tape, t)[0], alt: '', loading: 'lazy' }),
           el('span', { class: 'name' }, `${i + 1}. ${t.title}`),
           el('span', { class: 'dur' }, ''))));
     });
     list.scrollTop = 0;
     highlightTrack();
-    renderKeep();
   }
 
   // ---------- Pictures behind the song ----------
@@ -414,56 +414,17 @@
     requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('on')));
   }
 
-  // ---------- Keep this tape on my phone ----------
-  let keeping = null; // { tape, controller }
-  const DEVICE = matchMedia('(pointer: coarse)').matches ? 'my phone' : 'this device';
+  // ---------- Every tape that's opened is kept on the device ----------
+  let keeping = null;
 
-  async function renderKeep(note = '') {
-    const btn = $('btn-keep'), tape = state.tape;
-    $('keep-note').textContent = note;
-    if (!downloads?.canSave || !tape || !tape.tracks.length) { btn.hidden = true; return; }
-    if (keeping?.tape === tape) return; // it's showing its progress
-    const count = await downloads.savedCount(tape.tracks);
-    if (state.tape !== tape || keeping?.tape === tape) return;
-    const all = count === tape.tracks.length;
-    const mb = tape.tracks.reduce((sum, t) => sum + (t.size || 0), 0) / 1048576;
-    btn.dataset.kept = all ? 'yes' : '';
-    btn.textContent = all
-      ? `Saved on ${DEVICE} · Remove`
-      : `Keep this tape on ${DEVICE}${mb ? ` (${mb < 1 ? '<1' : Math.round(mb)} MB)` : ''}`;
-    btn.hidden = false;
+  function keepTape() {
+    keeping?.abort(); // one tape at a time; a half-kept one goes on when it's opened again
+    const tape = state.tape;
+    if (!tape || !downloads) return;
+    keeping = new AbortController();
+    downloads.keepAll(tape.tracks, { extras: tape.art, signal: keeping.signal });
   }
-
-  $('btn-keep').addEventListener('click', async () => {
-    const btn = $('btn-keep'), tape = state.tape;
-    if (!tape) return;
-    if (keeping?.tape === tape) { // pressed again: stop
-      keeping.controller.abort();
-      keeping = null;
-      renderKeep();
-      return;
-    }
-    if (btn.dataset.kept) {
-      await downloads.removeAll(tape.tracks);
-      renderKeep();
-      return;
-    }
-    keeping?.controller.abort(); // one tape at a time
-    const job = keeping = { tape, controller: new AbortController() };
-    let note = '';
-    try {
-      await downloads.keepAll(tape.tracks, {
-        extras: tape.art,
-        signal: job.controller.signal,
-        onProgress: i => { if (state.tape === tape) btn.textContent = `Saving ${i + 1} of ${tape.tracks.length}… · Stop`; },
-      });
-    } catch (err) {
-      note = `Couldn't save the whole tape: ${err.message}.`;
-    }
-    if (keeping !== job) return;
-    keeping = null;
-    if (state.tape === tape) renderKeep(note);
-  });
+  window.addEventListener('online', keepTape); // pick up what was missed
 
   function highlightTrack() {
     document.querySelectorAll('#rc-tracks li').forEach(li =>
@@ -477,8 +438,6 @@
   function setMode(mode) {
     state.mode = mode;
     cabinet.classList.toggle('playing', mode === 'play');
-    $('btn-ff').classList.toggle('down', mode === 'ff');
-    $('btn-rew').classList.toggle('down', mode === 'rew');
     $('btn-play').classList.toggle('down', mode === 'play');
     if ('mediaSession' in navigator) {
       navigator.mediaSession.playbackState = mode === 'play' ? 'playing' : (mode === 'stop' ? 'none' : 'paused');
@@ -487,7 +446,6 @@
 
   async function play() {
     if (!state.tape || !state.tape.tracks.length) return;
-    stopWinding();
     setupAnalyser();
     state.wantPlay = true;
     if (state.loading) { playSilence(); return; }
@@ -512,7 +470,6 @@
   function pause() { state.wantPlay = false; audio.pause(); setMode('pause'); }
 
   function stop() {
-    stopWinding();
     state.wantPlay = false;
     audio.pause();
     setMode('stop');
@@ -522,40 +479,21 @@
     if (state.mode === 'play' || (state.loading && state.wantPlay)) pause(); else play();
   }
 
-  // Fast wind: move through the tape at ~15x, crossing track boundaries.
-  const WIND_STEP = 1.5, WIND_MS = 100;
+  // The F.Fwd and Rew keys: the next or previous song. It plays if one was
+  // playing, and the reels whirl for a moment on the way there.
+  const WHIRL_MS = 800;
 
-  function wind(dir) {
-    if (!state.tape || !state.tape.tracks.length) return;
-    if (state.mode === (dir > 0 ? 'ff' : 'rew')) { stop(); return; } // press again to release
-    stopWinding();
-    state.wantPlay = false;
-    audio.pause();
-    setMode(dir > 0 ? 'ff' : 'rew');
-    state.windTimer = setInterval(() => {
-      const dur = audio.duration;
-      if (state.loading || !isFinite(dur)) return; // waiting for the song
-      const next = audio.currentTime + dir * WIND_STEP;
-      if (dir > 0 && next >= dur - 0.25) {
-        if (state.index < state.tape.tracks.length - 1) setTrack(state.index + 1, false);
-        else { audio.currentTime = dur; stop(); }
-      } else if (dir < 0 && next <= 0) {
-        if (state.index > 0) {
-          setTrack(state.index - 1, false, 'end');
-        } else { audio.currentTime = 0; stop(); }
-      } else {
-        audio.currentTime = next;
-      }
-      updateCounter();
-    }, WIND_MS);
+  function changeSong(dir) {
+    const tracks = state.tape?.tracks;
+    if (!tracks?.length) return;
+    const i = state.index + dir;
+    if (i >= tracks.length) { status('That was the last song on this tape.'); return; }
+    status('');
+    state.whirl = { dir, until: performance.now() + WHIRL_MS };
+    setTrack(Math.max(0, i), state.mode === 'play' || state.wantPlay); // before the first: start it again
   }
 
-  function stopWinding() {
-    clearInterval(state.windTimer);
-    state.windTimer = null;
-    if (state.mode === 'ff' || state.mode === 'rew') setMode('stop');
-  }
-
+  // Arrow keys, lock screen and headphones.
   function skip(dir) {
     if (!state.tape) return;
     const i = state.index + dir;
@@ -565,7 +503,6 @@
 
   // Jump within the current track, playing or not.
   function seekTo(seconds) {
-    stopWinding();
     if (state.loading || audio.readyState < 1) { state.startAt = seconds; return; }
     audio.currentTime = seconds;
     updateCounter();
@@ -591,7 +528,7 @@
   audio.addEventListener('loadedmetadata', () => {
     if (state.loading) return;
     if (state.startAt !== null) {
-      audio.currentTime = state.startAt === 'end' ? Math.max(0, audio.duration - 0.5) : state.startAt;
+      audio.currentTime = state.startAt;
       state.startAt = null;
     }
     state.durations[state.index] = audio.duration;
@@ -617,8 +554,8 @@
     togglePlay();
   });
   $('btn-stop').addEventListener('click', stop);
-  $('btn-ff').addEventListener('click', () => wind(1));
-  $('btn-rew').addEventListener('click', () => wind(-1));
+  $('btn-ff').addEventListener('click', () => changeSong(1));
+  $('btn-rew').addEventListener('click', () => changeSong(-1));
   $('btn-eject').addEventListener('click', ejectTape);
 
   const vol = $('volume');
@@ -680,8 +617,11 @@
   // =====================================================================
 
   const SVGNS = 'http://www.w3.org/2000/svg';
-  const R_FLANGE = 92, R_HUB = 18, R_MIN = 24, R_MAX = 84;
-  const ROLLER_L = [124, 215], ROLLER_R = [276, 215];
+  const R_FLANGE = 92, R_HUB = 18, R_MIN = 31, R_MAX = 84;
+  // Circles the tape runs round, and which way each turns: 1 = clockwise, -1 = counter-clockwise.
+  // Both reels turn counter-clockwise: the tape comes off the outside of the left
+  // one, passes under both pivots and winds onto the outside of the right one.
+  const PIVOT_L = { cx: 128, cy: 219, r: 7, turn: -1 }, PIVOT_R = { cx: 272, cy: 219, r: 7, turn: -1 };
 
   function svg(tag, attrs) {
     const n = document.createElementNS(SVGNS, tag);
@@ -694,11 +634,12 @@
     return [r * Math.cos(a), r * Math.sin(a)];
   }
 
-  function buildReel(group, cx, cy) {
+  function buildReel(group, cx, cy, turn) {
     group.setAttribute('transform', `translate(${cx} ${cy})`);
     group.classList.add('reel');
     const spin = svg('g', {});
     const pack = svg('circle', { class: 'pack', r: R_MAX });
+    const song = svg('circle', { class: 'song-tape' });
     const sheen = svg('path', { class: 'sheen' });
 
     // flange: a disc with three windows cut out (evenodd fill)
@@ -721,14 +662,14 @@
     }
     hub.append(svg('circle', { class: 'hub-hole', r: 5.5 }));
 
-    spin.append(pack, sheen, flange, rim, hub);
+    spin.append(pack, song, sheen, flange, rim, hub);
     group.append(spin);
-    return { spin, pack, sheen, cx, cy, angle: Math.random() * 360 };
+    return { spin, pack, song, sheen, cx, cy, turn, angle: Math.random() * 360 };
   }
 
   const reels = {
-    left: buildReel($('reel-left'), 100, 104),
-    right: buildReel($('reel-right'), 300, 104),
+    left: buildReel($('reel-left'), 100, 104, -1),
+    right: buildReel($('reel-right'), 300, 104, -1),
   };
 
   function setPack(reel, r) {
@@ -738,48 +679,78 @@
     reel.sheen.setAttribute('d', `M ${x1} ${y1} A ${r - 5} ${r - 5} 0 0 1 ${x2} ${y2}`);
   }
 
-  // Tangent point on a reel's tape pack for a line running to an external point.
-  function tangent(reel, [px, py], side) {
-    const dx = px - reel.cx, dy = py - reel.cy;
-    const d = Math.hypot(dx, dy);
-    const a = Math.atan2(dy, dx) + side * Math.acos(Math.min(1, reel.r / d));
-    return [reel.cx + reel.r * Math.cos(a), reel.cy + reel.r * Math.sin(a)];
+  // The straight piece of tape from one circle to the next: where it leaves the
+  // first and meets the second, moving the way both of them turn.
+  function straight(from, to) {
+    const dx = to.cx - from.cx, dy = to.cy - from.cy;
+    const k = from.r * from.turn - to.r * to.turn;
+    const a = Math.atan2(dy, dx) + Math.atan2(k, Math.sqrt(dx * dx + dy * dy - k * k));
+    const point = c => [c.cx + c.r * c.turn * Math.sin(a), c.cy - c.r * c.turn * Math.cos(a)].map(n => n.toFixed(2)).join(' ');
+    return [point(from), point(to)];
   }
 
-  function tapeProgress() {
-    const tape = state.tape;
-    if (!tape || !tape.tracks.length) return 0;
-    const n = tape.tracks.length;
-    const f = !state.loading && isFinite(audio.duration) && audio.duration > 0 ? audio.currentTime / audio.duration : 0;
-    return Math.min(1, (state.index + f) / n);
+  function threadTape() {
+    const [off, inL] = straight(reels.left, PIVOT_L);
+    const [outL, inR] = straight(PIVOT_L, PIVOT_R);
+    const [outR, on] = straight(PIVOT_R, reels.right);
+    const round = (pivot, end) => `A${pivot.r} ${pivot.r} 0 0 0 ${end}`;
+    $('tape-line').setAttribute('d', `M${off}L${inL}${round(PIVOT_L, outL)}L${inR}${round(PIVOT_R, outR)}L${on}`);
+  }
+
+  // Where the current song lies on the tape and how far it has played, as parts of
+  // the whole tape (0 to 1). Goes by the songs' lengths, or counts every song as
+  // equally long until all lengths are known.
+  function onTape() {
+    const n = state.tape?.tracks.length;
+    if (!n) return { start: 0, end: 0, at: 0 };
+    const known = state.durations.length === n && state.durations.every(d => d > 0 && isFinite(d));
+    const length = i => (known ? state.durations[i] : 1);
+    let total = 0, before = 0;
+    for (let i = 0; i < n; i++) {
+      if (i === state.index) before = total;
+      total += length(i);
+    }
+    const start = before / total, end = (before + length(state.index)) / total;
+    const played = !state.loading && audio.duration > 0 && isFinite(audio.duration) ? Math.min(1, audio.currentTime / audio.duration) : 0;
+    return { start, end, at: start + played * (end - start) };
+  }
+
+  // A soft glow on the tape of the current song: what it will still use up on the
+  // left reel, what it has used on the right one.
+  function glow(reel, inner, outer) {
+    const width = Math.max(0, outer - inner);
+    reel.song.setAttribute('r', ((inner + outer) / 2).toFixed(2));
+    reel.song.setAttribute('stroke-width', width.toFixed(2));
   }
 
   // Tape length is proportional to pack area, so radius follows a sqrt curve.
   const packRadius = p => Math.sqrt(R_MIN ** 2 + p * (R_MAX ** 2 - R_MIN ** 2));
 
-  let speed = 0, last = performance.now();
+  let speed = 0, shownProgress = 0, last = performance.now();
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
 
-    const target = { play: 1, ff: 8, rew: -8 }[state.mode] || 0;
+    if (state.whirl && now > state.whirl.until) state.whirl = null;
+    const target = state.whirl ? 8 * state.whirl.dir : (state.mode === 'play' ? 1 : 0);
     speed += (target - speed) * Math.min(1, dt * (Math.abs(target) > 1 ? 3 : 6)); // motors spin up and coast down
 
-    const p = tapeProgress();
+    // another song is further along the tape: wind there instead of jumping
+    const song = onTape();
+    shownProgress += (song.at - shownProgress) * Math.min(1, dt * 5);
+    const p = shownProgress;
     setPack(reels.left, packRadius(1 - p));
     setPack(reels.right, packRadius(p));
+    glow(reels.left, packRadius(1 - song.end), packRadius(1 - Math.max(p, song.start)));
+    glow(reels.right, packRadius(song.start), packRadius(Math.min(p, song.end)));
 
     // constant linear tape speed -> small packs spin faster
     for (const reel of [reels.left, reels.right]) {
-      reel.angle = (reel.angle + speed * 7200 / reel.r * dt) % 360;
+      reel.angle = (reel.angle + reel.turn * speed * 7200 / reel.r * dt) % 360;
       reel.spin.setAttribute('transform', `rotate(${reel.angle.toFixed(2)})`);
     }
 
-    const [lx, ly] = tangent(reels.left, ROLLER_L, 1);
-    const [rx, ry] = tangent(reels.right, ROLLER_R, -1);
-    const tl = $('tape-left'), tr = $('tape-right');
-    tl.setAttribute('x1', lx); tl.setAttribute('y1', ly); tl.setAttribute('x2', ROLLER_L[0]); tl.setAttribute('y2', ROLLER_L[1]);
-    tr.setAttribute('x1', ROLLER_R[0]); tr.setAttribute('y1', ROLLER_R[1]); tr.setAttribute('x2', rx); tr.setAttribute('y2', ry);
+    threadTape();
 
     updateVu(dt);
     if (!state.loading) songCard?.tick();

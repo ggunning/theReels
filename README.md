@@ -20,7 +20,7 @@ Pick a tape off the shelf, press Play and watch the reels turn.
 - 🎤 **Lyrics that follow along.** Tap any line to jump to it, or tap the eye to put them away.
 - 🎨 **Cover art** for every tape and song, drawn in 1950s style when there's no picture.
 - 📖 **A little history.** Who wrote the song, when, and whose version made it famous.
-- ✈️ **Plays offline.** Keep a tape on your phone and take it anywhere.
+- ✈️ **Plays offline.** Every tape you open is saved on your phone, so you can take it anywhere.
 - 🔒 **Works from the lock screen** and from your headphone buttons.
 
 ## Now on the shelf

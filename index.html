@@ -44,8 +44,6 @@
           <div>
             <h2 id="rc-title"></h2>
             <p id="rc-about"></p>
-            <button id="btn-keep" class="keep" type="button" hidden></button>
-            <p id="keep-note" class="keep-note" role="status"></p>
           </div>
         </div>
         <ol id="rc-tracks" class="tracks" role="list"></ol>
@@ -104,9 +102,7 @@
               </radialGradient>
             </defs>
         <g id="tape-path" class="tape-path">
-          <line id="tape-left" />
-          <line x1="128" y1="214" x2="272" y2="214" />
-          <line id="tape-right" />
+          <path id="tape-line" />
         </g>
         <g id="reel-left"></g>
         <g id="reel-right"></g>
@@ -148,10 +144,10 @@
         <button id="btn-lyrics" class="lyrics-toggle" type="button" aria-controls="lyrics" hidden>Hide lyrics</button>
       </div>
       <nav class="keys" aria-label="Transport">
-        <button class="key" id="btn-rew"   aria-label="Rewind"><span>&#9664;&#9664;</span><small>Rew</small></button>
+        <button class="key" id="btn-rew"   aria-label="Previous song"><span>&#9664;&#9664;</span><small>Rew</small></button>
         <button class="key" id="btn-play"  aria-label="Play / pause"><span>&#9654;</span><small>Play</small></button>
         <button class="key" id="btn-stop"  aria-label="Stop"><span>&#9632;</span><small>Stop</small></button>
-        <button class="key" id="btn-ff"    aria-label="Fast forward"><span>&#9654;&#9654;</span><small>F.Fwd</small></button>
+        <button class="key" id="btn-ff"    aria-label="Next song"><span>&#9654;&#9654;</span><small>F.Fwd</small></button>
         <button class="key key-red" id="btn-eject" aria-label="Eject"><span>&#9167;</span><small>Eject</small></button>
       </nav>
     </div>
