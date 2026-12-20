@@ -15,7 +15,7 @@ Pick a tape off the shelf, press Play and watch the reels turn.
 
 - 🎞️ **Real reels.** The tape winds from one reel to the other as you listen, and the motors spin up and coast down.
 - 📼 **A shelf of tapes.** Every box has its songs on the label. Tap one to thread it up.
-- 🎤 **Lyrics that follow along.** Tap **Show lyrics** to see the line being sung, and tap any line to jump to it.
+- 🎤 **Lyrics that follow along,** with the reels turning behind them. Tap any line to jump to it, or hide them and just watch the tape.
 - 📖 **A little history.** Who wrote the song, when, and whose version made it famous.
 - ✈️ **Plays offline.** Keep a tape on your phone and take it anywhere.
 - 🔒 **Works from the lock screen** and from your headphone buttons.

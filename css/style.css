@@ -149,6 +149,7 @@ button { font: inherit; color: inherit; }
 .cabinet:not(.no-tape) .deck-empty { opacity: 0; }
 .deck-loading {
   position: absolute;
+  z-index: 1; /* above the lyrics */
   inset: auto 0 34%;
   width: fit-content;
   margin: 0 auto;
@@ -259,7 +260,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Volume ---------- */
 
-.volume {
+.volume:not([hidden]) {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -391,7 +392,7 @@ button { font: inherit; color: inherit; }
 .keep-note { margin: 6px 0 0; font-size: .8rem; color: #8a2a20; }
 .keep-note:empty { display: none; }
 
-/* ---------- Song facts + lyrics ---------- */
+/* ---------- Song facts ---------- */
 
 .song-card {
   margin: 22px 6px 0;
@@ -413,30 +414,56 @@ button { font: inherit; color: inherit; }
 .song-card dt { color: #75592f; }
 .song-card dd { margin: 0; overflow-wrap: anywhere; }
 
+/* ---------- Lyrics, over the reels ---------- */
+
 .lyrics-toggle {
+  /* small to look at, big enough to tap */
   min-height: 44px;
-  margin-top: 12px;
-  padding: 8px 18px;
-  border: 1px solid #8a2a20;
-  border-radius: 4px;
+  margin: -16px -4px -16px auto;
+  padding: 0 4px;
+  border: 0;
   background: none;
-  color: #8a2a20;
   cursor: pointer;
   touch-action: manipulation;
 }
-.song-card :focus-visible { outline: 3px solid var(--enamel); outline-offset: 2px; }
-
-.lyrics {
-  position: relative; /* line offsets are measured from here */
-  height: 264px;
-  margin-top: 12px;
-  overflow-y: auto;
-  border-top: 2px solid #c9564a;
-  -webkit-overflow-scrolling: touch;
+.lyrics-toggle span {
+  display: block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: var(--caps);
+  font-size: .68rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fbf6e6;
+  background: var(--enamel);
+  box-shadow: 0 2px 0 #1d3d3b;
 }
-.lyrics ol { margin: 0; padding: 6px 0; list-style: none; }
+.lyrics-toggle[hidden] { display: none; }
+
+.reel-bay.with-lyrics {
+  display: flex;
+  align-items: center;
+  min-height: 270px;
+  min-height: clamp(230px, 38svh, 320px);
+}
+.lyrics {
+  position: absolute; /* line offsets are measured from here */
+  inset: 0;
+  overflow-y: auto;
+  border-radius: inherit;
+  color: #fffaf0;
+  font-size: .95rem;
+  background: rgba(24, 13, 7, .56); /* dark enough to read on, clear enough to see the reels turn */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 250, 240, .4) transparent;
+}
+.lyrics[hidden] { display: none; }
+.lyrics ol { margin: 0; padding: 8px; list-style: none; }
 /* room to bring the last lines up to the reading position */
-.lyrics.timed ol { padding-bottom: 160px; }
+.lyrics.timed ol { padding-bottom: 220px; }
 .lyrics button, .lyrics .plain {
   display: block;
   width: 100%;
@@ -444,18 +471,52 @@ button { font: inherit; color: inherit; }
   border: 0;
   border-radius: 4px;
   background: none;
-  text-align: left;
+  color: inherit;
+  text-align: center;
+  text-shadow: inherit;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
 .lyrics button { min-height: 44px; cursor: pointer; touch-action: manipulation; }
-.lyrics button:focus-visible { outline-offset: -3px; }
+.lyrics:focus-visible, .lyrics button:focus-visible, .lyrics-toggle:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
+.lyrics-toggle:focus-visible { outline-color: #8a2a20; }
 .lyrics .spoken { font-style: italic; }
-.lyrics .spoken button, .lyrics .spoken .plain { padding-left: 22px; }
-.lyrics .current button { background: var(--amber); }
-.lyrics .current.by-word button { background: #f6e8c4; }
+.lyrics .current button { background: var(--amber); color: var(--ink); text-shadow: none; }
+.lyrics .current.by-word button { background: rgba(24, 13, 7, .6); color: #fffaf0; }
 .lyrics .word { border-radius: 3px; }
-.lyrics .word.sung { background: #8a2a20; color: #fff; box-shadow: 0 0 0 2px #8a2a20; }
+.lyrics .word.sung { background: var(--amber); color: var(--ink); text-shadow: none; box-shadow: 0 0 0 2px var(--amber); }
+
+/* ---------- How to add the app on an iPhone ---------- */
+
+.install {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 4px 10px 12px;
+  border-radius: 10px;
+  background: #fbf6e6;
+  font-size: .82rem;
+  line-height: 1.4;
+}
+.install[hidden], .install [hidden] { display: none; }
+.install img { border-radius: 11px; flex: none; }
+.install div { flex: 1; min-width: 0; }
+.install strong { font-size: .9rem; }
+.install p { margin: 2px 0 0; }
+.install svg { vertical-align: -3px; color: #0a64c8; }
+.install button {
+  flex: none;
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+  margin: -6px 0;
+  border: 0;
+  background: none;
+  font-size: 1.5rem;
+  color: #75592f;
+  cursor: pointer;
+}
 
 .sr-only {
   position: absolute;

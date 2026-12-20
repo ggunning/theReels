@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="The Reels">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Special+Elite&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
@@ -20,6 +20,19 @@
 </head>
 <body>
   <main class="room">
+
+    <!-- ===== iPhone and iPad: how to add the app (js/install.js) ===== -->
+    <aside id="install" class="install" hidden aria-label="Add The Reels to your Home Screen">
+      <img src="icons/apple-touch-icon.png" width="48" height="48" alt="">
+      <div>
+        <strong>Add The Reels to your Home Screen</strong>
+        <p id="install-how">Tap Share
+          <svg viewBox="0 0 20 24" width="14" height="17" aria-hidden="true"><path d="M10 15V2M5.5 6 10 1.5 14.5 6M6 9H2.5v13h15V9H14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          (it may be under &bull;&bull;&bull;), then <b>Add to Home Screen</b>.</p>
+        <p id="install-safari" hidden>Open this page in Safari first, then use Share and <b>Add to Home Screen</b>.</p>
+      </div>
+      <button id="install-close" type="button" aria-label="Close">&times;</button>
+    </aside>
 
     <!-- ===== The deck ===== -->
     <section class="cabinet" aria-label="Tape deck">
@@ -30,7 +43,7 @@
           <span class="model">Model 57 &middot; High Fidelity &middot; 7&frac12; IPS</span>
         </header>
 
-        <div class="reel-bay">
+        <div class="reel-bay" id="reel-bay">
           <svg id="deck" viewBox="0 0 400 240" role="img" aria-label="Reels">
             <defs>
               <radialGradient id="g-flange" cx="40%" cy="35%" r="75%">
@@ -66,6 +79,9 @@
           </svg>
           <p id="deck-empty" class="deck-empty">No tape loaded &mdash; pick one from the shelf</p>
           <p class="deck-loading"><span id="deck-loading" role="status"></span> <span id="deck-progress" aria-hidden="true"></span></p>
+          <div id="lyrics" class="lyrics" role="group" aria-label="Lyrics" hidden>
+            <ol id="lyrics-lines" role="list"></ol>
+          </div>
         </div>
 
         <div class="instruments">
@@ -93,6 +109,7 @@
             <div class="lamp-row">
               <span id="lamp" class="lamp" aria-hidden="true"></span>
               <span class="lamp-label">Play</span>
+              <button id="btn-lyrics" class="lyrics-toggle" type="button" aria-controls="lyrics" hidden>Hide lyrics</button>
             </div>
           </div>
         </div>
@@ -112,14 +129,10 @@
       </div>
     </section>
 
-    <!-- ===== Facts and lyrics for the current song ===== -->
+    <!-- ===== Facts about the current song ===== -->
     <section id="song-card" class="song-card" hidden aria-labelledby="song-title">
       <h2 id="song-title">About this song</h2>
       <dl id="song-facts"></dl>
-      <button id="btn-lyrics" class="lyrics-toggle" type="button" aria-controls="lyrics" hidden>Show lyrics</button>
-      <div id="lyrics" class="lyrics" role="group" aria-label="Lyrics" hidden>
-        <ol id="lyrics-lines" role="list"></ol>
-      </div>
     </section>
 
     <!-- ===== Track card for the loaded tape ===== -->
@@ -146,5 +159,6 @@
   <script src="js/downloads.js"></script>
   <script src="js/lyrics.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/install.js"></script>
 </body>
 </html>

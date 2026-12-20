@@ -1,8 +1,8 @@
-// Song card: facts and optional lyrics for the current track, read from the
-// "hifireels-song" JSON file that sits next to the audio file.
+// Facts about the current track, and its lyrics over the turning reels, read from
+// the song's "hifireels-song" JSON file.
 //
 // Kept apart from app.js on purpose: whatever is wrong with a song's JSON, the
-// worst that can happen is that this card stays hidden. Playback never waits
+// worst that can happen is that these stay hidden. Playback never waits
 // for it.
 window.ReelsSongCard = (() => {
   'use strict';
@@ -10,10 +10,11 @@ window.ReelsSongCard = (() => {
   const LEAD = 0.2;          // switch to a line this long before it starts (s)
   const LINGER = 1.2;        // drop the highlight once a pause lasts longer (s)
   const HAND_SCROLL = 4000;  // leave the lyrics alone after a scroll by hand (ms)
-  const STORE_KEY = 'reels.lyrics';
+  const STORE_KEY = 'reels.lyrics-open';
 
   const $ = id => document.getElementById(id);
   const card = $('song-card'), toggle = $('btn-lyrics'), box = $('lyrics'), list = $('lyrics-lines');
+  const bay = $('reel-bay');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let player = null;       // { audio, seek, mode } supplied by app.js
@@ -25,9 +26,9 @@ window.ReelsSongCard = (() => {
   let anchor = null;       // line the box was last scrolled to (-1 = the top)
   let holdUntil = 0;
 
-  // The choice is a nicety: private browsing may refuse storage.
+  // Open unless closed before. Private browsing may refuse storage.
   function recall() {
-    try { return localStorage.getItem(STORE_KEY) === 'on'; } catch { return false; }
+    try { return localStorage.getItem(STORE_KEY) !== 'off'; } catch { return true; }
   }
   function remember() {
     try { localStorage.setItem(STORE_KEY, shown ? 'on' : 'off'); } catch { /* not kept */ }
@@ -158,11 +159,16 @@ window.ReelsSongCard = (() => {
     else box.tabIndex = 0;
   }
 
-  function showLyrics() {
+  // While the next song's file is on its way the (empty) panel stays as it was, so
+  // the deck doesn't change size between two songs with lyrics.
+  function showLyrics({ waiting = false } = {}) {
     const available = !!(song && song.lyrics);
-    toggle.hidden = !available;
-    toggle.textContent = shown ? 'Hide lyrics' : 'Show lyrics';
-    box.hidden = !(available && shown);
+    if (!waiting) {
+      toggle.hidden = !available;
+      toggle.replaceChildren(make('span', '', shown ? 'Hide lyrics' : 'Show lyrics'));
+      box.hidden = !(available && shown);
+      bay.classList.toggle('with-lyrics', !box.hidden);
+    }
     highlight(-1);
     anchor = null;
     holdUntil = 0;
@@ -248,7 +254,6 @@ window.ReelsSongCard = (() => {
     shown = !shown;
     remember();
     showLyrics();
-    if (shown) card.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   });
 
   // The lyrics are a single Tab stop; the up and down arrows move between lines.
@@ -256,11 +261,13 @@ window.ReelsSongCard = (() => {
     rows.forEach((r, n) => { if (r.button) r.button.tabIndex = n === i ? 0 : -1; });
   }
 
-  card.addEventListener('keydown', e => {
-    // elsewhere on the page Space plays and pauses; here it presses the button
-    if (e.code === 'Space' && e.target.closest('button')) { e.stopPropagation(); return; }
-    if (!box.contains(e.target)) return;
-
+  // Elsewhere on the page Space plays and pauses; here it presses the button.
+  function spacePresses(e) {
+    if (e.code === 'Space' && e.target.closest('button')) e.stopPropagation();
+  }
+  toggle.addEventListener('keydown', spacePresses);
+  box.addEventListener('keydown', e => {
+    spacePresses(e);
     if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) heldByHand();
     const buttons = rows.map(r => r.button).filter(Boolean);
     const at = buttons.indexOf(e.target);
@@ -275,29 +282,29 @@ window.ReelsSongCard = (() => {
   // Used by app.js
   // =====================================================================
 
-  function clear() {
+  function clear(options) {
     request++;
     song = null;
     card.hidden = true;
-    showLyrics();
+    showLyrics(options);
     rows = [];
     list.replaceChildren();
   }
 
   async function load(url) {
-    clear();
+    clear({ waiting: !!url });
     if (!url) return;
     const mine = request;
     try {
       const res = await fetch(url, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const found = readSong(await res.json());
-      if (mine !== request || !found) return;
+      if (mine !== request) return;
+      if (!found) { clear(); return; }
       song = found;
-      const hasFacts = drawFacts();
+      card.hidden = !drawFacts();
       if (song.lyrics) drawLyrics();
       $('song-title').textContent = song.title || 'About this song';
-      card.hidden = !hasFacts && !song.lyrics;
       showLyrics();
     } catch (err) {
       if (mine !== request) return;

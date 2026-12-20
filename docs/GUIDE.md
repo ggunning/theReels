@@ -144,8 +144,8 @@ name:
 
 The player then shows a card under the deck with the song's title, when and by
 whom it was written, its famous version and who sings it here. If the file has
-lyrics there's also a **Show lyrics** button. Lyrics are off until someone turns
-them on, and the choice is remembered on that device.
+lyrics, they appear over the turning reels. **Hide lyrics** puts them away, and the
+choice is remembered on that device.
 
 - The line being sung is highlighted. Single words are only highlighted in lines
   marked `"sure": "good"` whose words match the text of the line.
@@ -209,7 +209,10 @@ can open it on your phone over the same Wi-Fi.
 ## On the phone
 
 - Open the link and use **Share → Add to Home Screen** (iOS) or **Install app**
-  (Android). It then opens full-screen like an app.
+  (Android). It then opens full-screen like an app. iPhones and iPads get a short
+  note explaining this (`js/install.js`), which stays away for 30 days once closed.
+- On an iPhone, save tapes from the Home Screen app: it doesn't share saved songs
+  with Safari.
 - Lock-screen and headphone controls work (play/pause/next/previous).
 - Controls: **Play** toggles play/pause, **Stop**, **Rew / F.Fwd** wind through
   the tape at speed (press again to release), **Eject** puts the tape back on
@@ -222,7 +225,9 @@ index.html               the deck
 css/style.css            1950s styling (walnut, cream enamel, chrome)
 js/config.js             repo name, audio source
 js/app.js                player, reels animation, VU meter, inventory loading
-js/lyrics.js             song facts and lyrics card
+js/lyrics.js             song facts, and lyrics over the reels
+js/install.js            how to add the app on an iPhone
+icons/                   home screen icons, made from icon.svg
 js/downloads.js          downloads and saves songs
 sw.js                    opens the player offline
 tapes/<tape>/            one folder per tape: audio files + optional tape.json

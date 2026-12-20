@@ -7,8 +7,8 @@
 const APP = 'reels-app-v1'; // shared with js/downloads.js
 const PATIENCE_MS = 4000;
 const SHELL = [
-  './', 'css/style.css', 'js/config.js', 'js/downloads.js', 'js/lyrics.js', 'js/app.js',
-  'icon.svg', 'manifest.webmanifest', 'tapes/inventory.json', 'tapes/shelves.json',
+  './', 'css/style.css', 'js/config.js', 'js/downloads.js', 'js/lyrics.js', 'js/app.js', 'js/install.js',
+  'icon.svg', 'icons/apple-touch-icon.png', 'manifest.webmanifest', 'tapes/inventory.json', 'tapes/shelves.json',
 ];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const AUDIO = /\.(mp3|m4a|aac|ogg|oga|opus|webm|flac|wav)$/i;
