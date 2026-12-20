@@ -8,6 +8,7 @@ tracks.json          start here: the collection and its tracks, in order
 audio/NN-name.mp3    one song each
 lyrics/NN-name.json  facts about the song, and its lyrics with times
 lyrics/NN-name.lrc   the same lyrics in the LRC format; only for songs with timed lyrics
+art/cover.jpg        pictures of the collection and of single songs; only if there are any
 ```
 
 Treat the folder as read-only. It is replaced as a whole when something is corrected, so do not store your own data in it.
@@ -21,6 +22,7 @@ Treat the folder as read-only. It is replaced as a whole when something is corre
   "format": "hifireels-exchange",
   "version": 1,
   "collection": "name of the collection",
+  "art": ["art/cover.jpg"],
   "tracks": [
     {
       "number": 4,
@@ -33,16 +35,19 @@ Treat the folder as read-only. It is replaced as a whole when something is corre
       "lrc": "lyrics/04-danny-boy.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "free"
+      "rights": "free",
+      "art": ["art/04.jpg"]
     }
   ]
 }
 ```
 
 - Play the tracks by `number`, which is their order on the tape. The list is already sorted that way.
-- `audio`, `details` and `lrc` are paths relative to this folder. Take them from here; do not build file names yourself.
+- `audio`, `details`, `lrc` and the entries of `art` are paths relative to this folder. Take them from here; do not build file names yourself.
 - `duration` is in seconds.
 - `has_lyrics` is false for a song without lyrics. Hide the lyrics control there. `lrc` is then null.
+- `art` is a list of square pictures, best first. It can be empty or missing: show the pictures of the collection for a
+  song without its own, and a plain cover of your own if the collection has none. With several, change between them.
 - `id` changes when a title or the order changes. Do not use it as a permanent key.
 
 ## 2. The audio
@@ -130,7 +135,7 @@ export async function loadTracks(base) {
   if (list.format !== "hifireels-exchange" || list.version > 1) throw new Error("Unknown format of tracks.json");
   const full = (path) => (path ? new URL(path, base).href : null);
   return list.tracks
-    .map((t) => ({ ...t, audio: full(t.audio), details: full(t.details), lrc: full(t.lrc) }))
+    .map((t) => ({ ...t, audio: full(t.audio), details: full(t.details), lrc: full(t.lrc), art: (t.art ?? []).map(full) }))
     .sort((a, b) => a.number - b.number);
 }
 
@@ -208,6 +213,7 @@ owner before making any of them public.
 - [ ] A song without lyrics plays, and shows no lyrics control
 - [ ] The highlight follows after jumping, pausing and changing songs
 - [ ] Lines that are not `good` light up as a whole
+- [ ] A song without a picture of its own still shows one
 - [ ] A missing lyrics file does not stop the song
 - [ ] It works on an iPhone and on an Android phone
 - [ ] No lyrics of `protected` or `unknown` songs in anything public

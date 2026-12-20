@@ -14,7 +14,10 @@
       "lrc": "lyrics/01-home-boys-home.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "free"
+      "rights": "free",
+      "art": [
+        "art/01.jpg"
+      ]
     },
     {
       "number": 2,
@@ -22,12 +25,15 @@
       "title": "Noes Demure",
       "duration": 51.04,
       "audio": "audio/02-noes-demure.mp3",
-      "bytes": 745568,
+      "bytes": 797696,
       "details": "lyrics/02-noes-demure.json",
       "lrc": null,
       "has_lyrics": false,
       "timed": false,
-      "rights": "unknown"
+      "rights": "unknown",
+      "art": [
+        "art/02.jpg"
+      ]
     },
     {
       "number": 3,
@@ -40,7 +46,10 @@
       "lrc": "lyrics/03-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "protected"
+      "rights": "free",
+      "art": [
+        "art/03.jpg"
+      ]
     },
     {
       "number": 4,
@@ -53,7 +62,10 @@
       "lrc": "lyrics/04-danny-boy.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "free"
+      "rights": "free",
+      "art": [
+        "art/04.jpg"
+      ]
     },
     {
       "number": 5,
@@ -66,7 +78,10 @@
       "lrc": "lyrics/05-i-may-never-pass-this-way-again.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "protected"
+      "rights": "free",
+      "art": [
+        "art/05.jpg"
+      ]
     },
     {
       "number": 6,
@@ -79,7 +94,10 @@
       "lrc": "lyrics/06-the-holy-ground.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "free"
+      "rights": "free",
+      "art": [
+        "art/06.jpg"
+      ]
     },
     {
       "number": 7,
@@ -92,7 +110,10 @@
       "lrc": "lyrics/07-courting-in-the-kitchen.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "free"
+      "rights": "free",
+      "art": [
+        "art/07.jpg"
+      ]
     },
     {
       "number": 8,
@@ -105,7 +126,10 @@
       "lrc": "lyrics/08-the-day-we-went-to-rothesay-o.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "unknown"
+      "rights": "unknown",
+      "art": [
+        "art/08.jpg"
+      ]
     },
     {
       "number": 9,
@@ -118,7 +142,10 @@
       "lrc": "lyrics/09-the-cobbler.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "free"
+      "rights": "free",
+      "art": [
+        "art/09.jpg"
+      ]
     },
     {
       "number": 10,
@@ -131,7 +158,13 @@
       "lrc": "lyrics/10-pennies-from-heaven.lrc",
       "has_lyrics": true,
       "timed": true,
-      "rights": "protected"
+      "rights": "free",
+      "art": [
+        "art/10.jpg"
+      ]
     }
+  ],
+  "art": [
+    "art/cover.jpg"
   ]
 }

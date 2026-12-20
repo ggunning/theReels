@@ -44,7 +44,8 @@ async function networkFirst(e) {
   // ?shelf= and ?tape= are read by the page: it's one and the same file
   const name = request.mode === 'navigate' ? new URL('./', self.registration.scope).href : request;
 
-  const fresh = fetch(request).then(async res => {
+  // "no-cache": ask the server whether it changed, whatever the browser remembers
+  const fresh = fetch(request, { cache: 'no-cache' }).then(async res => {
     if (res.ok) await app.put(name, res.clone()).catch(() => {});
     return res;
   });

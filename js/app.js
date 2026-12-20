@@ -67,13 +67,21 @@
   // Inventory
   // =====================================================================
 
+  async function fetchInventory() {
+    const res = await fetch(CFG.inventoryUrl || 'tapes/inventory.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    const { tapes, app } = await res.json();
+    if (!Array.isArray(tapes)) throw new Error('not a tape inventory');
+    return { tapes, app };
+  }
+
+  // "complete" is false for the stand-in list from GitHub: saved songs are only
+  // cleared out on the word of the real inventory.
   async function loadInventory() {
     try {
-      const res = await fetch(CFG.inventoryUrl || 'tapes/inventory.json', { cache: 'no-cache' });
-      if (!res.ok) throw new Error(res.status);
-      return (await res.json()).tapes || [];
+      return { ...await fetchInventory(), complete: true };
     } catch {
-      return discoverFromGitHub();
+      return { tapes: await discoverFromGitHub(), complete: false };
     }
   }
 
@@ -129,12 +137,12 @@
   // Special shelves (?shelf=<name>, defined in tapes/shelves.json)
   // =====================================================================
 
-  async function loadShelves() {
+  async function loadShelves(otherwise = {}) {
     try {
       const res = await fetch(CFG.shelvesUrl || 'tapes/shelves.json', { cache: 'no-cache' });
-      return res.ok ? await res.json() : {};
+      return res.ok ? await res.json() : otherwise;
     } catch {
-      return {};
+      return otherwise;
     }
   }
 
@@ -443,6 +451,7 @@
     state.mode = mode;
     cabinet.classList.toggle('playing', mode === 'play');
     cabinet.classList.toggle('live', mode !== 'stop'); // the eye projects
+    if (mode === 'stop') reloadIfNew();
     $('btn-play').classList.toggle('down', mode === 'play');
     if ('mediaSession' in navigator) {
       navigator.mediaSession.playbackState = mode === 'play' ? 'playing' : (mode === 'stop' ? 'none' : 'paused');
@@ -843,19 +852,106 @@
   }
 
   // =====================================================================
+  // Updates: songs, tapes and the player itself, while it stays open
+  // =====================================================================
+
+  const CHECK_EVERY = 10 * 60 * 1000, CHECK_GAP = 60 * 1000;
+  let library = null;      // { tapes, shelves, app } as last seen on the site
+  let checkedAt = 0, newPlayer = false;
+
+  async function checkForUpdates() {
+    if (!library || Date.now() - checkedAt < CHECK_GAP) return;
+    checkedAt = Date.now();
+    let found;
+    try { found = await fetchInventory(); } catch { return; } // no connection: later
+    const shelves = await loadShelves(library.shelves);
+    if (found.app && library.app && found.app !== library.app) newPlayer = true;
+    if (JSON.stringify([found.tapes, shelves]) !== JSON.stringify([library.tapes, library.shelves])) {
+      library = { tapes: found.tapes, shelves, app: library.app };
+      applyLibrary();
+      clearOut();
+    }
+    reloadIfNew();
+  }
+
+  // A new version of the player needs a reload. Never in the middle of a song.
+  function reloadIfNew() {
+    if (!newPlayer) return;
+    setTimeout(() => { if (state.mode === 'stop' && !state.wantPlay) location.reload(); }, 1500);
+  }
+
+  // Delete what was changed or removed from this device, and fetch the new
+  // versions of songs that had been saved.
+  async function clearOut() {
+    if (!downloads) return;
+    const tracks = library.tapes.flatMap(t => t.tracks);
+    const extras = [...library.tapes, ...tracks].flatMap(x => [x.infoUrl, ...(x.art || [])]).filter(Boolean);
+    const changed = await downloads.prune(tracks, extras);
+    if (changed.length) downloads.keepAll(changed, { signal: new AbortController().signal });
+  }
+
+  // Show the new library without disturbing a song that's still the same.
+  function applyLibrary() {
+    state.tapes = openShelf(library.tapes, library.shelves, new URLSearchParams(location.search).get('shelf'));
+    renderShelf();
+    const old = state.tape;
+    if (!old) return;
+    const tape = library.tapes.find(t => t.id === old.id);
+    if (!tape) {
+      ejectTape();
+      status('That tape is no longer in the library.');
+      return;
+    }
+    const was = old.tracks[state.index];
+    const i = was ? tape.tracks.findIndex(t => t.url === was.url && t.hash === was.hash) : -1;
+    if (i < 0) { // the song on the deck was changed or removed
+      loadTape(tape);
+      return;
+    }
+    if (JSON.stringify(tape) !== JSON.stringify(old)) {
+      const lengths = new Map(old.tracks.map((t, n) => [t.url, state.durations[n]]));
+      state.durations = tape.tracks.map(t => t.duration || lengths.get(t.url) || NaN);
+      state.index = i;
+    }
+    state.tape = tape;
+    const now = tape.tracks[i];
+    $('np-tape').textContent = tape.title + (tape.artist ? ` · ${tape.artist}` : '');
+    $('np-track').textContent = `${i + 1}. ${now.title}`;
+    renderReelCard();
+    markLoadedBox();
+    if (infoUrl(now) !== infoUrl(was)) songCard?.load(infoUrl(now));
+    if (String(art.forTrack(tape, now)) !== String(art.forTrack(old, was))) showArt(art.forTrack(tape, now));
+    downloads?.focusOn([now, tape.tracks[i + 1]].filter(Boolean));
+    probeDurations(tape);
+    keepTape();
+    fetchNext();
+  }
+
+  // Phones freeze an app in the background and bring it back as it was, so
+  // coming back counts as opening it.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdates(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) checkForUpdates(); });
+  window.addEventListener('online', checkForUpdates);
+  setInterval(checkForUpdates, CHECK_EVERY);
+
+  // =====================================================================
   // Boot
   // =====================================================================
 
   setView('tapes');
   requestAnimationFrame(frame);
 
-  Promise.all([loadInventory(), loadShelves()]).then(([allTapes, shelves]) => {
+  Promise.all([loadInventory(), loadShelves()]).then(([{ tapes: allTapes, app, complete }, shelves]) => {
+    if (complete) {
+      library = { tapes: allTapes, shelves, app };
+      checkedAt = Date.now();
+    }
     const params = new URLSearchParams(location.search);
     state.tapes = openShelf(allTapes, shelves, params.get('shelf'));
     renderShelf();
     const tape = allTapes.find(t => t.id === params.get('tape'));
     if (tape) loadTape(tape);
-    downloads?.prune(allTapes.flatMap(t => t.tracks));
+    if (complete) clearOut();
   }).catch(err => {
     $('shelf').replaceChildren(el('p', { class: 'loading-note' }, 'Could not reach the tape library.'));
     status(err.message);

@@ -60,12 +60,16 @@ from servers that can send part of a file, which Cloudflare Pages doesn't do.
 - The current song and the next one are downloaded first. Then the rest of the tape
   follows and stays saved, so every tape that has been opened plays without a
   connection. That takes about 1 MB per minute of music, also over mobile data.
-- Songs that are replaced or taken off the site are cleared from the device.
+- Songs, lyrics and pictures that are replaced or taken off the site are deleted from
+  the device, and the new version of a saved song is fetched. The player checks when it's
+  opened, when it comes back from the background, when the connection returns, and every
+  10 minutes while it's open. A device that stays offline keeps its copies until then.
+- A new version of the player itself loads as soon as no song is on.
 - A song is only downloaded again when its file changes: the inventory holds a
   fingerprint (`hash`) of each one.
 - If a download fails, the player streams the song instead.
-- `sw.js` keeps a copy of the site itself so it opens offline. It always tries
-  the network first, so updates show up straight away.
+- `sw.js` keeps a copy of the site itself so it opens offline. It always asks
+  the network first.
 - Phones can clear saved songs when space is low or the site hasn't been used for
   a while. They are then downloaded again.
 - Saving needs https or `localhost`. Over plain http, such as opening
@@ -110,7 +114,8 @@ which makes the public site, leaves out songs marked `protected` or `unknown`
 and lists them. To publish those recordings too, put `"publishAll": true` in
 `tape.json`. Their lyrics stay out either way. If you know that a song marked
 `unknown` is free, add its number, as in `"freeSongs": [8]`, and its lyrics are
-published too.
+published too. `"holdLyrics": [3]` keeps the lyrics of a song off the public site
+whatever its mark says; the recording is still published.
 
 ### A new tape
 
@@ -134,6 +139,10 @@ Add a `tape.json` to set what's printed on the box (all fields are optional):
 play first in that order and the rest follow by filename.
 
 ### Cover art
+
+Hifireels makes the pictures and sends them along in its folder, listed under `art` in
+`tracks.json`. Nothing needs doing here then. Pictures in the tape's own `art` folder,
+as described below, take their place.
 
 Put pictures in an `art` folder inside the tape folder. They can be JPG, PNG, WebP,
 AVIF, GIF or SVG; about 1000 pixels wide is plenty.

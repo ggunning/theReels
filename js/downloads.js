@@ -169,14 +169,29 @@ window.ReelsDownloads = (() => {
     }
   }
 
-  // Clears out songs that were replaced or taken off the site.
-  async function prune(tracks) {
-    if (!canSave || !tracks.length) return;
+  // Deletes songs, lyrics and pictures that were replaced or taken off the site.
+  // Returns the songs that have a new version, as the old one had been saved.
+  async function prune(tracks, extras) {
+    if (!canSave) return [];
     try {
       const current = new Set(tracks.map(t => new URL(key(t)).href));
+      const gone = new Set();
       const songs = await openSongs();
-      for (const req of await songs.keys()) if (!current.has(req.url)) await songs.delete(req);
-    } catch { /* tidy up another time */ }
+      for (const req of await songs.keys()) {
+        if (current.has(req.url)) continue;
+        await songs.delete(req);
+        gone.add(req.url.split('?')[0]);
+      }
+
+      const wanted = new Set(extras.map(url => new URL(url, document.baseURI).href));
+      const tapes = new URL('tapes/', document.baseURI).href;
+      const app = await caches.open(APP);
+      for (const req of await app.keys()) {
+        const isList = /^(inventory|shelves)\.json$/.test(req.url.slice(tapes.length));
+        if (req.url.startsWith(tapes) && !isList && !wanted.has(req.url)) await app.delete(req);
+      }
+      return tracks.filter(t => gone.has(new URL(t.url, document.baseURI).href));
+    } catch { return []; } // tidy up another time
   }
 
   return {

@@ -3,5 +3,10 @@
   "publishAll": true,
   "freeSongs": [
     8
+  ],
+  "holdLyrics": [
+    3,
+    5,
+    10
   ]
 }

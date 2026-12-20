@@ -96,6 +96,20 @@ async function readJson(file) {
   }
 }
 
+const fingerprint = data => createHash('sha256').update(data).digest('hex').slice(0, 16);
+
+// Changes whenever the player itself does, so open players know to reload.
+async function siteFingerprint() {
+  const parts = [];
+  const add = async rel => {
+    const full = path.join(ROOT, rel);
+    if ((await stat(full)).isDirectory()) for (const f of (await readdir(full)).sort()) await add(`${rel}/${f}`);
+    else parts.push(rel, fingerprint(await readFile(full)));
+  };
+  for (const f of SITE_FILES) if (!f.startsWith('tapes/')) await add(f);
+  return fingerprint(parts.join('\n'));
+}
+
 async function copyInto(source, rel) {
   const target = path.join(OUT, rel);
   await mkdir(path.dirname(target), { recursive: true });
@@ -171,7 +185,19 @@ async function exportedSongs(dir, sub, list, problems) {
 
 // Pictures in the tape's art/ folder. A name that starts with a song's number
 // belongs to that song ("04.jpg", "04-2.jpg"), all others to the tape.
-async function findArt(dir, folder, problems) {
+// Pictures that come with a Hifireels folder are listed in its tracks.json. The
+// art/ folder adds to them, and wins where both have pictures for the same thing.
+async function findArt(dir, folder, problems, list, sub) {
+  const listed = async paths => {
+    const found = [];
+    for (const p of Array.isArray(paths) ? paths : []) {
+      const rel = path.posix.join('tapes', folder, sub, String(p));
+      if (!rel.startsWith(`tapes/${folder}/`)) throw new Error(`tracks.json points outside its folder: ${p}`);
+      if (await stat(path.join(ROOT, rel)).catch(() => null)) found.push({ rel, url: `${urlPath(...rel.split('/'))}?v=${fingerprint(await readFile(path.join(ROOT, rel)))}` });
+      else problems.warnings.push(`${rel} is listed in tracks.json but missing.`);
+    }
+    return found;
+  };
   const files = (await readdir(path.join(dir, 'art')).catch(() => []))
     .filter(f => IMAGE_EXT.has(path.extname(f).toLowerCase()))
     .sort((a, b) => naturalSort(path.parse(a).name, path.parse(b).name)); // cover, cover-2, cover-3
@@ -180,10 +206,16 @@ async function findArt(dir, folder, problems) {
     const rel = `tapes/${folder}/art/${f}`;
     const { size } = await stat(path.join(ROOT, rel));
     if (size > WARN_IMAGE_BYTES) problems.warnings.push(`${rel} is ${(size / 1048576).toFixed(1)} MB - make it smaller, 1000 pixels wide is plenty.`);
-    const url = urlPath('tapes', folder, 'art', f);
+    // the fingerprint makes a changed picture or lyrics file a new address, so devices drop the old one
+    const url = `${urlPath('tapes', folder, 'art', f)}?v=${fingerprint(await readFile(path.join(ROOT, rel)))}`;
     const number = f.match(/^(\d{1,3})(?!\d)/)?.[1];
     if (number) songs.set(Number(number), [...(songs.get(Number(number)) || []), { rel, url }]);
     else tape.push({ rel, url });
+  }
+  if (!tape.length) tape.push(...await listed(list?.art));
+  for (const t of list?.tracks || []) {
+    const pictures = songs.has(t.number) ? [] : await listed(t.art);
+    if (pictures.length) songs.set(t.number, pictures);
   }
   return { tape, songs };
 }
@@ -200,7 +232,7 @@ async function buildTape(folder, info, problems) {
   if (list && list.format !== 'hifireels-exchange') throw new Error(`tapes/${folder}: tracks.json is not a hifireels-exchange file.`);
   const songs = list ? await exportedSongs(dir, sub, list, problems) : await looseSongs(dir, meta, problems);
 
-  const art = await findArt(dir, folder, problems);
+  const art = await findArt(dir, folder, problems, list, sub);
   if (DIST) for (const a of art.tape) await copyInto(path.join(ROOT, a.rel), a.rel);
 
   const tracks = [];
@@ -227,20 +259,23 @@ async function buildTape(folder, info, problems) {
     else if (size > WARN_BYTES) problems.warnings.push(`${rel} is ${(size / 1048576).toFixed(1)} MB - Cloudflare Pages allows 25 MB at most, re-encode it smaller.`);
 
     const relUrl = urlPath('tapes', folder, ...s.file.split('/'));
-    const infoUrl = s.song && urlPath('tapes', folder, ...s.info.split('/'));
+    const infoPath = s.song && urlPath('tapes', folder, ...s.info.split('/'));
+    // lyrics still under copyright never leave this computer or the repo
+    const details = s.song && DIST && (!free || (meta.holdLyrics || []).includes(number)) ? { ...s.song, lyrics: null } : s.song;
+    const infoUrl = s.song && `${infoPath}?v=${fingerprint(JSON.stringify(details))}`;
     tracks.push({
       title: s.title,
       file: s.file,
       size,
       // fingerprint: tells the player when its saved copy is out of date
-      hash: createHash('sha256').update(await readFile(full)).digest('hex').slice(0, 16),
+      hash: fingerprint(await readFile(full)),
       ...(Number.isFinite(s.duration) && s.duration > 0 && { duration: s.duration }),
       url: relUrl,                       // relative to the site
       rawUrl: info.rawBase + relUrl,     // direct from the repo
       githubUrl: info.blobBase + relUrl, // page on github.com
       ...(infoUrl && {                   // facts and lyrics
         infoUrl,
-        infoRawUrl: info.rawBase + infoUrl,
+        infoRawUrl: info.rawBase + infoPath,
       }),
       ...(songArt.length && { art: songArt.map(a => a.url) }),
     });
@@ -248,8 +283,7 @@ async function buildTape(folder, info, problems) {
     if (DIST) {
       for (const a of songArt) await copyInto(path.join(ROOT, a.rel), a.rel);
       await copyInto(full, rel);
-      // lyrics still under copyright never leave this computer or the repo
-      if (s.song) await writeInto(`tapes/${folder}/${s.info}`, free ? s.song : { ...s.song, lyrics: null });
+      if (s.song) await writeInto(`tapes/${folder}/${s.info}`, details);
     }
   }
 
@@ -329,6 +363,7 @@ async function main() {
     repo: info.repo,
     branch: info.branch,
     pagesUrl: info.pagesUrl,
+    app: await siteFingerprint(),
     tapes,
   };
   await writeFile(OUT_FILE, JSON.stringify(inventory, null, 2) + '\n');
