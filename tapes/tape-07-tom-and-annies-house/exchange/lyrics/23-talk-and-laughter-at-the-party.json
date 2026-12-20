@@ -1,0 +1,47 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Talk and laughter at the party",
+  "collection": "Tom and Annie's House",
+  "number": 23,
+  "duration": 114.3,
+  "written": {
+    "year": null,
+    "by": null
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "unknown",
+  "note": null,
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "Oh, you're supposed to jump for it.",
+        "start": 63.2,
+        "end": 65.9,
+        "sure": "fair",
+        "spoken": true
+      },
+      {
+        "text": "You're supposed to jump for it.",
+        "start": 66.2,
+        "end": 67.9,
+        "sure": "fair",
+        "spoken": true
+      },
+      {
+        "text": "That's why I'm not.",
+        "start": 79.5,
+        "end": 80.6,
+        "sure": "fair",
+        "spoken": true
+      }
+    ]
+  }
+}

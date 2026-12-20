@@ -1,0 +1,186 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Mary, Mary, Quite Contrary",
+  "collection": "Tom and Annie's House",
+  "number": 11,
+  "duration": 36.19,
+  "written": {
+    "year": null,
+    "by": "Traditional"
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "free",
+  "note": "Then about 20 seconds of loud hum, with someone faintly calling.",
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "Mary, Mary, quite contrary, how does your garden grow?",
+        "start": 4.39,
+        "end": 8.73,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Mary,",
+            "start": 4.39,
+            "end": 5.36
+          },
+          {
+            "text": "Mary,",
+            "start": 5.36,
+            "end": 5.79
+          },
+          {
+            "text": "quite",
+            "start": 5.88,
+            "end": 6.12
+          },
+          {
+            "text": "contrary,",
+            "start": 6.14,
+            "end": 7.1
+          },
+          {
+            "text": "how",
+            "start": 7.1,
+            "end": 7.34
+          },
+          {
+            "text": "does",
+            "start": 7.34,
+            "end": 7.48
+          },
+          {
+            "text": "your",
+            "start": 7.48,
+            "end": 7.64
+          },
+          {
+            "text": "garden",
+            "start": 7.64,
+            "end": 8.04
+          },
+          {
+            "text": "grow?",
+            "start": 8.04,
+            "end": 8.73
+          }
+        ]
+      },
+      {
+        "text": "With silver bells and cockle shells and pretty maids all in a row",
+        "start": 8.92,
+        "end": 14.89,
+        "sure": "good",
+        "words": [
+          {
+            "text": "With",
+            "start": 8.92,
+            "end": 9.46
+          },
+          {
+            "text": "silver",
+            "start": 9.46,
+            "end": 9.98
+          },
+          {
+            "text": "bells",
+            "start": 9.98,
+            "end": 10.94
+          },
+          {
+            "text": "and",
+            "start": 10.96,
+            "end": 11.26
+          },
+          {
+            "text": "cockle",
+            "start": 11.26,
+            "end": 11.76
+          },
+          {
+            "text": "shells",
+            "start": 11.76,
+            "end": 12.42
+          },
+          {
+            "text": "and",
+            "start": 12.42,
+            "end": 12.64
+          },
+          {
+            "text": "pretty",
+            "start": 12.64,
+            "end": 13.3
+          },
+          {
+            "text": "maids",
+            "start": 13.3,
+            "end": 13.84
+          },
+          {
+            "text": "all",
+            "start": 13.88,
+            "end": 14.18
+          },
+          {
+            "text": "in",
+            "start": 14.18,
+            "end": 14.44
+          },
+          {
+            "text": "a",
+            "start": 14.44,
+            "end": 14.54
+          },
+          {
+            "text": "row",
+            "start": 14.54,
+            "end": 14.89
+          }
+        ]
+      },
+      {
+        "text": "Come on there, come on",
+        "start": 21.31,
+        "end": 23.62,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Come",
+            "start": 21.31,
+            "end": 21.86
+          },
+          {
+            "text": "on",
+            "start": 21.86,
+            "end": 22.33
+          },
+          {
+            "text": "there,",
+            "start": 22.36,
+            "end": 22.74
+          },
+          {
+            "text": "come",
+            "start": 22.74,
+            "end": 22.94
+          },
+          {
+            "text": "on",
+            "start": 22.94,
+            "end": 23.62
+          }
+        ]
+      }
+    ]
+  }
+}

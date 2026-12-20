@@ -115,7 +115,9 @@ and lists them. To publish those recordings too, put `"publishAll": true` in
 `tape.json`. Their lyrics stay out either way. If you know that a song marked
 `unknown` is free, add its number, as in `"freeSongs": [8]`, and its lyrics are
 published too. `"holdLyrics": [3]` keeps the lyrics of a song off the public site
-whatever its mark says; the recording is still published.
+whatever its mark says; the recording is still published. To keep the words out of a
+public repo as well, list the song's `.json` and `.lrc` in `.gitignore` and put a copy of
+the `.json` with `"lyrics": null` in the tape's `facts` folder.
 
 ### A new tape
 

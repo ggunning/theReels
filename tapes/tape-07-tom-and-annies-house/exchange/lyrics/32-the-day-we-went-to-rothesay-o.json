@@ -1,0 +1,2099 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "The Day We Went to Rothesay, O",
+  "collection": "Tom and Annie's House",
+  "number": 32,
+  "duration": 147.85,
+  "written": {
+    "year": null,
+    "by": "Traditional"
+  },
+  "famous_version": {
+    "title": "The Day We Went to Rothesay (album Scottish Choice, Decca)",
+    "singer": "Robin Hall and Jimmie Macgregor with The Galliards",
+    "year": 1961
+  },
+  "sung_by": null,
+  "rights": "unknown",
+  "note": "Also known as Rothesay-O; Roud 2142. A Scottish comic song from Glasgow about an outing to Rothesay on the Isle of Bute, to the tune of The Tinkler's Waddin. The author and the year are unknown; a sister song with the same chorus, The Day I Went to Rothesay O, dates from 1914 at the latest. Ewan MacColl recorded it in 1956. Which recording is best known is a judgement, not a documented fact. The words on this recording differ from the usual ones; where this version comes from is not known.",
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "We're all yearning at the town",
+        "start": 20.11,
+        "end": 23.68,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "We're",
+            "start": 20.11,
+            "end": 20.5
+          },
+          {
+            "text": "all",
+            "start": 20.5,
+            "end": 20.9
+          },
+          {
+            "text": "yearning",
+            "start": 20.98,
+            "end": 22.14
+          },
+          {
+            "text": "at",
+            "start": 22.14,
+            "end": 22.45
+          },
+          {
+            "text": "the",
+            "start": 22.56,
+            "end": 23.01
+          },
+          {
+            "text": "town",
+            "start": 23.64,
+            "end": 23.69
+          }
+        ]
+      },
+      {
+        "text": "When all we had was half a crown",
+        "start": 23.68,
+        "end": 26.78,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "When",
+            "start": 23.68,
+            "end": 24.05
+          },
+          {
+            "text": "all",
+            "start": 24.05,
+            "end": 24.42
+          },
+          {
+            "text": "we",
+            "start": 24.42,
+            "end": 24.69
+          },
+          {
+            "text": "had",
+            "start": 24.69,
+            "end": 25.05
+          },
+          {
+            "text": "was",
+            "start": 25.05,
+            "end": 25.11
+          },
+          {
+            "text": "half",
+            "start": 25.11,
+            "end": 25.41
+          },
+          {
+            "text": "a",
+            "start": 25.42,
+            "end": 25.79
+          },
+          {
+            "text": "crown",
+            "start": 26.05,
+            "end": 26.78
+          }
+        ]
+      },
+      {
+        "text": "We took that bunch of a party fell round",
+        "start": 27.15,
+        "end": 29.86,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "We",
+            "start": 27.15,
+            "end": 27.75
+          },
+          {
+            "text": "took",
+            "start": 28.56,
+            "end": 29.0
+          },
+          {
+            "text": "that",
+            "start": 29.0,
+            "end": 29.24
+          },
+          {
+            "text": "bunch",
+            "start": 29.24,
+            "end": 29.38
+          },
+          {
+            "text": "of",
+            "start": 29.38,
+            "end": 29.48
+          },
+          {
+            "text": "a",
+            "start": 29.48,
+            "end": 29.54
+          },
+          {
+            "text": "party",
+            "start": 29.54,
+            "end": 29.68
+          },
+          {
+            "text": "fell",
+            "start": 29.68,
+            "end": 29.8
+          },
+          {
+            "text": "round",
+            "start": 29.8,
+            "end": 29.86
+          }
+        ]
+      },
+      {
+        "text": "And find some fun in Rothesay-O",
+        "start": 29.86,
+        "end": 33.44,
+        "sure": "good",
+        "words": [
+          {
+            "text": "And",
+            "start": 29.86,
+            "end": 30.78
+          },
+          {
+            "text": "find",
+            "start": 30.78,
+            "end": 31.04
+          },
+          {
+            "text": "some",
+            "start": 31.04,
+            "end": 31.3
+          },
+          {
+            "text": "fun",
+            "start": 31.3,
+            "end": 31.6
+          },
+          {
+            "text": "in",
+            "start": 31.6,
+            "end": 31.66
+          },
+          {
+            "text": "Rothesay-O",
+            "start": 31.66,
+            "end": 33.44
+          }
+        ]
+      },
+      {
+        "text": "We wandered down Victoria Street",
+        "start": 33.83,
+        "end": 35.66,
+        "sure": "good",
+        "words": [
+          {
+            "text": "We",
+            "start": 33.83,
+            "end": 34.04
+          },
+          {
+            "text": "wandered",
+            "start": 34.04,
+            "end": 34.5
+          },
+          {
+            "text": "down",
+            "start": 34.5,
+            "end": 34.8
+          },
+          {
+            "text": "Victoria",
+            "start": 34.8,
+            "end": 35.6
+          },
+          {
+            "text": "Street",
+            "start": 35.6,
+            "end": 35.66
+          }
+        ]
+      },
+      {
+        "text": "And we didn't care much for our sleep",
+        "start": 35.66,
+        "end": 39.78,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "And",
+            "start": 35.66,
+            "end": 36.22
+          },
+          {
+            "text": "we",
+            "start": 36.98,
+            "end": 37.17
+          },
+          {
+            "text": "didn't",
+            "start": 37.18,
+            "end": 37.53
+          },
+          {
+            "text": "care",
+            "start": 37.54,
+            "end": 38.65
+          },
+          {
+            "text": "much",
+            "start": 38.66,
+            "end": 39.04
+          },
+          {
+            "text": "for",
+            "start": 39.04,
+            "end": 39.12
+          },
+          {
+            "text": "our",
+            "start": 39.12,
+            "end": 39.3
+          },
+          {
+            "text": "sleep",
+            "start": 39.3,
+            "end": 39.78
+          }
+        ]
+      },
+      {
+        "text": "And at half past two with aching feet",
+        "start": 39.78,
+        "end": 42.89,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "And",
+            "start": 39.78,
+            "end": 40.98
+          },
+          {
+            "text": "at",
+            "start": 40.98,
+            "end": 41.12
+          },
+          {
+            "text": "half",
+            "start": 41.12,
+            "end": 41.4
+          },
+          {
+            "text": "past",
+            "start": 41.4,
+            "end": 41.62
+          },
+          {
+            "text": "two",
+            "start": 41.62,
+            "end": 41.96
+          },
+          {
+            "text": "with",
+            "start": 41.96,
+            "end": 42.22
+          },
+          {
+            "text": "aching",
+            "start": 42.22,
+            "end": 42.62
+          },
+          {
+            "text": "feet",
+            "start": 42.62,
+            "end": 42.89
+          }
+        ]
+      },
+      {
+        "text": "We found ourselves in Rothesay-O",
+        "start": 42.89,
+        "end": 45.01,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "We",
+            "start": 42.89,
+            "end": 42.98
+          },
+          {
+            "text": "found",
+            "start": 42.98,
+            "end": 43.28
+          },
+          {
+            "text": "ourselves",
+            "start": 43.28,
+            "end": 43.92
+          },
+          {
+            "text": "in",
+            "start": 43.92,
+            "end": 44.04
+          },
+          {
+            "text": "Rothesay-O",
+            "start": 44.04,
+            "end": 45.01
+          }
+        ]
+      },
+      {
+        "text": "Ding a ma do ra do ra day",
+        "start": 45.01,
+        "end": 46.61,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Ding",
+            "start": 45.01,
+            "end": 45.18
+          },
+          {
+            "text": "a",
+            "start": 45.18,
+            "end": 45.3
+          },
+          {
+            "text": "ma",
+            "start": 45.3,
+            "end": 45.44
+          },
+          {
+            "text": "do",
+            "start": 45.44,
+            "end": 45.75
+          },
+          {
+            "text": "ra",
+            "start": 45.8,
+            "end": 45.93
+          },
+          {
+            "text": "do",
+            "start": 45.96,
+            "end": 46.22
+          },
+          {
+            "text": "ra",
+            "start": 46.22,
+            "end": 46.39
+          },
+          {
+            "text": "day",
+            "start": 46.4,
+            "end": 46.61
+          }
+        ]
+      },
+      {
+        "text": "Ding a ma do ra do ra day o",
+        "start": 46.61,
+        "end": 48.66,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Ding",
+            "start": 46.61,
+            "end": 46.98
+          },
+          {
+            "text": "a",
+            "start": 46.98,
+            "end": 47.2
+          },
+          {
+            "text": "ma",
+            "start": 47.2,
+            "end": 47.26
+          },
+          {
+            "text": "do",
+            "start": 47.26,
+            "end": 47.48
+          },
+          {
+            "text": "ra",
+            "start": 47.48,
+            "end": 47.54
+          },
+          {
+            "text": "do",
+            "start": 47.54,
+            "end": 48.0
+          },
+          {
+            "text": "ra",
+            "start": 48.0,
+            "end": 48.06
+          },
+          {
+            "text": "day",
+            "start": 48.06,
+            "end": 48.3
+          },
+          {
+            "text": "o",
+            "start": 48.3,
+            "end": 48.66
+          }
+        ]
+      },
+      {
+        "text": "Ding a ma do ra do ra day",
+        "start": 48.71,
+        "end": 50.49,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Ding",
+            "start": 48.71,
+            "end": 48.96
+          },
+          {
+            "text": "a",
+            "start": 49.0,
+            "end": 49.1
+          },
+          {
+            "text": "ma",
+            "start": 49.1,
+            "end": 49.25
+          },
+          {
+            "text": "do",
+            "start": 49.28,
+            "end": 49.5
+          },
+          {
+            "text": "ra",
+            "start": 49.5,
+            "end": 49.58
+          },
+          {
+            "text": "do",
+            "start": 49.72,
+            "end": 50.03
+          },
+          {
+            "text": "ra",
+            "start": 50.04,
+            "end": 50.18
+          },
+          {
+            "text": "day",
+            "start": 50.18,
+            "end": 50.49
+          }
+        ]
+      },
+      {
+        "text": "The night we spent in Rothesay-O",
+        "start": 50.49,
+        "end": 52.48,
+        "sure": "poor",
+        "words": [
+          {
+            "text": "The",
+            "start": 50.49,
+            "end": 50.57
+          },
+          {
+            "text": "night",
+            "start": 50.57,
+            "end": 50.62
+          },
+          {
+            "text": "we",
+            "start": 50.63,
+            "end": 50.96
+          },
+          {
+            "text": "spent",
+            "start": 50.96,
+            "end": 51.34
+          },
+          {
+            "text": "in",
+            "start": 51.44,
+            "end": 51.54
+          },
+          {
+            "text": "Rothesay-O",
+            "start": 51.56,
+            "end": 52.48
+          }
+        ]
+      },
+      {
+        "text": "You always pick it before the arts are out",
+        "start": 57.21,
+        "end": 59.37,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "You",
+            "start": 57.21,
+            "end": 57.42
+          },
+          {
+            "text": "always",
+            "start": 57.42,
+            "end": 57.81
+          },
+          {
+            "text": "pick",
+            "start": 57.81,
+            "end": 58.66
+          },
+          {
+            "text": "it",
+            "start": 58.66,
+            "end": 58.73
+          },
+          {
+            "text": "before",
+            "start": 58.74,
+            "end": 58.94
+          },
+          {
+            "text": "the",
+            "start": 58.94,
+            "end": 59.06
+          },
+          {
+            "text": "arts",
+            "start": 59.06,
+            "end": 59.37
+          },
+          {
+            "text": "are",
+            "start": 59.48,
+            "end": 59.529999999999994
+          },
+          {
+            "text": "out",
+            "start": 59.74,
+            "end": 59.79
+          }
+        ]
+      },
+      {
+        "text": "You've got a public house in Rothesay-O",
+        "start": 59.37,
+        "end": 62.28,
+        "sure": "good",
+        "words": [
+          {
+            "text": "You've",
+            "start": 59.37,
+            "end": 60.05
+          },
+          {
+            "text": "got",
+            "start": 60.08,
+            "end": 60.42
+          },
+          {
+            "text": "a",
+            "start": 60.42,
+            "end": 60.48
+          },
+          {
+            "text": "public",
+            "start": 60.48,
+            "end": 60.8
+          },
+          {
+            "text": "house",
+            "start": 60.8,
+            "end": 61.14
+          },
+          {
+            "text": "in",
+            "start": 61.14,
+            "end": 61.3
+          },
+          {
+            "text": "Rothesay-O",
+            "start": 61.34,
+            "end": 62.28
+          }
+        ]
+      },
+      {
+        "text": "You know I think I'd like to sing",
+        "start": 62.28,
+        "end": 65.38,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "You",
+            "start": 62.28,
+            "end": 62.69
+          },
+          {
+            "text": "know",
+            "start": 62.69,
+            "end": 63.07
+          },
+          {
+            "text": "I",
+            "start": 63.07,
+            "end": 63.13
+          },
+          {
+            "text": "think",
+            "start": 63.13,
+            "end": 63.95
+          },
+          {
+            "text": "I'd",
+            "start": 63.95,
+            "end": 64.27
+          },
+          {
+            "text": "like",
+            "start": 64.27,
+            "end": 64.33
+          },
+          {
+            "text": "to",
+            "start": 64.33,
+            "end": 64.84
+          },
+          {
+            "text": "sing",
+            "start": 64.91,
+            "end": 65.38
+          }
+        ]
+      },
+      {
+        "text": "They said you don't do such a thing",
+        "start": 65.38,
+        "end": 69.11,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "They",
+            "start": 65.38,
+            "end": 65.81
+          },
+          {
+            "text": "said",
+            "start": 66.46,
+            "end": 66.72
+          },
+          {
+            "text": "you",
+            "start": 66.72,
+            "end": 66.82
+          },
+          {
+            "text": "don't",
+            "start": 66.82,
+            "end": 67.71
+          },
+          {
+            "text": "do",
+            "start": 67.82,
+            "end": 67.88
+          },
+          {
+            "text": "such",
+            "start": 67.88,
+            "end": 68.18
+          },
+          {
+            "text": "a",
+            "start": 68.18,
+            "end": 68.38
+          },
+          {
+            "text": "thing",
+            "start": 68.38,
+            "end": 69.11
+          }
+        ]
+      },
+      {
+        "text": "Happily the room we'll make a ring",
+        "start": 69.78,
+        "end": 71.9,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Happily",
+            "start": 69.78,
+            "end": 70.32
+          },
+          {
+            "text": "the",
+            "start": 70.32,
+            "end": 70.48
+          },
+          {
+            "text": "room",
+            "start": 70.48,
+            "end": 70.76
+          },
+          {
+            "text": "we'll",
+            "start": 70.76,
+            "end": 70.93
+          },
+          {
+            "text": "make",
+            "start": 70.94,
+            "end": 71.26
+          },
+          {
+            "text": "a",
+            "start": 71.26,
+            "end": 71.5
+          },
+          {
+            "text": "ring",
+            "start": 71.5,
+            "end": 71.9
+          }
+        ]
+      },
+      {
+        "text": "Put your arm in Rothesay-O",
+        "start": 71.9,
+        "end": 73.32,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Put",
+            "start": 71.9,
+            "end": 72.19
+          },
+          {
+            "text": "your",
+            "start": 72.19,
+            "end": 72.5
+          },
+          {
+            "text": "arm",
+            "start": 72.5,
+            "end": 72.72
+          },
+          {
+            "text": "in",
+            "start": 72.72,
+            "end": 72.79
+          },
+          {
+            "text": "Rothesay-O",
+            "start": 72.84,
+            "end": 73.32
+          }
+        ]
+      },
+      {
+        "text": "Ding a ma do ra do ra day",
+        "start": 73.32,
+        "end": 75.46,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Ding",
+            "start": 73.32,
+            "end": 73.78
+          },
+          {
+            "text": "a",
+            "start": 73.86,
+            "end": 74.06
+          },
+          {
+            "text": "ma",
+            "start": 74.06,
+            "end": 74.28
+          },
+          {
+            "text": "do",
+            "start": 74.28,
+            "end": 74.56
+          },
+          {
+            "text": "ra",
+            "start": 74.56,
+            "end": 74.86
+          },
+          {
+            "text": "do",
+            "start": 74.86,
+            "end": 75.02
+          },
+          {
+            "text": "ra",
+            "start": 75.02,
+            "end": 75.23
+          },
+          {
+            "text": "day",
+            "start": 75.24,
+            "end": 75.46
+          }
+        ]
+      },
+      {
+        "text": "Ding a ma do ra do ra day",
+        "start": 75.46,
+        "end": 77.46,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Ding",
+            "start": 75.46,
+            "end": 75.87
+          },
+          {
+            "text": "a",
+            "start": 75.87,
+            "end": 76.01
+          },
+          {
+            "text": "ma",
+            "start": 76.01,
+            "end": 76.23
+          },
+          {
+            "text": "do",
+            "start": 76.23,
+            "end": 76.45
+          },
+          {
+            "text": "ra",
+            "start": 76.45,
+            "end": 76.64
+          },
+          {
+            "text": "do",
+            "start": 76.64,
+            "end": 76.95
+          },
+          {
+            "text": "ra",
+            "start": 76.96,
+            "end": 77.11
+          },
+          {
+            "text": "day",
+            "start": 77.11,
+            "end": 77.46
+          }
+        ]
+      },
+      {
+        "text": "Ding a ma do ra do ra day",
+        "start": 77.67,
+        "end": 79.25,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Ding",
+            "start": 77.67,
+            "end": 77.77
+          },
+          {
+            "text": "a",
+            "start": 77.78,
+            "end": 77.88
+          },
+          {
+            "text": "ma",
+            "start": 77.88,
+            "end": 78.09
+          },
+          {
+            "text": "do",
+            "start": 78.09,
+            "end": 78.3
+          },
+          {
+            "text": "ra",
+            "start": 78.3,
+            "end": 78.5
+          },
+          {
+            "text": "do",
+            "start": 78.5,
+            "end": 78.78
+          },
+          {
+            "text": "ra",
+            "start": 78.78,
+            "end": 78.96
+          },
+          {
+            "text": "day",
+            "start": 79.0,
+            "end": 79.25
+          }
+        ]
+      },
+      {
+        "text": "The night we spent in Rothesay-O",
+        "start": 79.25,
+        "end": 81.51,
+        "sure": "good",
+        "words": [
+          {
+            "text": "The",
+            "start": 79.25,
+            "end": 79.46
+          },
+          {
+            "text": "night",
+            "start": 79.46,
+            "end": 79.86
+          },
+          {
+            "text": "we",
+            "start": 79.86,
+            "end": 80.05
+          },
+          {
+            "text": "spent",
+            "start": 80.05,
+            "end": 80.22
+          },
+          {
+            "text": "in",
+            "start": 80.22,
+            "end": 80.44
+          },
+          {
+            "text": "Rothesay-O",
+            "start": 80.44,
+            "end": 81.51
+          }
+        ]
+      },
+      {
+        "text": "But we had to find a place to sleep",
+        "start": 81.7,
+        "end": 83.88,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "But",
+            "start": 81.7,
+            "end": 81.96
+          },
+          {
+            "text": "we",
+            "start": 82.16,
+            "end": 82.36
+          },
+          {
+            "text": "had",
+            "start": 82.36,
+            "end": 82.73
+          },
+          {
+            "text": "to",
+            "start": 82.84,
+            "end": 83.06
+          },
+          {
+            "text": "find",
+            "start": 83.06,
+            "end": 83.15
+          },
+          {
+            "text": "a",
+            "start": 83.16,
+            "end": 83.22
+          },
+          {
+            "text": "place",
+            "start": 83.22,
+            "end": 83.42
+          },
+          {
+            "text": "to",
+            "start": 83.42,
+            "end": 83.51
+          },
+          {
+            "text": "sleep",
+            "start": 83.51,
+            "end": 83.88
+          }
+        ]
+      },
+      {
+        "text": "We were all too drunk to even creep",
+        "start": 83.88,
+        "end": 86.79,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "We",
+            "start": 83.88,
+            "end": 84.37
+          },
+          {
+            "text": "were",
+            "start": 84.5,
+            "end": 84.92
+          },
+          {
+            "text": "all",
+            "start": 84.92,
+            "end": 85.04
+          },
+          {
+            "text": "too",
+            "start": 85.18,
+            "end": 85.49
+          },
+          {
+            "text": "drunk",
+            "start": 85.5,
+            "end": 85.92
+          },
+          {
+            "text": "to",
+            "start": 85.92,
+            "end": 86.15
+          },
+          {
+            "text": "even",
+            "start": 86.16,
+            "end": 86.44
+          },
+          {
+            "text": "creep",
+            "start": 86.44,
+            "end": 86.79
+          }
+        ]
+      },
+      {
+        "text": "We found a place that was really cheap",
+        "start": 86.79,
+        "end": 89.8,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "We",
+            "start": 86.79,
+            "end": 87.28
+          },
+          {
+            "text": "found",
+            "start": 88.08,
+            "end": 88.3
+          },
+          {
+            "text": "a",
+            "start": 88.3,
+            "end": 88.36
+          },
+          {
+            "text": "place",
+            "start": 88.5,
+            "end": 88.78
+          },
+          {
+            "text": "that",
+            "start": 88.78,
+            "end": 88.88
+          },
+          {
+            "text": "was",
+            "start": 88.88,
+            "end": 89.06
+          },
+          {
+            "text": "really",
+            "start": 89.06,
+            "end": 89.38
+          },
+          {
+            "text": "cheap",
+            "start": 89.46,
+            "end": 89.8
+          }
+        ]
+      },
+      {
+        "text": "In a boarding house in Rothesay-O",
+        "start": 89.8,
+        "end": 92.35,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "In",
+            "start": 89.8,
+            "end": 90.05
+          },
+          {
+            "text": "a",
+            "start": 90.05,
+            "end": 90.22
+          },
+          {
+            "text": "boarding",
+            "start": 90.22,
+            "end": 90.92
+          },
+          {
+            "text": "house",
+            "start": 90.92,
+            "end": 91.24
+          },
+          {
+            "text": "in",
+            "start": 91.24,
+            "end": 91.32
+          },
+          {
+            "text": "Rothesay-O",
+            "start": 91.32,
+            "end": 92.35
+          }
+        ]
+      },
+      {
+        "text": "But we settled down for the sake of ease",
+        "start": 92.35,
+        "end": 95.7,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "But",
+            "start": 92.35,
+            "end": 92.54
+          },
+          {
+            "text": "we",
+            "start": 92.96,
+            "end": 93.28
+          },
+          {
+            "text": "settled",
+            "start": 93.32,
+            "end": 93.74
+          },
+          {
+            "text": "down",
+            "start": 93.74,
+            "end": 94.22
+          },
+          {
+            "text": "for",
+            "start": 94.22,
+            "end": 94.49
+          },
+          {
+            "text": "the",
+            "start": 94.56,
+            "end": 94.82
+          },
+          {
+            "text": "sake",
+            "start": 94.82,
+            "end": 95.22
+          },
+          {
+            "text": "of",
+            "start": 95.22,
+            "end": 95.5
+          },
+          {
+            "text": "ease",
+            "start": 95.5,
+            "end": 95.7
+          }
+        ]
+      },
+      {
+        "text": "When somebody happened for to sneeze",
+        "start": 95.7,
+        "end": 100.18,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "When",
+            "start": 95.7,
+            "end": 96.23
+          },
+          {
+            "text": "somebody",
+            "start": 96.23,
+            "end": 97.87
+          },
+          {
+            "text": "happened",
+            "start": 98.04,
+            "end": 98.26
+          },
+          {
+            "text": "for",
+            "start": 98.26,
+            "end": 98.36
+          },
+          {
+            "text": "to",
+            "start": 98.36,
+            "end": 98.44
+          },
+          {
+            "text": "sneeze",
+            "start": 98.44,
+            "end": 100.18
+          }
+        ]
+      },
+      {
+        "text": "And he waked half a million fleas",
+        "start": 100.65,
+        "end": 102.29,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "And",
+            "start": 100.65,
+            "end": 100.74
+          },
+          {
+            "text": "he",
+            "start": 100.74,
+            "end": 100.84
+          },
+          {
+            "text": "waked",
+            "start": 100.84,
+            "end": 101.32
+          },
+          {
+            "text": "half",
+            "start": 101.32,
+            "end": 101.68
+          },
+          {
+            "text": "a",
+            "start": 101.68,
+            "end": 101.74
+          },
+          {
+            "text": "million",
+            "start": 101.74,
+            "end": 102.19
+          },
+          {
+            "text": "fleas",
+            "start": 102.22,
+            "end": 102.29
+          }
+        ]
+      },
+      {
+        "text": "In the room in Rothesay-O",
+        "start": 102.29,
+        "end": 104.48,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "In",
+            "start": 102.29,
+            "end": 103.04
+          },
+          {
+            "text": "the",
+            "start": 103.04,
+            "end": 103.1
+          },
+          {
+            "text": "room",
+            "start": 103.1,
+            "end": 103.46
+          },
+          {
+            "text": "in",
+            "start": 103.46,
+            "end": 103.56
+          },
+          {
+            "text": "Rothesay-O",
+            "start": 103.56,
+            "end": 104.48
+          }
+        ]
+      },
+      {
+        "text": "Ding a ma do ra do ra day",
+        "start": 104.48,
+        "end": 106.19,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Ding",
+            "start": 104.48,
+            "end": 104.84
+          },
+          {
+            "text": "a",
+            "start": 104.84,
+            "end": 104.98
+          },
+          {
+            "text": "ma",
+            "start": 104.98,
+            "end": 105.18
+          },
+          {
+            "text": "do",
+            "start": 105.18,
+            "end": 105.38
+          },
+          {
+            "text": "ra",
+            "start": 105.38,
+            "end": 105.52
+          },
+          {
+            "text": "do",
+            "start": 105.52,
+            "end": 105.72
+          },
+          {
+            "text": "ra",
+            "start": 105.72,
+            "end": 105.88
+          },
+          {
+            "text": "day",
+            "start": 105.88,
+            "end": 106.19
+          }
+        ]
+      },
+      {
+        "text": "Ding a ma do ra do ra day o",
+        "start": 106.19,
+        "end": 107.85,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Ding",
+            "start": 106.19,
+            "end": 106.47
+          },
+          {
+            "text": "a",
+            "start": 106.47,
+            "end": 106.61
+          },
+          {
+            "text": "ma",
+            "start": 106.61,
+            "end": 106.81
+          },
+          {
+            "text": "do",
+            "start": 106.81,
+            "end": 107.02
+          },
+          {
+            "text": "ra",
+            "start": 107.02,
+            "end": 107.15
+          },
+          {
+            "text": "do",
+            "start": 107.15,
+            "end": 107.36
+          },
+          {
+            "text": "ra",
+            "start": 107.36,
+            "end": 107.49
+          },
+          {
+            "text": "day",
+            "start": 107.49,
+            "end": 107.79
+          },
+          {
+            "text": "o",
+            "start": 107.8,
+            "end": 107.85
+          }
+        ]
+      },
+      {
+        "text": "Ding a ma do ra do ra day",
+        "start": 107.85,
+        "end": 109.5,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Ding",
+            "start": 107.85,
+            "end": 108.28
+          },
+          {
+            "text": "a",
+            "start": 108.28,
+            "end": 108.43
+          },
+          {
+            "text": "ma",
+            "start": 108.5,
+            "end": 108.72
+          },
+          {
+            "text": "do",
+            "start": 108.72,
+            "end": 108.94
+          },
+          {
+            "text": "ra",
+            "start": 108.94,
+            "end": 109.09
+          },
+          {
+            "text": "do",
+            "start": 109.1,
+            "end": 109.4
+          },
+          {
+            "text": "ra",
+            "start": 109.4,
+            "end": 109.5
+          },
+          {
+            "text": "day",
+            "start": 109.56,
+            "end": 109.61
+          }
+        ]
+      },
+      {
+        "text": "The night we spent in Rothesay-O",
+        "start": 109.5,
+        "end": 111.89,
+        "sure": "poor",
+        "words": [
+          {
+            "text": "The",
+            "start": 109.5,
+            "end": 110.0
+          },
+          {
+            "text": "night",
+            "start": 110.0,
+            "end": 110.3
+          },
+          {
+            "text": "we",
+            "start": 110.3,
+            "end": 110.43
+          },
+          {
+            "text": "spent",
+            "start": 110.46,
+            "end": 110.8
+          },
+          {
+            "text": "in",
+            "start": 110.8,
+            "end": 110.92
+          },
+          {
+            "text": "Rothesay-O",
+            "start": 110.92,
+            "end": 111.89
+          }
+        ]
+      },
+      {
+        "text": "There were several different kinds of pests",
+        "start": 111.89,
+        "end": 114.46,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "There",
+            "start": 111.89,
+            "end": 112.35
+          },
+          {
+            "text": "were",
+            "start": 112.35,
+            "end": 112.64
+          },
+          {
+            "text": "several",
+            "start": 112.64,
+            "end": 113.11
+          },
+          {
+            "text": "different",
+            "start": 113.11,
+            "end": 113.7
+          },
+          {
+            "text": "kinds",
+            "start": 113.7,
+            "end": 114.05
+          },
+          {
+            "text": "of",
+            "start": 114.05,
+            "end": 114.23
+          },
+          {
+            "text": "pests",
+            "start": 114.23,
+            "end": 114.46
+          }
+        ]
+      },
+      {
+        "text": "And the ones they jump inside their vest",
+        "start": 114.46,
+        "end": 117.04,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "And",
+            "start": 114.46,
+            "end": 114.82
+          },
+          {
+            "text": "the",
+            "start": 114.82,
+            "end": 115.05
+          },
+          {
+            "text": "ones",
+            "start": 115.12,
+            "end": 115.32
+          },
+          {
+            "text": "they",
+            "start": 115.32,
+            "end": 115.61
+          },
+          {
+            "text": "jump",
+            "start": 115.61,
+            "end": 115.88
+          },
+          {
+            "text": "inside",
+            "start": 115.88,
+            "end": 116.28
+          },
+          {
+            "text": "their",
+            "start": 116.28,
+            "end": 116.62
+          },
+          {
+            "text": "vest",
+            "start": 116.62,
+            "end": 117.04
+          }
+        ]
+      },
+      {
+        "text": "And they're gonna hand me through their nest",
+        "start": 117.97,
+        "end": 120.18,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "And",
+            "start": 117.97,
+            "end": 118.08
+          },
+          {
+            "text": "they're",
+            "start": 118.1,
+            "end": 118.26
+          },
+          {
+            "text": "gonna",
+            "start": 118.26,
+            "end": 118.51
+          },
+          {
+            "text": "hand",
+            "start": 118.56,
+            "end": 118.9
+          },
+          {
+            "text": "me",
+            "start": 118.9,
+            "end": 119.08
+          },
+          {
+            "text": "through",
+            "start": 119.08,
+            "end": 119.47
+          },
+          {
+            "text": "their",
+            "start": 119.48,
+            "end": 120.08
+          },
+          {
+            "text": "nest",
+            "start": 120.1,
+            "end": 120.18
+          }
+        ]
+      },
+      {
+        "text": "And cried hurrah for Rothesay-O",
+        "start": 120.49,
+        "end": 122.59,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "And",
+            "start": 120.49,
+            "end": 120.74
+          },
+          {
+            "text": "cried",
+            "start": 120.74,
+            "end": 121.26
+          },
+          {
+            "text": "hurrah",
+            "start": 121.26,
+            "end": 121.53
+          },
+          {
+            "text": "for",
+            "start": 121.82,
+            "end": 122.34
+          },
+          {
+            "text": "Rothesay-O",
+            "start": 122.34,
+            "end": 122.59
+          }
+        ]
+      },
+      {
+        "text": "There's a way in the vine we head for home",
+        "start": 122.59,
+        "end": 125.96,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "There's",
+            "start": 122.59,
+            "end": 123.14
+          },
+          {
+            "text": "a",
+            "start": 123.14,
+            "end": 123.29
+          },
+          {
+            "text": "way",
+            "start": 123.29,
+            "end": 123.6
+          },
+          {
+            "text": "in",
+            "start": 123.6,
+            "end": 123.83
+          },
+          {
+            "text": "the",
+            "start": 123.83,
+            "end": 124.13
+          },
+          {
+            "text": "vine",
+            "start": 124.13,
+            "end": 124.52
+          },
+          {
+            "text": "we",
+            "start": 124.52,
+            "end": 124.9
+          },
+          {
+            "text": "head",
+            "start": 124.9,
+            "end": 125.21
+          },
+          {
+            "text": "for",
+            "start": 125.21,
+            "end": 125.52
+          },
+          {
+            "text": "home",
+            "start": 125.52,
+            "end": 125.96
+          }
+        ]
+      },
+      {
+        "text": "And we swore we never more would roam",
+        "start": 126.45,
+        "end": 129.6,
+        "sure": "good",
+        "words": [
+          {
+            "text": "And",
+            "start": 126.45,
+            "end": 126.68
+          },
+          {
+            "text": "we",
+            "start": 126.86,
+            "end": 127.0
+          },
+          {
+            "text": "swore",
+            "start": 127.0,
+            "end": 127.37
+          },
+          {
+            "text": "we",
+            "start": 127.37,
+            "end": 128.14
+          },
+          {
+            "text": "never",
+            "start": 128.2,
+            "end": 128.48
+          },
+          {
+            "text": "more",
+            "start": 128.5,
+            "end": 128.64
+          },
+          {
+            "text": "would",
+            "start": 128.64,
+            "end": 129.0
+          },
+          {
+            "text": "roam",
+            "start": 129.0,
+            "end": 129.6
+          }
+        ]
+      },
+      {
+        "text": "And we're scratching still as we sing",
+        "start": 130.35,
+        "end": 131.54,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "And",
+            "start": 130.35,
+            "end": 130.54
+          },
+          {
+            "text": "we're",
+            "start": 130.58,
+            "end": 130.79
+          },
+          {
+            "text": "scratching",
+            "start": 130.8,
+            "end": 131.3
+          },
+          {
+            "text": "still",
+            "start": 131.3,
+            "end": 131.52
+          },
+          {
+            "text": "as",
+            "start": 131.52,
+            "end": 131.57000000000002
+          },
+          {
+            "text": "we",
+            "start": 131.58,
+            "end": 131.63000000000002
+          },
+          {
+            "text": "sing",
+            "start": 131.64,
+            "end": 131.69
+          }
+        ]
+      },
+      {
+        "text": "It's common the night we spent in Rothesay-O",
+        "start": 131.54,
+        "end": 133.99,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "It's",
+            "start": 131.54,
+            "end": 132.02
+          },
+          {
+            "text": "common",
+            "start": 132.02,
+            "end": 133.08
+          },
+          {
+            "text": "the",
+            "start": 133.18,
+            "end": 133.34
+          },
+          {
+            "text": "night",
+            "start": 133.34,
+            "end": 133.52
+          },
+          {
+            "text": "we",
+            "start": 133.54,
+            "end": 133.6
+          },
+          {
+            "text": "spent",
+            "start": 133.62,
+            "end": 133.78
+          },
+          {
+            "text": "in",
+            "start": 133.8,
+            "end": 133.9
+          },
+          {
+            "text": "Rothesay-O",
+            "start": 133.9,
+            "end": 133.99
+          }
+        ]
+      },
+      {
+        "text": "Ding a ma do ra do ra day",
+        "start": 133.99,
+        "end": 135.77,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Ding",
+            "start": 133.99,
+            "end": 134.35
+          },
+          {
+            "text": "a",
+            "start": 134.35,
+            "end": 134.52
+          },
+          {
+            "text": "ma",
+            "start": 134.52,
+            "end": 134.69
+          },
+          {
+            "text": "do",
+            "start": 134.72,
+            "end": 134.9
+          },
+          {
+            "text": "ra",
+            "start": 134.9,
+            "end": 135.18
+          },
+          {
+            "text": "do",
+            "start": 135.18,
+            "end": 135.36
+          },
+          {
+            "text": "ra",
+            "start": 135.36,
+            "end": 135.58
+          },
+          {
+            "text": "day",
+            "start": 135.6,
+            "end": 135.77
+          }
+        ]
+      },
+      {
+        "text": "Ding a ma do ra do ra day o",
+        "start": 135.77,
+        "end": 137.56,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Ding",
+            "start": 135.77,
+            "end": 136.19
+          },
+          {
+            "text": "a",
+            "start": 136.19,
+            "end": 136.35
+          },
+          {
+            "text": "ma",
+            "start": 136.35,
+            "end": 136.58
+          },
+          {
+            "text": "do",
+            "start": 136.58,
+            "end": 136.72
+          },
+          {
+            "text": "ra",
+            "start": 136.72,
+            "end": 136.88
+          },
+          {
+            "text": "do",
+            "start": 136.98,
+            "end": 137.11
+          },
+          {
+            "text": "ra",
+            "start": 137.14,
+            "end": 137.24
+          },
+          {
+            "text": "day",
+            "start": 137.3,
+            "end": 137.43
+          },
+          {
+            "text": "o",
+            "start": 137.5,
+            "end": 137.56
+          }
+        ]
+      },
+      {
+        "text": "Ding a ma do ra do ra day",
+        "start": 137.56,
+        "end": 139.33,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Ding",
+            "start": 137.56,
+            "end": 137.97
+          },
+          {
+            "text": "a",
+            "start": 137.97,
+            "end": 138.11
+          },
+          {
+            "text": "ma",
+            "start": 138.11,
+            "end": 138.33
+          },
+          {
+            "text": "do",
+            "start": 138.38,
+            "end": 138.56
+          },
+          {
+            "text": "ra",
+            "start": 138.56,
+            "end": 138.8
+          },
+          {
+            "text": "do",
+            "start": 138.82,
+            "end": 139.18
+          },
+          {
+            "text": "ra",
+            "start": 139.18,
+            "end": 139.33
+          },
+          {
+            "text": "day",
+            "start": 139.56,
+            "end": 139.61
+          }
+        ]
+      },
+      {
+        "text": "The night we spent in Rothesay-O",
+        "start": 139.33,
+        "end": 141.91,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "The",
+            "start": 139.33,
+            "end": 139.53
+          },
+          {
+            "text": "night",
+            "start": 139.56,
+            "end": 140.01
+          },
+          {
+            "text": "we",
+            "start": 140.01,
+            "end": 140.21
+          },
+          {
+            "text": "spent",
+            "start": 140.21,
+            "end": 140.48
+          },
+          {
+            "text": "in",
+            "start": 140.48,
+            "end": 140.72
+          },
+          {
+            "text": "Rothesay-O",
+            "start": 140.72,
+            "end": 141.91
+          }
+        ]
+      }
+    ]
+  }
+}

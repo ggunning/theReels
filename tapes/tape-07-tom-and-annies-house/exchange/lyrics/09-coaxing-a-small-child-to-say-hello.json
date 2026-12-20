@@ -1,0 +1,277 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Coaxing a small child to say hello",
+  "collection": "Tom and Annie's House",
+  "number": 9,
+  "duration": 50.72,
+  "written": {
+    "year": null,
+    "by": null
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "unknown",
+  "note": null,
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "hiya you come with me",
+        "start": 15.2,
+        "end": 16.78,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "hiya",
+            "start": 15.2,
+            "end": 15.64
+          },
+          {
+            "text": "you",
+            "start": 15.64,
+            "end": 15.98
+          },
+          {
+            "text": "come",
+            "start": 15.98,
+            "end": 16.38
+          },
+          {
+            "text": "with",
+            "start": 16.38,
+            "end": 16.54
+          },
+          {
+            "text": "me",
+            "start": 16.54,
+            "end": 16.78
+          }
+        ]
+      },
+      {
+        "text": "hiya",
+        "start": 22.34,
+        "end": 22.78,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "hiya",
+            "start": 22.34,
+            "end": 22.78
+          }
+        ]
+      },
+      {
+        "text": "Say hello, Daddy.",
+        "start": 26.46,
+        "end": 27.38,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Say",
+            "start": 26.46,
+            "end": 26.92
+          },
+          {
+            "text": "hello,",
+            "start": 26.92,
+            "end": 27.14
+          },
+          {
+            "text": "Daddy.",
+            "start": 27.2,
+            "end": 27.38
+          }
+        ]
+      },
+      {
+        "text": "You want much?",
+        "start": 29.18,
+        "end": 30.06,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "You",
+            "start": 29.18,
+            "end": 29.64
+          },
+          {
+            "text": "want",
+            "start": 29.64,
+            "end": 29.78
+          },
+          {
+            "text": "much?",
+            "start": 29.78,
+            "end": 30.06
+          }
+        ]
+      },
+      {
+        "text": "Try to see a mushroom.",
+        "start": 31.92,
+        "end": 32.74,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Try",
+            "start": 31.92,
+            "end": 32.22
+          },
+          {
+            "text": "to",
+            "start": 32.22,
+            "end": 32.36
+          },
+          {
+            "text": "see",
+            "start": 32.36,
+            "end": 32.42
+          },
+          {
+            "text": "a",
+            "start": 32.42,
+            "end": 32.52
+          },
+          {
+            "text": "mushroom.",
+            "start": 32.52,
+            "end": 32.74
+          }
+        ]
+      },
+      {
+        "text": "He doesn't know a little cold.",
+        "start": 35.44,
+        "end": 36.94,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "He",
+            "start": 35.44,
+            "end": 35.9
+          },
+          {
+            "text": "doesn't",
+            "start": 35.9,
+            "end": 36.18
+          },
+          {
+            "text": "know",
+            "start": 36.18,
+            "end": 36.32
+          },
+          {
+            "text": "a",
+            "start": 36.32,
+            "end": 36.48
+          },
+          {
+            "text": "little",
+            "start": 36.48,
+            "end": 36.48
+          },
+          {
+            "text": "cold.",
+            "start": 36.48,
+            "end": 36.94
+          }
+        ]
+      },
+      {
+        "text": "Say hello about the train.",
+        "start": 38.7,
+        "end": 39.88,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Say",
+            "start": 38.7,
+            "end": 39.16
+          },
+          {
+            "text": "hello",
+            "start": 39.16,
+            "end": 39.38
+          },
+          {
+            "text": "about",
+            "start": 39.38,
+            "end": 39.62
+          },
+          {
+            "text": "the",
+            "start": 39.62,
+            "end": 39.68
+          },
+          {
+            "text": "train.",
+            "start": 39.68,
+            "end": 39.88
+          }
+        ]
+      },
+      {
+        "text": "Say hello about the train.",
+        "start": 41.16,
+        "end": 42.44,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Say",
+            "start": 41.16,
+            "end": 41.62
+          },
+          {
+            "text": "hello",
+            "start": 41.62,
+            "end": 42.08
+          },
+          {
+            "text": "about",
+            "start": 42.08,
+            "end": 42.3
+          },
+          {
+            "text": "the",
+            "start": 42.3,
+            "end": 42.4
+          },
+          {
+            "text": "train.",
+            "start": 42.4,
+            "end": 42.44
+          }
+        ]
+      },
+      {
+        "text": "Alright.",
+        "start": 47.12,
+        "end": 47.58,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Alright.",
+            "start": 47.12,
+            "end": 47.58
+          }
+        ]
+      }
+    ]
+  }
+}

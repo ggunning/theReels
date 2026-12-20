@@ -176,7 +176,10 @@ async function exportedSongs(dir, sub, list, problems) {
     const size = (await stat(path.join(dir, file)).catch(() => null))?.size;
     if (size === undefined) { problems.errors.push(`${path.basename(dir)}/${file} is listed in tracks.json but missing.`); continue; }
     if (t.bytes && size !== t.bytes) problems.warnings.push(`${path.basename(dir)}/${file} is ${size} bytes, tracks.json says ${t.bytes} - copy the folder again.`);
-    const info = t.details ? inside(t.details) : null;
+    let info = t.details ? inside(t.details) : null;
+    // words that aren't in the public repo: the tape's facts/ folder has the song without them
+    const facts = info && `facts/${path.posix.basename(info)}`;
+    if (info && !await stat(path.join(dir, info)).catch(() => null) && await stat(path.join(dir, facts)).catch(() => null)) info = facts;
     const song = info ? await readSong(path.join(dir, info), problems) : null;
     songs.push({ number: t.number, file, info, song, title: t.title || titleFromFilename(file), duration: t.duration, rights: t.rights || 'unknown' });
   }

@@ -1,0 +1,207 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "A few sung lines, and testing one, two, three",
+  "collection": "Tom and Annie's House",
+  "number": 4,
+  "duration": 98.27,
+  "written": {
+    "year": null,
+    "by": null
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "unknown",
+  "note": null,
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "And this time,",
+        "start": 31.66,
+        "end": 34.98,
+        "sure": "good",
+        "words": [
+          {
+            "text": "And",
+            "start": 31.66,
+            "end": 33.06
+          },
+          {
+            "text": "this",
+            "start": 33.06,
+            "end": 34.0
+          },
+          {
+            "text": "time,",
+            "start": 34.0,
+            "end": 34.98
+          }
+        ]
+      },
+      {
+        "text": "my little gospel,",
+        "start": 35.84,
+        "end": 37.7,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "my",
+            "start": 35.84,
+            "end": 36.38
+          },
+          {
+            "text": "little",
+            "start": 36.38,
+            "end": 36.64
+          },
+          {
+            "text": "gospel,",
+            "start": 36.64,
+            "end": 37.7
+          }
+        ]
+      },
+      {
+        "text": "will be through.",
+        "start": 39.6,
+        "end": 44.38,
+        "sure": "good",
+        "words": [
+          {
+            "text": "will",
+            "start": 39.6,
+            "end": 40.72
+          },
+          {
+            "text": "be",
+            "start": 40.72,
+            "end": 41.76
+          },
+          {
+            "text": "through.",
+            "start": 41.76,
+            "end": 44.38
+          }
+        ]
+      },
+      {
+        "text": "Kiss me and kiss me and kiss me.",
+        "start": 76.88,
+        "end": 80.46,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Kiss",
+            "start": 76.88,
+            "end": 77.68
+          },
+          {
+            "text": "me",
+            "start": 77.68,
+            "end": 78.12
+          },
+          {
+            "text": "and",
+            "start": 78.12,
+            "end": 78.34
+          },
+          {
+            "text": "kiss",
+            "start": 78.34,
+            "end": 78.8
+          },
+          {
+            "text": "me",
+            "start": 78.8,
+            "end": 79.1
+          },
+          {
+            "text": "and",
+            "start": 79.1,
+            "end": 79.32
+          },
+          {
+            "text": "kiss",
+            "start": 79.32,
+            "end": 79.84
+          },
+          {
+            "text": "me.",
+            "start": 79.84,
+            "end": 80.46
+          }
+        ]
+      },
+      {
+        "text": "Testing one, two, three, two.",
+        "start": 81.94,
+        "end": 85.06,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Testing",
+            "start": 81.94,
+            "end": 82.74
+          },
+          {
+            "text": "one,",
+            "start": 82.74,
+            "end": 83.1
+          },
+          {
+            "text": "two,",
+            "start": 83.36,
+            "end": 83.52
+          },
+          {
+            "text": "three,",
+            "start": 83.72,
+            "end": 83.96
+          },
+          {
+            "text": "two.",
+            "start": 84.5,
+            "end": 85.06
+          }
+        ]
+      },
+      {
+        "text": "Testing one, two, three.",
+        "start": 93.5,
+        "end": 95.48,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Testing",
+            "start": 93.5,
+            "end": 94.1
+          },
+          {
+            "text": "one,",
+            "start": 94.1,
+            "end": 94.54
+          },
+          {
+            "text": "two,",
+            "start": 94.84,
+            "end": 95.02
+          },
+          {
+            "text": "three.",
+            "start": 95.26,
+            "end": 95.48
+          }
+        ]
+      }
+    ]
+  }
+}

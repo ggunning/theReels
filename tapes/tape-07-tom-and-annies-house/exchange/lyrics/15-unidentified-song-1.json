@@ -1,0 +1,22 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Unidentified song 1",
+  "collection": "Tom and Annie's House",
+  "number": 15,
+  "duration": 32.6,
+  "written": {
+    "year": null,
+    "by": null
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "unknown",
+  "note": "The words cannot be made out. It sounds like a children's song or somebody singing to themselves. Thin and bright, without any bass, like the songs around it.",
+  "language": "en",
+  "lyrics": null
+}

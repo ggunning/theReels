@@ -1,0 +1,127 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Older recording, singing far away",
+  "collection": "Tom and Annie's House",
+  "number": 13,
+  "duration": 113.52,
+  "written": {
+    "year": null,
+    "by": null
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "unknown",
+  "note": "An older, quieter recording that shows through between two newer ones. It was recorded over on both sides. About 30 dB quieter than the nursery rhymes.",
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "The love on earth is deep and out of the land The",
+        "start": 0.0,
+        "end": 9.37,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "The",
+            "start": 0.0,
+            "end": 0.86
+          },
+          {
+            "text": "love",
+            "start": 0.86,
+            "end": 1.32
+          },
+          {
+            "text": "on",
+            "start": 1.32,
+            "end": 1.94
+          },
+          {
+            "text": "earth",
+            "start": 1.94,
+            "end": 3.32
+          },
+          {
+            "text": "is",
+            "start": 3.32,
+            "end": 4.28
+          },
+          {
+            "text": "deep",
+            "start": 4.3,
+            "end": 5.0
+          },
+          {
+            "text": "and",
+            "start": 5.02,
+            "end": 6.24
+          },
+          {
+            "text": "out",
+            "start": 6.24,
+            "end": 6.5
+          },
+          {
+            "text": "of",
+            "start": 6.5,
+            "end": 6.8
+          },
+          {
+            "text": "the",
+            "start": 6.82,
+            "end": 6.9
+          },
+          {
+            "text": "land",
+            "start": 6.9,
+            "end": 7.8
+          },
+          {
+            "text": "The",
+            "start": 7.8,
+            "end": 9.37
+          }
+        ]
+      },
+      {
+        "text": "love I know for her",
+        "start": 9.37,
+        "end": 13.88,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "love",
+            "start": 9.37,
+            "end": 10.48
+          },
+          {
+            "text": "I",
+            "start": 10.48,
+            "end": 10.94
+          },
+          {
+            "text": "know",
+            "start": 10.98,
+            "end": 11.72
+          },
+          {
+            "text": "for",
+            "start": 11.72,
+            "end": 13.3
+          },
+          {
+            "text": "her",
+            "start": 13.3,
+            "end": 13.88
+          }
+        ]
+      }
+    ]
+  }
+}

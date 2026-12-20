@@ -1,0 +1,22 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Who's Sorry Now?",
+  "collection": "Tom and Annie's House",
+  "number": 22,
+  "duration": 56.45,
+  "written": {
+    "year": 1923,
+    "by": "Ted Snyder (music), Bert Kalmar and Harry Ruby (words)"
+  },
+  "famous_version": {
+    "title": "Who's Sorry Now",
+    "singer": "Connie Francis",
+    "year": 1957
+  },
+  "sung_by": null,
+  "rights": "protected",
+  "note": "A song from 1923, a hit for Connie Francis in 1958. Free in the United States, in Europe protected until the end of 2044, because Harry Ruby died in 1974.",
+  "language": "en",
+  "lyrics": null
+}

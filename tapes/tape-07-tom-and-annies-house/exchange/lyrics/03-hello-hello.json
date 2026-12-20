@@ -1,0 +1,174 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Hello, hello",
+  "collection": "Tom and Annie's House",
+  "number": 3,
+  "duration": 66.68,
+  "written": {
+    "year": null,
+    "by": null
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "unknown",
+  "note": "The pauses hold no sound at all: in this copy of the tape the quiet moments had been switched off before. The last line is sung, and seems to go on in the next part.",
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "Hello hello! Hello!",
+        "start": 12.27,
+        "end": 14.69,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Hello",
+            "start": 12.27,
+            "end": 13.27
+          },
+          {
+            "text": "hello!",
+            "start": 13.27,
+            "end": 13.69
+          },
+          {
+            "text": "Hello!",
+            "start": 13.85,
+            "end": 14.69
+          }
+        ]
+      },
+      {
+        "text": "Hello! Hello!",
+        "start": 25.13,
+        "end": 26.95,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Hello!",
+            "start": 25.13,
+            "end": 26.13
+          },
+          {
+            "text": "Hello!",
+            "start": 26.45,
+            "end": 26.95
+          }
+        ]
+      },
+      {
+        "text": "Hello, hello.",
+        "start": 28.29,
+        "end": 28.95,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Hello,",
+            "start": 28.29,
+            "end": 28.69
+          },
+          {
+            "text": "hello.",
+            "start": 28.85,
+            "end": 28.95
+          }
+        ]
+      },
+      {
+        "text": "Hello.",
+        "start": 30.21,
+        "end": 30.61,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Hello.",
+            "start": 30.21,
+            "end": 30.61
+          }
+        ]
+      },
+      {
+        "text": "Put a finger down.",
+        "start": 38.05,
+        "end": 38.93,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Put",
+            "start": 38.05,
+            "end": 38.45
+          },
+          {
+            "text": "a",
+            "start": 38.45,
+            "end": 38.59
+          },
+          {
+            "text": "finger",
+            "start": 38.59,
+            "end": 38.73
+          },
+          {
+            "text": "down.",
+            "start": 38.73,
+            "end": 38.93
+          }
+        ]
+      },
+      {
+        "text": "That I love you And this time",
+        "start": 45.79,
+        "end": 53.77,
+        "sure": "good",
+        "words": [
+          {
+            "text": "That",
+            "start": 45.79,
+            "end": 46.31
+          },
+          {
+            "text": "I",
+            "start": 46.31,
+            "end": 47.15
+          },
+          {
+            "text": "love",
+            "start": 47.15,
+            "end": 48.51
+          },
+          {
+            "text": "you",
+            "start": 48.51,
+            "end": 49.45
+          },
+          {
+            "text": "And",
+            "start": 49.45,
+            "end": 52.07
+          },
+          {
+            "text": "this",
+            "start": 52.07,
+            "end": 52.75
+          },
+          {
+            "text": "time",
+            "start": 52.75,
+            "end": 53.77
+          }
+        ]
+      }
+    ]
+  }
+}

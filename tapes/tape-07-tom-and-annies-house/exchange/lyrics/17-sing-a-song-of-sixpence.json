@@ -1,0 +1,601 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Sing a Song of Sixpence",
+  "collection": "Tom and Annie's House",
+  "number": 17,
+  "duration": 34.35,
+  "written": {
+    "year": null,
+    "by": "Traditional"
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "free",
+  "note": "With an extra verse at the end: the maid goes to the doctor's for a new nose. Thin and bright, without any bass: recorded on the same machine as the nursery rhymes before it, but with a different, thinner sound.",
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "Sing a song of sixpence, a pocket full of rye",
+        "start": 2.03,
+        "end": 5.43,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Sing",
+            "start": 2.03,
+            "end": 2.55
+          },
+          {
+            "text": "a",
+            "start": 2.55,
+            "end": 2.77
+          },
+          {
+            "text": "song",
+            "start": 2.77,
+            "end": 3.03
+          },
+          {
+            "text": "of",
+            "start": 3.03,
+            "end": 3.21
+          },
+          {
+            "text": "sixpence,",
+            "start": 3.29,
+            "end": 4.12
+          },
+          {
+            "text": "a",
+            "start": 4.13,
+            "end": 4.19
+          },
+          {
+            "text": "pocket",
+            "start": 4.19,
+            "end": 4.53
+          },
+          {
+            "text": "full",
+            "start": 4.53,
+            "end": 4.83
+          },
+          {
+            "text": "of",
+            "start": 4.83,
+            "end": 5.17
+          },
+          {
+            "text": "rye",
+            "start": 5.17,
+            "end": 5.43
+          }
+        ]
+      },
+      {
+        "text": "Four and twenty blackbirds baked in a pie",
+        "start": 5.43,
+        "end": 8.79,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Four",
+            "start": 5.43,
+            "end": 6.29
+          },
+          {
+            "text": "and",
+            "start": 6.29,
+            "end": 6.51
+          },
+          {
+            "text": "twenty",
+            "start": 6.51,
+            "end": 6.97
+          },
+          {
+            "text": "blackbirds",
+            "start": 6.97,
+            "end": 7.73
+          },
+          {
+            "text": "baked",
+            "start": 7.75,
+            "end": 8.21
+          },
+          {
+            "text": "in",
+            "start": 8.21,
+            "end": 8.55
+          },
+          {
+            "text": "a",
+            "start": 8.55,
+            "end": 8.77
+          },
+          {
+            "text": "pie",
+            "start": 8.77,
+            "end": 8.82
+          }
+        ]
+      },
+      {
+        "text": "When the pie was opened, the birds began to sing",
+        "start": 8.79,
+        "end": 11.87,
+        "sure": "good",
+        "words": [
+          {
+            "text": "When",
+            "start": 8.79,
+            "end": 9.65
+          },
+          {
+            "text": "the",
+            "start": 9.65,
+            "end": 9.83
+          },
+          {
+            "text": "pie",
+            "start": 9.83,
+            "end": 10.13
+          },
+          {
+            "text": "was",
+            "start": 10.13,
+            "end": 10.29
+          },
+          {
+            "text": "opened,",
+            "start": 10.29,
+            "end": 10.89
+          },
+          {
+            "text": "the",
+            "start": 10.89,
+            "end": 10.99
+          },
+          {
+            "text": "birds",
+            "start": 10.99,
+            "end": 11.23
+          },
+          {
+            "text": "began",
+            "start": 11.23,
+            "end": 11.57
+          },
+          {
+            "text": "to",
+            "start": 11.57,
+            "end": 11.76
+          },
+          {
+            "text": "sing",
+            "start": 11.77,
+            "end": 11.87
+          }
+        ]
+      },
+      {
+        "text": "Oh, wasn't that a dainty dish to set before the king?",
+        "start": 11.87,
+        "end": 15.17,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Oh,",
+            "start": 11.87,
+            "end": 12.55
+          },
+          {
+            "text": "wasn't",
+            "start": 12.55,
+            "end": 12.83
+          },
+          {
+            "text": "that",
+            "start": 12.83,
+            "end": 13.03
+          },
+          {
+            "text": "a",
+            "start": 13.05,
+            "end": 13.25
+          },
+          {
+            "text": "dainty",
+            "start": 13.25,
+            "end": 13.67
+          },
+          {
+            "text": "dish",
+            "start": 13.67,
+            "end": 13.91
+          },
+          {
+            "text": "to",
+            "start": 13.91,
+            "end": 14.03
+          },
+          {
+            "text": "set",
+            "start": 14.03,
+            "end": 14.23
+          },
+          {
+            "text": "before",
+            "start": 14.23,
+            "end": 14.63
+          },
+          {
+            "text": "the",
+            "start": 14.63,
+            "end": 14.85
+          },
+          {
+            "text": "king?",
+            "start": 14.85,
+            "end": 15.17
+          }
+        ]
+      },
+      {
+        "text": "The king was in the counting house, counting out his money",
+        "start": 15.85,
+        "end": 19.35,
+        "sure": "good",
+        "words": [
+          {
+            "text": "The",
+            "start": 15.85,
+            "end": 16.33
+          },
+          {
+            "text": "king",
+            "start": 16.33,
+            "end": 16.59
+          },
+          {
+            "text": "was",
+            "start": 16.59,
+            "end": 16.81
+          },
+          {
+            "text": "in",
+            "start": 16.81,
+            "end": 17.03
+          },
+          {
+            "text": "the",
+            "start": 17.03,
+            "end": 17.19
+          },
+          {
+            "text": "counting",
+            "start": 17.23,
+            "end": 17.61
+          },
+          {
+            "text": "house,",
+            "start": 17.61,
+            "end": 17.89
+          },
+          {
+            "text": "counting",
+            "start": 18.03,
+            "end": 18.47
+          },
+          {
+            "text": "out",
+            "start": 18.47,
+            "end": 18.83
+          },
+          {
+            "text": "his",
+            "start": 18.85,
+            "end": 19.01
+          },
+          {
+            "text": "money",
+            "start": 19.01,
+            "end": 19.35
+          }
+        ]
+      },
+      {
+        "text": "The queen was in the parlour, eating bread and honey",
+        "start": 19.35,
+        "end": 22.22,
+        "sure": "good",
+        "words": [
+          {
+            "text": "The",
+            "start": 19.35,
+            "end": 19.81
+          },
+          {
+            "text": "queen",
+            "start": 19.81,
+            "end": 20.05
+          },
+          {
+            "text": "was",
+            "start": 20.05,
+            "end": 20.29
+          },
+          {
+            "text": "in",
+            "start": 20.29,
+            "end": 20.45
+          },
+          {
+            "text": "the",
+            "start": 20.45,
+            "end": 20.61
+          },
+          {
+            "text": "parlour,",
+            "start": 20.65,
+            "end": 21.28
+          },
+          {
+            "text": "eating",
+            "start": 21.43,
+            "end": 21.65
+          },
+          {
+            "text": "bread",
+            "start": 21.65,
+            "end": 21.93
+          },
+          {
+            "text": "and",
+            "start": 21.93,
+            "end": 22.15
+          },
+          {
+            "text": "honey",
+            "start": 22.15,
+            "end": 22.22
+          }
+        ]
+      },
+      {
+        "text": "The maid was in the garden, hanging out the clothes",
+        "start": 22.22,
+        "end": 25.19,
+        "sure": "good",
+        "words": [
+          {
+            "text": "The",
+            "start": 22.22,
+            "end": 22.93
+          },
+          {
+            "text": "maid",
+            "start": 22.93,
+            "end": 23.19
+          },
+          {
+            "text": "was",
+            "start": 23.19,
+            "end": 23.35
+          },
+          {
+            "text": "in",
+            "start": 23.35,
+            "end": 23.51
+          },
+          {
+            "text": "the",
+            "start": 23.51,
+            "end": 23.65
+          },
+          {
+            "text": "garden,",
+            "start": 23.67,
+            "end": 24.37
+          },
+          {
+            "text": "hanging",
+            "start": 24.41,
+            "end": 24.69
+          },
+          {
+            "text": "out",
+            "start": 24.69,
+            "end": 24.99
+          },
+          {
+            "text": "the",
+            "start": 24.99,
+            "end": 25.11
+          },
+          {
+            "text": "clothes",
+            "start": 25.11,
+            "end": 25.19
+          }
+        ]
+      },
+      {
+        "text": "And along came a blackbird and pecked off her nose",
+        "start": 25.19,
+        "end": 28.31,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "And",
+            "start": 25.19,
+            "end": 25.77
+          },
+          {
+            "text": "along",
+            "start": 25.77,
+            "end": 26.05
+          },
+          {
+            "text": "came",
+            "start": 26.05,
+            "end": 26.45
+          },
+          {
+            "text": "a",
+            "start": 26.45,
+            "end": 26.57
+          },
+          {
+            "text": "blackbird",
+            "start": 26.57,
+            "end": 27.11
+          },
+          {
+            "text": "and",
+            "start": 27.11,
+            "end": 27.34
+          },
+          {
+            "text": "pecked",
+            "start": 27.35,
+            "end": 27.61
+          },
+          {
+            "text": "off",
+            "start": 27.61,
+            "end": 27.97
+          },
+          {
+            "text": "her",
+            "start": 27.97,
+            "end": 28.09
+          },
+          {
+            "text": "nose",
+            "start": 28.09,
+            "end": 28.31
+          }
+        ]
+      },
+      {
+        "text": "The maid went to the doctor's, getting a new nose",
+        "start": 28.31,
+        "end": 31.15,
+        "sure": "good",
+        "words": [
+          {
+            "text": "The",
+            "start": 28.31,
+            "end": 28.73
+          },
+          {
+            "text": "maid",
+            "start": 28.73,
+            "end": 29.04
+          },
+          {
+            "text": "went",
+            "start": 29.05,
+            "end": 29.29
+          },
+          {
+            "text": "to",
+            "start": 29.29,
+            "end": 29.49
+          },
+          {
+            "text": "the",
+            "start": 29.49,
+            "end": 29.55
+          },
+          {
+            "text": "doctor's,",
+            "start": 29.55,
+            "end": 30.21
+          },
+          {
+            "text": "getting",
+            "start": 30.21,
+            "end": 30.87
+          },
+          {
+            "text": "a",
+            "start": 30.87,
+            "end": 30.93
+          },
+          {
+            "text": "new",
+            "start": 30.93,
+            "end": 30.99
+          },
+          {
+            "text": "nose",
+            "start": 30.99,
+            "end": 31.15
+          }
+        ]
+      },
+      {
+        "text": "When she came home, she couldn't blow her nose",
+        "start": 31.15,
+        "end": 33.61,
+        "sure": "good",
+        "words": [
+          {
+            "text": "When",
+            "start": 31.15,
+            "end": 31.63
+          },
+          {
+            "text": "she",
+            "start": 31.63,
+            "end": 31.79
+          },
+          {
+            "text": "came",
+            "start": 31.81,
+            "end": 32.03
+          },
+          {
+            "text": "home,",
+            "start": 32.03,
+            "end": 32.44
+          },
+          {
+            "text": "she",
+            "start": 32.61,
+            "end": 32.77
+          },
+          {
+            "text": "couldn't",
+            "start": 32.77,
+            "end": 33.03
+          },
+          {
+            "text": "blow",
+            "start": 33.03,
+            "end": 33.15
+          },
+          {
+            "text": "her",
+            "start": 33.15,
+            "end": 33.27
+          },
+          {
+            "text": "nose",
+            "start": 33.27,
+            "end": 33.61
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Trying the microphone",
+  "collection": "Tom and Annie's House",
+  "number": 7,
+  "duration": 46.6,
+  "written": {
+    "year": null,
+    "by": null
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "unknown",
+  "note": "The start of the loud recording that goes on, with breaks, until 10:31.",
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "Hello, hello, hello, hello, testing, one, two, three, testing, one, two, three, hello, Hello?",
+        "start": 10.4,
+        "end": 16.2,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Hello,",
+            "start": 10.4,
+            "end": 10.74
+          },
+          {
+            "text": "hello,",
+            "start": 10.94,
+            "end": 11.12
+          },
+          {
+            "text": "hello,",
+            "start": 11.36,
+            "end": 12.32
+          },
+          {
+            "text": "hello,",
+            "start": 12.5,
+            "end": 12.56
+          },
+          {
+            "text": "testing,",
+            "start": 13.2,
+            "end": 13.5
+          },
+          {
+            "text": "one,",
+            "start": 13.7,
+            "end": 13.76
+          },
+          {
+            "text": "two,",
+            "start": 13.88,
+            "end": 13.98
+          },
+          {
+            "text": "three,",
+            "start": 14.12,
+            "end": 14.24
+          },
+          {
+            "text": "testing,",
+            "start": 14.34,
+            "end": 14.54
+          },
+          {
+            "text": "one,",
+            "start": 14.7,
+            "end": 14.76
+          },
+          {
+            "text": "two,",
+            "start": 14.92,
+            "end": 15.0
+          },
+          {
+            "text": "three,",
+            "start": 15.14,
+            "end": 15.28
+          },
+          {
+            "text": "hello,",
+            "start": 15.88,
+            "end": 16.1
+          },
+          {
+            "text": "Hello?",
+            "start": 16.1,
+            "end": 16.2
+          }
+        ]
+      },
+      {
+        "text": "Hello?",
+        "start": 17.58,
+        "end": 18.52,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Hello?",
+            "start": 17.58,
+            "end": 18.52
+          }
+        ]
+      },
+      {
+        "text": "Put your socks on, son.",
+        "start": 23.64,
+        "end": 25.44,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Put",
+            "start": 23.64,
+            "end": 24.58
+          },
+          {
+            "text": "your",
+            "start": 24.58,
+            "end": 24.74
+          },
+          {
+            "text": "socks",
+            "start": 24.74,
+            "end": 24.98
+          },
+          {
+            "text": "on,",
+            "start": 24.98,
+            "end": 25.24
+          },
+          {
+            "text": "son.",
+            "start": 25.28,
+            "end": 25.44
+          }
+        ]
+      },
+      {
+        "text": "Hello? Hello?",
+        "start": 29.66,
+        "end": 30.78,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Hello?",
+            "start": 29.66,
+            "end": 30.6
+          },
+          {
+            "text": "Hello?",
+            "start": 30.78,
+            "end": 30.78
+          }
+        ]
+      },
+      {
+        "text": "Huh?",
+        "start": 41.05,
+        "end": 41.52,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Huh?",
+            "start": 41.05,
+            "end": 41.52
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Talk between two songs",
+  "collection": "Tom and Annie's House",
+  "number": 21,
+  "duration": 29.15,
+  "written": {
+    "year": null,
+    "by": null
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "unknown",
+  "note": null,
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "No,",
+        "start": 4.5,
+        "end": 4.9,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "No,",
+            "start": 4.5,
+            "end": 4.9
+          }
+        ]
+      },
+      {
+        "text": "no, that's the song I'm saying that before they do it, I look around with a",
+        "start": 5.74,
+        "end": 9.16,
+        "sure": "fair",
+        "spoken": true,
+        "words": [
+          {
+            "text": "no,",
+            "start": 5.74,
+            "end": 5.92
+          },
+          {
+            "text": "that's",
+            "start": 5.96,
+            "end": 6.24
+          },
+          {
+            "text": "the",
+            "start": 6.24,
+            "end": 6.34
+          },
+          {
+            "text": "song",
+            "start": 6.34,
+            "end": 6.58
+          },
+          {
+            "text": "I'm",
+            "start": 6.58,
+            "end": 6.78
+          },
+          {
+            "text": "saying",
+            "start": 6.78,
+            "end": 6.94
+          },
+          {
+            "text": "that",
+            "start": 6.94,
+            "end": 7.14
+          },
+          {
+            "text": "before",
+            "start": 7.14,
+            "end": 7.46
+          },
+          {
+            "text": "they",
+            "start": 7.46,
+            "end": 7.68
+          },
+          {
+            "text": "do",
+            "start": 7.68,
+            "end": 7.84
+          },
+          {
+            "text": "it,",
+            "start": 7.84,
+            "end": 8.0
+          },
+          {
+            "text": "I",
+            "start": 8.2,
+            "end": 8.36
+          },
+          {
+            "text": "look",
+            "start": 8.36,
+            "end": 8.52
+          },
+          {
+            "text": "around",
+            "start": 8.52,
+            "end": 8.84
+          },
+          {
+            "text": "with",
+            "start": 8.84,
+            "end": 9.02
+          },
+          {
+            "text": "a",
+            "start": 9.02,
+            "end": 9.16
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1943 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Nursery rhymes",
+  "collection": "Tom and Annie's House",
+  "number": 12,
+  "duration": 158.01,
+  "written": {
+    "year": null,
+    "by": "Traditional"
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "free",
+  "note": "One after the other: I Saw a Ship a-Sailing (0:25), Where Are You Going to, My Pretty Maid? (1:07), Rub-a-Dub-Dub (1:57), a rhyme about a king, a queen and a bowling green that is not identified (2:08), I Love Little Pussy (2:18).",
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "I saw a ship a-sailing, a-sailing on the sea",
+        "start": 25.8,
+        "end": 29.84,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "I",
+            "start": 25.8,
+            "end": 25.92
+          },
+          {
+            "text": "saw",
+            "start": 26.04,
+            "end": 26.32
+          },
+          {
+            "text": "a",
+            "start": 26.32,
+            "end": 26.49
+          },
+          {
+            "text": "ship",
+            "start": 26.54,
+            "end": 27.69
+          },
+          {
+            "text": "a-sailing,",
+            "start": 27.76,
+            "end": 28.71
+          },
+          {
+            "text": "a-sailing",
+            "start": 29.98,
+            "end": 30.03
+          },
+          {
+            "text": "on",
+            "start": 30.04,
+            "end": 30.09
+          },
+          {
+            "text": "the",
+            "start": 30.1,
+            "end": 30.150000000000002
+          },
+          {
+            "text": "sea",
+            "start": 30.16,
+            "end": 30.21
+          }
+        ]
+      },
+      {
+        "text": "And oh, it was laden with pretty things for me",
+        "start": 29.84,
+        "end": 33.02,
+        "sure": "good",
+        "words": [
+          {
+            "text": "And",
+            "start": 29.84,
+            "end": 30.06
+          },
+          {
+            "text": "oh,",
+            "start": 30.06,
+            "end": 30.17
+          },
+          {
+            "text": "it",
+            "start": 30.18,
+            "end": 30.24
+          },
+          {
+            "text": "was",
+            "start": 30.32,
+            "end": 30.68
+          },
+          {
+            "text": "laden",
+            "start": 30.86,
+            "end": 31.34
+          },
+          {
+            "text": "with",
+            "start": 31.34,
+            "end": 31.75
+          },
+          {
+            "text": "pretty",
+            "start": 31.76,
+            "end": 32.13
+          },
+          {
+            "text": "things",
+            "start": 32.22,
+            "end": 32.54
+          },
+          {
+            "text": "for",
+            "start": 32.54,
+            "end": 32.67
+          },
+          {
+            "text": "me",
+            "start": 32.72,
+            "end": 33.02
+          }
+        ]
+      },
+      {
+        "text": "There were comfits in the cabin and apples in the hold",
+        "start": 34.89,
+        "end": 39.32,
+        "sure": "good",
+        "words": [
+          {
+            "text": "There",
+            "start": 34.89,
+            "end": 35.09
+          },
+          {
+            "text": "were",
+            "start": 35.14,
+            "end": 35.44
+          },
+          {
+            "text": "comfits",
+            "start": 35.58,
+            "end": 36.37
+          },
+          {
+            "text": "in",
+            "start": 36.38,
+            "end": 36.54
+          },
+          {
+            "text": "the",
+            "start": 36.56,
+            "end": 36.68
+          },
+          {
+            "text": "cabin",
+            "start": 36.8,
+            "end": 37.7
+          },
+          {
+            "text": "and",
+            "start": 37.7,
+            "end": 37.92
+          },
+          {
+            "text": "apples",
+            "start": 37.92,
+            "end": 38.36
+          },
+          {
+            "text": "in",
+            "start": 38.36,
+            "end": 38.56
+          },
+          {
+            "text": "the",
+            "start": 38.56,
+            "end": 38.68
+          },
+          {
+            "text": "hold",
+            "start": 38.74,
+            "end": 39.32
+          }
+        ]
+      },
+      {
+        "text": "The sails were made of satin and the masts were made of gold",
+        "start": 40.01,
+        "end": 44.94,
+        "sure": "good",
+        "words": [
+          {
+            "text": "The",
+            "start": 40.01,
+            "end": 40.12
+          },
+          {
+            "text": "sails",
+            "start": 40.2,
+            "end": 40.44
+          },
+          {
+            "text": "were",
+            "start": 40.46,
+            "end": 40.66
+          },
+          {
+            "text": "made",
+            "start": 40.66,
+            "end": 41.34
+          },
+          {
+            "text": "of",
+            "start": 41.34,
+            "end": 41.48
+          },
+          {
+            "text": "satin",
+            "start": 41.54,
+            "end": 43.06
+          },
+          {
+            "text": "and",
+            "start": 43.26,
+            "end": 43.37
+          },
+          {
+            "text": "the",
+            "start": 43.38,
+            "end": 43.54
+          },
+          {
+            "text": "masts",
+            "start": 43.54,
+            "end": 43.78
+          },
+          {
+            "text": "were",
+            "start": 43.86,
+            "end": 44.02
+          },
+          {
+            "text": "made",
+            "start": 44.02,
+            "end": 44.3
+          },
+          {
+            "text": "of",
+            "start": 44.3,
+            "end": 44.38
+          },
+          {
+            "text": "gold",
+            "start": 44.46,
+            "end": 44.94
+          }
+        ]
+      },
+      {
+        "text": "The four and twenty sailors that stood between the decks",
+        "start": 45.7,
+        "end": 48.42,
+        "sure": "good",
+        "words": [
+          {
+            "text": "The",
+            "start": 45.7,
+            "end": 45.8
+          },
+          {
+            "text": "four",
+            "start": 45.92,
+            "end": 46.16
+          },
+          {
+            "text": "and",
+            "start": 46.16,
+            "end": 46.32
+          },
+          {
+            "text": "twenty",
+            "start": 46.32,
+            "end": 46.69
+          },
+          {
+            "text": "sailors",
+            "start": 46.8,
+            "end": 47.3
+          },
+          {
+            "text": "that",
+            "start": 47.4,
+            "end": 47.52
+          },
+          {
+            "text": "stood",
+            "start": 47.52,
+            "end": 47.78
+          },
+          {
+            "text": "between",
+            "start": 47.78,
+            "end": 48.26
+          },
+          {
+            "text": "the",
+            "start": 48.26,
+            "end": 48.38
+          },
+          {
+            "text": "decks",
+            "start": 48.42,
+            "end": 48.47
+          }
+        ]
+      },
+      {
+        "text": "Were four and twenty white mice with chains around their necks",
+        "start": 48.42,
+        "end": 53.77,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Were",
+            "start": 48.42,
+            "end": 48.83
+          },
+          {
+            "text": "four",
+            "start": 49.28,
+            "end": 49.56
+          },
+          {
+            "text": "and",
+            "start": 49.56,
+            "end": 49.72
+          },
+          {
+            "text": "twenty",
+            "start": 49.72,
+            "end": 50.21
+          },
+          {
+            "text": "white",
+            "start": 50.4,
+            "end": 50.68
+          },
+          {
+            "text": "mice",
+            "start": 50.68,
+            "end": 50.96
+          },
+          {
+            "text": "with",
+            "start": 51.74,
+            "end": 52.06
+          },
+          {
+            "text": "chains",
+            "start": 52.6,
+            "end": 52.98
+          },
+          {
+            "text": "around",
+            "start": 52.98,
+            "end": 53.32
+          },
+          {
+            "text": "their",
+            "start": 53.34,
+            "end": 53.54
+          },
+          {
+            "text": "necks",
+            "start": 53.54,
+            "end": 53.77
+          }
+        ]
+      },
+      {
+        "text": "The captain was a duck, a duck with a jacket on his back",
+        "start": 53.77,
+        "end": 59.22,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "The",
+            "start": 53.77,
+            "end": 54.3
+          },
+          {
+            "text": "captain",
+            "start": 54.3,
+            "end": 55.82
+          },
+          {
+            "text": "was",
+            "start": 55.84,
+            "end": 56.16
+          },
+          {
+            "text": "a",
+            "start": 56.16,
+            "end": 56.24
+          },
+          {
+            "text": "duck,",
+            "start": 56.34,
+            "end": 56.6
+          },
+          {
+            "text": "a",
+            "start": 57.06,
+            "end": 57.2
+          },
+          {
+            "text": "duck",
+            "start": 57.24,
+            "end": 57.42
+          },
+          {
+            "text": "with",
+            "start": 57.46,
+            "end": 57.68
+          },
+          {
+            "text": "a",
+            "start": 57.68,
+            "end": 57.74
+          },
+          {
+            "text": "jacket",
+            "start": 57.78,
+            "end": 58.38
+          },
+          {
+            "text": "on",
+            "start": 58.38,
+            "end": 58.54
+          },
+          {
+            "text": "his",
+            "start": 58.54,
+            "end": 58.74
+          },
+          {
+            "text": "back",
+            "start": 58.82,
+            "end": 59.22
+          }
+        ]
+      },
+      {
+        "text": "And when the ship began to move, the captain said, quack, quack",
+        "start": 59.45,
+        "end": 63.56,
+        "sure": "good",
+        "words": [
+          {
+            "text": "And",
+            "start": 59.45,
+            "end": 59.66
+          },
+          {
+            "text": "when",
+            "start": 59.66,
+            "end": 59.83
+          },
+          {
+            "text": "the",
+            "start": 59.88,
+            "end": 60.04
+          },
+          {
+            "text": "ship",
+            "start": 60.1,
+            "end": 60.27
+          },
+          {
+            "text": "began",
+            "start": 60.34,
+            "end": 60.76
+          },
+          {
+            "text": "to",
+            "start": 60.82,
+            "end": 61.08
+          },
+          {
+            "text": "move,",
+            "start": 61.08,
+            "end": 61.48
+          },
+          {
+            "text": "the",
+            "start": 61.76,
+            "end": 61.88
+          },
+          {
+            "text": "captain",
+            "start": 61.94,
+            "end": 62.35
+          },
+          {
+            "text": "said,",
+            "start": 62.48,
+            "end": 62.76
+          },
+          {
+            "text": "quack,",
+            "start": 62.98,
+            "end": 63.29
+          },
+          {
+            "text": "quack",
+            "start": 63.3,
+            "end": 63.56
+          }
+        ]
+      },
+      {
+        "text": "Where are you going to, my pretty maid?",
+        "start": 66.79,
+        "end": 69.01,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Where",
+            "start": 66.79,
+            "end": 67.12
+          },
+          {
+            "text": "are",
+            "start": 67.12,
+            "end": 67.24
+          },
+          {
+            "text": "you",
+            "start": 67.24,
+            "end": 67.36
+          },
+          {
+            "text": "going",
+            "start": 67.42,
+            "end": 67.76
+          },
+          {
+            "text": "to,",
+            "start": 67.82,
+            "end": 67.98
+          },
+          {
+            "text": "my",
+            "start": 67.98,
+            "end": 68.07
+          },
+          {
+            "text": "pretty",
+            "start": 68.16,
+            "end": 68.8
+          },
+          {
+            "text": "maid?",
+            "start": 68.8,
+            "end": 69.01
+          }
+        ]
+      },
+      {
+        "text": "I'm going a-milking, sir, she said, sir, she said",
+        "start": 69.19,
+        "end": 72.26,
+        "sure": "good",
+        "words": [
+          {
+            "text": "I'm",
+            "start": 69.19,
+            "end": 69.35
+          },
+          {
+            "text": "going",
+            "start": 69.36,
+            "end": 69.92
+          },
+          {
+            "text": "a-milking,",
+            "start": 69.92,
+            "end": 70.51
+          },
+          {
+            "text": "sir,",
+            "start": 70.56,
+            "end": 70.81
+          },
+          {
+            "text": "she",
+            "start": 70.84,
+            "end": 71.02
+          },
+          {
+            "text": "said,",
+            "start": 71.12,
+            "end": 71.47
+          },
+          {
+            "text": "sir,",
+            "start": 71.66,
+            "end": 71.92
+          },
+          {
+            "text": "she",
+            "start": 72.0,
+            "end": 72.2
+          },
+          {
+            "text": "said",
+            "start": 72.2,
+            "end": 72.26
+          }
+        ]
+      },
+      {
+        "text": "I'm going a-milking, sir, she said",
+        "start": 72.26,
+        "end": 74.38,
+        "sure": "good",
+        "words": [
+          {
+            "text": "I'm",
+            "start": 72.26,
+            "end": 72.52
+          },
+          {
+            "text": "going",
+            "start": 72.7,
+            "end": 73.2
+          },
+          {
+            "text": "a-milking,",
+            "start": 73.2,
+            "end": 73.7
+          },
+          {
+            "text": "sir,",
+            "start": 73.84,
+            "end": 73.97
+          },
+          {
+            "text": "she",
+            "start": 74.06,
+            "end": 74.16
+          },
+          {
+            "text": "said",
+            "start": 74.16,
+            "end": 74.38
+          }
+        ]
+      },
+      {
+        "text": "May I go with you, my pretty maid?",
+        "start": 74.7,
+        "end": 76.94,
+        "sure": "good",
+        "words": [
+          {
+            "text": "May",
+            "start": 74.7,
+            "end": 75.06
+          },
+          {
+            "text": "I",
+            "start": 75.06,
+            "end": 75.24
+          },
+          {
+            "text": "go",
+            "start": 75.24,
+            "end": 75.42
+          },
+          {
+            "text": "with",
+            "start": 75.42,
+            "end": 75.68
+          },
+          {
+            "text": "you,",
+            "start": 75.7,
+            "end": 75.88
+          },
+          {
+            "text": "my",
+            "start": 75.88,
+            "end": 75.98
+          },
+          {
+            "text": "pretty",
+            "start": 76.0,
+            "end": 76.4
+          },
+          {
+            "text": "maid?",
+            "start": 76.4,
+            "end": 76.94
+          }
+        ]
+      },
+      {
+        "text": "You're kindly welcome, sir, she said, sir, she said",
+        "start": 76.94,
+        "end": 79.66,
+        "sure": "good",
+        "words": [
+          {
+            "text": "You're",
+            "start": 76.94,
+            "end": 77.08
+          },
+          {
+            "text": "kindly",
+            "start": 77.1,
+            "end": 77.42
+          },
+          {
+            "text": "welcome,",
+            "start": 77.42,
+            "end": 78.0
+          },
+          {
+            "text": "sir,",
+            "start": 78.12,
+            "end": 78.31
+          },
+          {
+            "text": "she",
+            "start": 78.42,
+            "end": 78.48
+          },
+          {
+            "text": "said,",
+            "start": 78.52,
+            "end": 78.82
+          },
+          {
+            "text": "sir,",
+            "start": 79.0,
+            "end": 79.25
+          },
+          {
+            "text": "she",
+            "start": 79.34,
+            "end": 79.45
+          },
+          {
+            "text": "said",
+            "start": 79.46,
+            "end": 79.66
+          }
+        ]
+      },
+      {
+        "text": "You're kindly welcome, sir, she said",
+        "start": 80.01,
+        "end": 81.56,
+        "sure": "good",
+        "words": [
+          {
+            "text": "You're",
+            "start": 80.01,
+            "end": 80.15
+          },
+          {
+            "text": "kindly",
+            "start": 80.18,
+            "end": 80.46
+          },
+          {
+            "text": "welcome,",
+            "start": 80.46,
+            "end": 80.96
+          },
+          {
+            "text": "sir,",
+            "start": 81.04,
+            "end": 81.3
+          },
+          {
+            "text": "she",
+            "start": 81.3,
+            "end": 81.4
+          },
+          {
+            "text": "said",
+            "start": 81.44,
+            "end": 81.56
+          }
+        ]
+      },
+      {
+        "text": "Say, will you marry me, my pretty maid?",
+        "start": 81.56,
+        "end": 84.72,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Say,",
+            "start": 81.56,
+            "end": 82.74
+          },
+          {
+            "text": "will",
+            "start": 82.74,
+            "end": 83.0
+          },
+          {
+            "text": "you",
+            "start": 83.0,
+            "end": 83.12
+          },
+          {
+            "text": "marry",
+            "start": 83.12,
+            "end": 83.52
+          },
+          {
+            "text": "me,",
+            "start": 83.52,
+            "end": 83.82
+          },
+          {
+            "text": "my",
+            "start": 83.82,
+            "end": 83.98
+          },
+          {
+            "text": "pretty",
+            "start": 84.0,
+            "end": 84.38
+          },
+          {
+            "text": "maid?",
+            "start": 84.38,
+            "end": 84.72
+          }
+        ]
+      },
+      {
+        "text": "Yes, if you please, kind sir, she said, sir, she said",
+        "start": 85.11,
+        "end": 87.49,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Yes,",
+            "start": 85.11,
+            "end": 85.28
+          },
+          {
+            "text": "if",
+            "start": 85.34,
+            "end": 85.42
+          },
+          {
+            "text": "you",
+            "start": 85.42,
+            "end": 85.52
+          },
+          {
+            "text": "please,",
+            "start": 85.52,
+            "end": 85.88
+          },
+          {
+            "text": "kind",
+            "start": 85.98,
+            "end": 86.08
+          },
+          {
+            "text": "sir,",
+            "start": 86.14,
+            "end": 86.36
+          },
+          {
+            "text": "she",
+            "start": 86.46,
+            "end": 86.68
+          },
+          {
+            "text": "said,",
+            "start": 86.68,
+            "end": 86.84
+          },
+          {
+            "text": "sir,",
+            "start": 86.98,
+            "end": 87.18
+          },
+          {
+            "text": "she",
+            "start": 87.3,
+            "end": 87.36
+          },
+          {
+            "text": "said",
+            "start": 87.42,
+            "end": 87.49
+          }
+        ]
+      },
+      {
+        "text": "Yes, if you please, kind sir, she said",
+        "start": 87.49,
+        "end": 89.34,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Yes,",
+            "start": 87.49,
+            "end": 87.97
+          },
+          {
+            "text": "if",
+            "start": 87.98,
+            "end": 88.1
+          },
+          {
+            "text": "you",
+            "start": 88.1,
+            "end": 88.18
+          },
+          {
+            "text": "please,",
+            "start": 88.18,
+            "end": 88.54
+          },
+          {
+            "text": "kind",
+            "start": 88.62,
+            "end": 88.74
+          },
+          {
+            "text": "sir,",
+            "start": 88.8,
+            "end": 88.98
+          },
+          {
+            "text": "she",
+            "start": 89.06,
+            "end": 89.2
+          },
+          {
+            "text": "said",
+            "start": 89.2,
+            "end": 89.34
+          }
+        ]
+      },
+      {
+        "text": "What is your fortune, my pretty maid?",
+        "start": 89.96,
+        "end": 91.64,
+        "sure": "good",
+        "words": [
+          {
+            "text": "What",
+            "start": 89.96,
+            "end": 90.18
+          },
+          {
+            "text": "is",
+            "start": 90.18,
+            "end": 90.32
+          },
+          {
+            "text": "your",
+            "start": 90.32,
+            "end": 90.46
+          },
+          {
+            "text": "fortune,",
+            "start": 90.48,
+            "end": 90.85
+          },
+          {
+            "text": "my",
+            "start": 90.86,
+            "end": 90.94
+          },
+          {
+            "text": "pretty",
+            "start": 90.94,
+            "end": 91.32
+          },
+          {
+            "text": "maid?",
+            "start": 91.32,
+            "end": 91.64
+          }
+        ]
+      },
+      {
+        "text": "My father's a farmer, sir, she said, sir, she said",
+        "start": 91.64,
+        "end": 94.75,
+        "sure": "good",
+        "words": [
+          {
+            "text": "My",
+            "start": 91.64,
+            "end": 92.06
+          },
+          {
+            "text": "father's",
+            "start": 92.06,
+            "end": 92.5
+          },
+          {
+            "text": "a",
+            "start": 92.5,
+            "end": 92.6
+          },
+          {
+            "text": "farmer,",
+            "start": 92.6,
+            "end": 93.02
+          },
+          {
+            "text": "sir,",
+            "start": 93.14,
+            "end": 93.33
+          },
+          {
+            "text": "she",
+            "start": 93.42,
+            "end": 93.52
+          },
+          {
+            "text": "said,",
+            "start": 93.52,
+            "end": 93.9
+          },
+          {
+            "text": "sir,",
+            "start": 94.1,
+            "end": 94.29
+          },
+          {
+            "text": "she",
+            "start": 94.4,
+            "end": 94.5
+          },
+          {
+            "text": "said",
+            "start": 94.5,
+            "end": 94.75
+          }
+        ]
+      },
+      {
+        "text": "My father's a farmer, sir, she said",
+        "start": 94.75,
+        "end": 97.21,
+        "sure": "good",
+        "words": [
+          {
+            "text": "My",
+            "start": 94.75,
+            "end": 94.82
+          },
+          {
+            "text": "father's",
+            "start": 94.84,
+            "end": 95.9
+          },
+          {
+            "text": "a",
+            "start": 95.9,
+            "end": 95.98
+          },
+          {
+            "text": "farmer,",
+            "start": 95.98,
+            "end": 96.35
+          },
+          {
+            "text": "sir,",
+            "start": 96.44,
+            "end": 96.65
+          },
+          {
+            "text": "she",
+            "start": 96.68,
+            "end": 96.78
+          },
+          {
+            "text": "said",
+            "start": 96.78,
+            "end": 97.21
+          }
+        ]
+      },
+      {
+        "text": "What is your fortune, my pretty maid?",
+        "start": 97.54,
+        "end": 99.61,
+        "sure": "good",
+        "words": [
+          {
+            "text": "What",
+            "start": 97.54,
+            "end": 97.88
+          },
+          {
+            "text": "is",
+            "start": 97.88,
+            "end": 98.04
+          },
+          {
+            "text": "your",
+            "start": 98.04,
+            "end": 98.22
+          },
+          {
+            "text": "fortune,",
+            "start": 98.24,
+            "end": 98.8
+          },
+          {
+            "text": "my",
+            "start": 98.8,
+            "end": 98.86
+          },
+          {
+            "text": "pretty",
+            "start": 98.86,
+            "end": 99.2
+          },
+          {
+            "text": "maid?",
+            "start": 99.2,
+            "end": 99.61
+          }
+        ]
+      },
+      {
+        "text": "My face is my fortune, sir, she said, sir, she said",
+        "start": 99.95,
+        "end": 103.13,
+        "sure": "good",
+        "words": [
+          {
+            "text": "My",
+            "start": 99.95,
+            "end": 100.04
+          },
+          {
+            "text": "face",
+            "start": 100.04,
+            "end": 100.2
+          },
+          {
+            "text": "is",
+            "start": 100.2,
+            "end": 100.41
+          },
+          {
+            "text": "my",
+            "start": 100.6,
+            "end": 100.71
+          },
+          {
+            "text": "fortune,",
+            "start": 100.8,
+            "end": 101.24
+          },
+          {
+            "text": "sir,",
+            "start": 101.36,
+            "end": 101.58
+          },
+          {
+            "text": "she",
+            "start": 101.74,
+            "end": 101.96
+          },
+          {
+            "text": "said,",
+            "start": 101.96,
+            "end": 102.1
+          },
+          {
+            "text": "sir,",
+            "start": 102.3,
+            "end": 102.55
+          },
+          {
+            "text": "she",
+            "start": 102.6,
+            "end": 102.72
+          },
+          {
+            "text": "said",
+            "start": 102.72,
+            "end": 103.13
+          }
+        ]
+      },
+      {
+        "text": "My face is my fortune, sir, she said",
+        "start": 103.13,
+        "end": 104.79,
+        "sure": "good",
+        "words": [
+          {
+            "text": "My",
+            "start": 103.13,
+            "end": 103.2
+          },
+          {
+            "text": "face",
+            "start": 103.24,
+            "end": 103.4
+          },
+          {
+            "text": "is",
+            "start": 103.4,
+            "end": 103.46
+          },
+          {
+            "text": "my",
+            "start": 103.72,
+            "end": 103.78
+          },
+          {
+            "text": "fortune,",
+            "start": 103.82,
+            "end": 104.1
+          },
+          {
+            "text": "sir,",
+            "start": 104.16,
+            "end": 104.44
+          },
+          {
+            "text": "she",
+            "start": 104.48,
+            "end": 104.64
+          },
+          {
+            "text": "said",
+            "start": 104.64,
+            "end": 104.79
+          }
+        ]
+      },
+      {
+        "text": "Then I won't marry you, my pretty maid",
+        "start": 105.97,
+        "end": 108.5,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Then",
+            "start": 105.97,
+            "end": 106.18
+          },
+          {
+            "text": "I",
+            "start": 106.18,
+            "end": 106.28
+          },
+          {
+            "text": "won't",
+            "start": 106.28,
+            "end": 106.44
+          },
+          {
+            "text": "marry",
+            "start": 106.5,
+            "end": 106.86
+          },
+          {
+            "text": "you,",
+            "start": 106.86,
+            "end": 107.06
+          },
+          {
+            "text": "my",
+            "start": 107.06,
+            "end": 107.14
+          },
+          {
+            "text": "pretty",
+            "start": 107.24,
+            "end": 107.86
+          },
+          {
+            "text": "maid",
+            "start": 107.86,
+            "end": 108.5
+          }
+        ]
+      },
+      {
+        "text": "Nobody asked you, sir, she said, sir, she said, sir, she said",
+        "start": 109.79,
+        "end": 114.05,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Nobody",
+            "start": 109.79,
+            "end": 110.34
+          },
+          {
+            "text": "asked",
+            "start": 110.34,
+            "end": 110.54
+          },
+          {
+            "text": "you,",
+            "start": 110.62,
+            "end": 110.82
+          },
+          {
+            "text": "sir,",
+            "start": 111.66,
+            "end": 111.93
+          },
+          {
+            "text": "she",
+            "start": 112.04,
+            "end": 112.12
+          },
+          {
+            "text": "said,",
+            "start": 112.22,
+            "end": 112.44
+          },
+          {
+            "text": "sir,",
+            "start": 112.62,
+            "end": 112.87
+          },
+          {
+            "text": "she",
+            "start": 113.1,
+            "end": 113.2
+          },
+          {
+            "text": "said,",
+            "start": 113.2,
+            "end": 113.36
+          },
+          {
+            "text": "sir,",
+            "start": 113.56,
+            "end": 113.66
+          },
+          {
+            "text": "she",
+            "start": 113.82,
+            "end": 113.88
+          },
+          {
+            "text": "said",
+            "start": 113.88,
+            "end": 114.05
+          }
+        ]
+      },
+      {
+        "text": "Nobody asked you, sir, she said",
+        "start": 114.05,
+        "end": 116.53,
+        "sure": "good",
+        "words": [
+          {
+            "text": "Nobody",
+            "start": 114.05,
+            "end": 114.62
+          },
+          {
+            "text": "asked",
+            "start": 114.62,
+            "end": 114.84
+          },
+          {
+            "text": "you,",
+            "start": 115.12,
+            "end": 115.59
+          },
+          {
+            "text": "sir,",
+            "start": 115.6,
+            "end": 115.82
+          },
+          {
+            "text": "she",
+            "start": 115.92,
+            "end": 116.01
+          },
+          {
+            "text": "said",
+            "start": 116.1,
+            "end": 116.53
+          }
+        ]
+      },
+      {
+        "text": "Rub-a-dub-dub, three men in a tub, and who do you think they'd be?",
+        "start": 117.15,
+        "end": 120.22,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Rub-a-dub-dub,",
+            "start": 117.15,
+            "end": 117.72
+          },
+          {
+            "text": "three",
+            "start": 117.78,
+            "end": 118.08
+          },
+          {
+            "text": "men",
+            "start": 118.24,
+            "end": 118.5
+          },
+          {
+            "text": "in",
+            "start": 118.5,
+            "end": 118.66
+          },
+          {
+            "text": "a",
+            "start": 118.66,
+            "end": 118.74
+          },
+          {
+            "text": "tub,",
+            "start": 118.78,
+            "end": 118.98
+          },
+          {
+            "text": "and",
+            "start": 118.98,
+            "end": 119.1
+          },
+          {
+            "text": "who",
+            "start": 119.14,
+            "end": 119.34
+          },
+          {
+            "text": "do",
+            "start": 119.34,
+            "end": 119.47
+          },
+          {
+            "text": "you",
+            "start": 119.48,
+            "end": 119.56
+          },
+          {
+            "text": "think",
+            "start": 119.6,
+            "end": 119.83
+          },
+          {
+            "text": "they'd",
+            "start": 119.88,
+            "end": 120.1
+          },
+          {
+            "text": "be?",
+            "start": 120.1,
+            "end": 120.22
+          }
+        ]
+      },
+      {
+        "text": "The butcher, the baker, the candlestick maker, and all jumped out of a roasted potato",
+        "start": 120.42,
+        "end": 124.67,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "The",
+            "start": 120.42,
+            "end": 120.7
+          },
+          {
+            "text": "butcher,",
+            "start": 120.7,
+            "end": 121.14
+          },
+          {
+            "text": "the",
+            "start": 121.14,
+            "end": 121.29
+          },
+          {
+            "text": "baker,",
+            "start": 121.34,
+            "end": 121.46
+          },
+          {
+            "text": "the",
+            "start": 121.48,
+            "end": 121.6
+          },
+          {
+            "text": "candlestick",
+            "start": 121.6,
+            "end": 122.1
+          },
+          {
+            "text": "maker,",
+            "start": 122.16,
+            "end": 122.7
+          },
+          {
+            "text": "and",
+            "start": 122.72,
+            "end": 122.86
+          },
+          {
+            "text": "all",
+            "start": 122.86,
+            "end": 122.98
+          },
+          {
+            "text": "jumped",
+            "start": 122.98,
+            "end": 123.18
+          },
+          {
+            "text": "out",
+            "start": 123.18,
+            "end": 123.44
+          },
+          {
+            "text": "of",
+            "start": 123.5,
+            "end": 123.68
+          },
+          {
+            "text": "a",
+            "start": 123.7,
+            "end": 123.8
+          },
+          {
+            "text": "roasted",
+            "start": 123.8,
+            "end": 124.24
+          },
+          {
+            "text": "potato",
+            "start": 124.24,
+            "end": 124.67
+          }
+        ]
+      },
+      {
+        "text": "Turn them out nice of three, and a knapper for the king",
+        "start": 127.82,
+        "end": 133.06,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "Turn",
+            "start": 127.82,
+            "end": 128.2
+          },
+          {
+            "text": "them",
+            "start": 128.2,
+            "end": 128.48
+          },
+          {
+            "text": "out",
+            "start": 128.48,
+            "end": 128.83
+          },
+          {
+            "text": "nice",
+            "start": 128.86,
+            "end": 129.32
+          },
+          {
+            "text": "of",
+            "start": 129.32,
+            "end": 129.62
+          },
+          {
+            "text": "three,",
+            "start": 129.96,
+            "end": 130.25
+          },
+          {
+            "text": "and",
+            "start": 130.82,
+            "end": 130.88
+          },
+          {
+            "text": "a",
+            "start": 130.9,
+            "end": 132.02
+          },
+          {
+            "text": "knapper",
+            "start": 132.02,
+            "end": 132.32
+          },
+          {
+            "text": "for",
+            "start": 132.32,
+            "end": 132.66
+          },
+          {
+            "text": "the",
+            "start": 132.66,
+            "end": 132.78
+          },
+          {
+            "text": "king",
+            "start": 132.8,
+            "end": 133.06
+          }
+        ]
+      },
+      {
+        "text": "A pair for the queen, and a good toss over the bowling green",
+        "start": 133.2,
+        "end": 136.79,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "A",
+            "start": 133.2,
+            "end": 133.26
+          },
+          {
+            "text": "pair",
+            "start": 133.26,
+            "end": 133.5
+          },
+          {
+            "text": "for",
+            "start": 133.5,
+            "end": 133.62
+          },
+          {
+            "text": "the",
+            "start": 133.62,
+            "end": 133.7
+          },
+          {
+            "text": "queen,",
+            "start": 133.72,
+            "end": 133.89
+          },
+          {
+            "text": "and",
+            "start": 134.16,
+            "end": 134.4
+          },
+          {
+            "text": "a",
+            "start": 134.4,
+            "end": 134.54
+          },
+          {
+            "text": "good",
+            "start": 134.54,
+            "end": 134.76
+          },
+          {
+            "text": "toss",
+            "start": 134.76,
+            "end": 135.08
+          },
+          {
+            "text": "over",
+            "start": 135.1,
+            "end": 135.56
+          },
+          {
+            "text": "the",
+            "start": 135.56,
+            "end": 136.04
+          },
+          {
+            "text": "bowling",
+            "start": 136.04,
+            "end": 136.4
+          },
+          {
+            "text": "green",
+            "start": 136.4,
+            "end": 136.79
+          }
+        ]
+      },
+      {
+        "text": "I love little pussy, her coat is so warm",
+        "start": 138.22,
+        "end": 141.72,
+        "sure": "good",
+        "words": [
+          {
+            "text": "I",
+            "start": 138.22,
+            "end": 138.74
+          },
+          {
+            "text": "love",
+            "start": 138.82,
+            "end": 139.32
+          },
+          {
+            "text": "little",
+            "start": 139.34,
+            "end": 139.68
+          },
+          {
+            "text": "pussy,",
+            "start": 139.68,
+            "end": 140.32
+          },
+          {
+            "text": "her",
+            "start": 140.44,
+            "end": 140.66
+          },
+          {
+            "text": "coat",
+            "start": 140.66,
+            "end": 141.02
+          },
+          {
+            "text": "is",
+            "start": 141.02,
+            "end": 141.28
+          },
+          {
+            "text": "so",
+            "start": 141.28,
+            "end": 141.44
+          },
+          {
+            "text": "warm",
+            "start": 141.44,
+            "end": 141.72
+          }
+        ]
+      },
+      {
+        "text": "And if I don't hurt her, she'll do me no harm",
+        "start": 141.72,
+        "end": 144.92,
+        "sure": "good",
+        "words": [
+          {
+            "text": "And",
+            "start": 141.72,
+            "end": 142.3
+          },
+          {
+            "text": "if",
+            "start": 142.3,
+            "end": 142.54
+          },
+          {
+            "text": "I",
+            "start": 142.54,
+            "end": 142.68
+          },
+          {
+            "text": "don't",
+            "start": 142.68,
+            "end": 143.02
+          },
+          {
+            "text": "hurt",
+            "start": 143.02,
+            "end": 143.26
+          },
+          {
+            "text": "her,",
+            "start": 143.28,
+            "end": 143.44
+          },
+          {
+            "text": "she'll",
+            "start": 143.56,
+            "end": 143.88
+          },
+          {
+            "text": "do",
+            "start": 143.88,
+            "end": 144.1
+          },
+          {
+            "text": "me",
+            "start": 144.1,
+            "end": 144.28
+          },
+          {
+            "text": "no",
+            "start": 144.28,
+            "end": 144.52
+          },
+          {
+            "text": "harm",
+            "start": 144.52,
+            "end": 144.92
+          }
+        ]
+      },
+      {
+        "text": "So I'll not pull her tail, nor drive her away",
+        "start": 144.92,
+        "end": 150.18,
+        "sure": "good",
+        "words": [
+          {
+            "text": "So",
+            "start": 144.92,
+            "end": 145.48
+          },
+          {
+            "text": "I'll",
+            "start": 145.48,
+            "end": 147.72
+          },
+          {
+            "text": "not",
+            "start": 147.72,
+            "end": 147.88
+          },
+          {
+            "text": "pull",
+            "start": 147.88,
+            "end": 148.14
+          },
+          {
+            "text": "her",
+            "start": 148.14,
+            "end": 148.34
+          },
+          {
+            "text": "tail,",
+            "start": 148.34,
+            "end": 148.8
+          },
+          {
+            "text": "nor",
+            "start": 148.96,
+            "end": 149.24
+          },
+          {
+            "text": "drive",
+            "start": 149.24,
+            "end": 149.62
+          },
+          {
+            "text": "her",
+            "start": 149.62,
+            "end": 149.76
+          },
+          {
+            "text": "away",
+            "start": 149.76,
+            "end": 150.18
+          }
+        ]
+      },
+      {
+        "text": "But pussy and I very gently will play",
+        "start": 150.18,
+        "end": 154.52,
+        "sure": "fair",
+        "words": [
+          {
+            "text": "But",
+            "start": 150.18,
+            "end": 150.3
+          },
+          {
+            "text": "pussy",
+            "start": 150.32,
+            "end": 150.85
+          },
+          {
+            "text": "and",
+            "start": 151.72,
+            "end": 151.78
+          },
+          {
+            "text": "I",
+            "start": 151.78,
+            "end": 151.83
+          },
+          {
+            "text": "very",
+            "start": 151.84,
+            "end": 152.7
+          },
+          {
+            "text": "gently",
+            "start": 152.7,
+            "end": 153.51
+          },
+          {
+            "text": "will",
+            "start": 153.76,
+            "end": 153.96
+          },
+          {
+            "text": "play",
+            "start": 153.96,
+            "end": 154.52
+          }
+        ]
+      }
+    ]
+  }
+}

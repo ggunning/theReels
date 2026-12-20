@@ -1,0 +1,60 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Older recording, 6 seconds",
+  "collection": "Tom and Annie's House",
+  "number": 8,
+  "duration": 6.2,
+  "written": {
+    "year": null,
+    "by": null
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "unknown",
+  "note": "An older, quieter recording that shows through between two newer ones. It was recorded over on both sides.",
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "I want to live and",
+        "start": 4.58,
+        "end": 6.12,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "I",
+            "start": 4.58,
+            "end": 5.06
+          },
+          {
+            "text": "want",
+            "start": 5.06,
+            "end": 5.54
+          },
+          {
+            "text": "to",
+            "start": 5.54,
+            "end": 5.7
+          },
+          {
+            "text": "live",
+            "start": 5.7,
+            "end": 5.94
+          },
+          {
+            "text": "and",
+            "start": 5.94,
+            "end": 6.12
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "hifireels-song",
+  "version": 1,
+  "title": "Scraps before the microphone test",
+  "collection": "Tom and Annie's House",
+  "number": 6,
+  "duration": 13.65,
+  "written": {
+    "year": null,
+    "by": null
+  },
+  "famous_version": {
+    "title": null,
+    "singer": null,
+    "year": null
+  },
+  "sung_by": null,
+  "rights": "unknown",
+  "note": null,
+  "language": "en",
+  "lyrics": {
+    "timed": true,
+    "lines": [
+      {
+        "text": "Barry is a fool.",
+        "start": 0.0,
+        "end": 2.34,
+        "sure": "good",
+        "spoken": true,
+        "words": [
+          {
+            "text": "Barry",
+            "start": 0.0,
+            "end": 1.0
+          },
+          {
+            "text": "is",
+            "start": 1.0,
+            "end": 1.66
+          },
+          {
+            "text": "a",
+            "start": 1.66,
+            "end": 1.88
+          },
+          {
+            "text": "fool.",
+            "start": 1.88,
+            "end": 2.34
+          }
+        ]
+      }
+    ]
+  }
+}
