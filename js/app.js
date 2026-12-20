@@ -450,6 +450,11 @@
   }
 
   async function play() {
+    if (!state.tape && state.tapes.length) { // nothing loaded: take the first tape
+      setupAnalyser(); // while the tap still counts as one
+      loadTape(state.tapes[0], { autoplay: true });
+      return;
+    }
     if (!state.tape || !state.tape.tracks.length) return;
     setupAnalyser();
     state.wantPlay = true;
@@ -552,6 +557,15 @@
       ? `Couldn't load "${t?.title}". Check the file is pushed to GitHub.`
       : `You're offline, and "${t?.title}" isn't saved on ${DEVICE}.`);
     setMode('stop');
+  });
+
+  // Tapping the empty spindle points to the tapes.
+  $('slot').addEventListener('click', () => {
+    setView('tapes');
+    const shelf = $('shelf');
+    shelf.classList.remove('nudge');
+    void shelf.offsetWidth; // start the animation afresh
+    shelf.classList.add('nudge');
   });
 
   $('btn-play').addEventListener('click', togglePlay);

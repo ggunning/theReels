@@ -84,7 +84,20 @@
         <g id="tape-path" class="tape-path">
           <path id="tape-line" />
         </g>
-        <g id="reel-left"></g>
+        <!-- the bare spindle, waiting for a tape -->
+        <g class="spindle" transform="translate(100 104)">
+          <circle r="20" fill="url(#g-chrome)" stroke="#444"/>
+          <circle r="13" fill="#2b3033"/>
+          <path d="M0-11V11M-9.5-5.5L9.5 5.5M-9.5 5.5L9.5-5.5" stroke="#d9dcdc" stroke-width="3.4" stroke-linecap="round"/>
+          <circle r="4" fill="#e9ebeb"/>
+        </g>
+        <g id="slot" class="slot" transform="translate(100 104)">
+          <circle class="slot-ring" r="91"/>
+          <path class="slot-arrow" d="M0-77L15-60H6V-47H-6V-60H-15Z"/>
+          <text y="43" class="slot-big">Select a tape</text>
+          <text y="60" class="slot-small">from the library</text>
+        </g>
+        <g id="left-mount"><g id="reel-left"></g></g>
         <g id="reel-right"></g>
         <!-- guide rollers + head cover -->
         <circle cx="128" cy="219" r="6" fill="url(#g-chrome)" stroke="#555" stroke-width=".8"/>
@@ -93,7 +106,7 @@
         <rect x="170" y="213" width="60" height="4" rx="2" fill="#5b5b5b" opacity=".6"/>
         <rect x="170" y="221" width="60" height="4" rx="2" fill="#5b5b5b" opacity=".6"/>
       </svg>
-      <p id="deck-empty" class="deck-label deck-empty">Pick a tape from the library</p>
+      <p id="deck-empty" class="sr-only">No tape loaded. Select one from the library above, or press Play for the first one.</p>
       <p class="deck-label deck-loading"><span id="deck-loading" role="status"></span> <span id="deck-progress" aria-hidden="true"></span></p>
       <div class="beam" aria-hidden="true"></div>
       <div id="lyrics" class="lyrics" role="group" aria-label="Lyrics" hidden>
@@ -107,10 +120,10 @@
       <aside id="install" class="install" hidden aria-label="Add The Reels to your Home Screen">
         <img src="icons/apple-touch-icon.png" width="48" height="48" alt="">
         <div>
-          <strong>Add The Reels to your Home Screen</strong>
+          <strong>Get the app</strong>
           <p id="install-how">Tap Share
             <svg viewBox="0 0 20 24" width="14" height="17" aria-hidden="true"><path d="M10 15V2M5.5 6 10 1.5 14.5 6M6 9H2.5v13h15V9H14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-            (it may be under &bull;&bull;&bull;), then <b>Add to Home Screen</b>.</p>
+            (maybe under &bull;&bull;&bull;), then <b>Add to Home Screen</b>.</p>
           <p id="install-safari" hidden>Open this page in Safari first, then use Share and <b>Add to Home Screen</b>.</p>
         </div>
         <button id="install-close" type="button" aria-label="Close">&times;</button>

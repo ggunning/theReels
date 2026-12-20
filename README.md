@@ -8,7 +8,7 @@ Pick a tape off the shelf, press Play and watch the reels turn.
 ### [▶ Open the player](https://ggunning.github.io/theReels/?tape=tape-06-reel-to-reel-in-the-years)
 
 <a href="https://ggunning.github.io/theReels/?tape=tape-06-reel-to-reel-in-the-years"><img src="docs/images/player.jpg" width="340" alt="The Reels playing Danny Boy: a metal tape deck with the track list at the top, and a glowing green magic eye that projects the song's title and story over the turning reels"></a>
-<img src="docs/images/tapes.jpg" width="340" alt="The tape library: tape boxes with 1950s-style covers at the top of the metal deck, above the reels and the ivory keys">
+<img src="docs/images/tapes.jpg" width="340" alt="The empty deck: the painted cover of a tape in the library at the top, a bare spindle on the left saying Select a tape, and an empty reel on the right">
 
 </div>
 
@@ -18,7 +18,7 @@ Pick a tape off the shelf, press Play and watch the reels turn.
 - 📼 **A library of tapes.** Swipe through the covers and tap one to thread it up.
 - 🟢 **A magic eye.** The green tube above the keys moves with the music, like the ones in old radios, and projects the lyrics over the turning reels.
 - 🎤 **Lyrics that follow along.** Tap any line to jump to it, or tap the eye to put them away.
-- 🎨 **Cover art** for every tape and song, drawn in 1950s style when there's no picture.
+- 🎨 **Cover art** for every tape and song.
 - 📖 **A little history.** Who wrote the song, when, and whose version made it famous.
 - ✈️ **Plays offline.** Every tape you open is saved on your phone, so you can take it anywhere.
 - 🔒 **Works from the lock screen** and from your headphone buttons.

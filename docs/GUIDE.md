@@ -239,7 +239,7 @@ can open it on your phone over the same Wi-Fi.
 - On an iPhone, open a tape once in the Home Screen app to have it offline there:
   the app doesn't share saved songs with Safari.
 - Lock-screen and headphone controls work (play/pause/next/previous).
-- Controls: **Play** toggles play/pause, **Stop**, **Rew / F.Fwd** go to the
+- Controls: **Play** toggles play/pause, or loads the first tape if there is none, **Stop**, **Rew / F.Fwd** go to the
   previous or next song, **Eject** puts the tape back on the shelf.
 - The soft glow on the left reel is the tape the current song will still use up, and
   on the right reel what it has used. Its width follows the song's length.

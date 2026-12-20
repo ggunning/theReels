@@ -64,9 +64,8 @@ ol { list-style: none; }
 
 .view-tapes { display: flex; flex-direction: column; container-type: size; }
 #shelf-title { flex: none; text-align: center; font-family: var(--script); font-weight: normal; font-size: 1.2rem; line-height: 1.2; color: #23282b; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
-.shelf { flex: 1; min-height: 0; display: flex; align-items: center; gap: 18px; padding: 0 var(--side); overflow: auto hidden; scroll-snap-type: x proximity; scroll-padding: 0 var(--side); scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.35) transparent; }
+.shelf { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: safe center; gap: 18px; padding: 0 var(--side); overflow: auto hidden; scroll-snap-type: x proximity; scroll-padding: 0 var(--side); scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.35) transparent; }
 @media (pointer: coarse) { .shelf { scrollbar-width: none; } }
-@media (min-width: 900px) { .shelf { justify-content: safe center; } }
 .loading-note { flex: 1; text-align: center; }
 
 .tape-box { --size: 96px; --size: clamp(70px, calc(100cqh - 92px), 260px); position: relative; flex: none; display: block; width: max(var(--size), 112px); padding: 0; border: 0; border-radius: 4px; text-align: left; cursor: pointer; scroll-snap-align: start; background: var(--box); box-shadow: inset 0 0 0 1px rgba(0,0,0,.3), 0 6px 12px rgba(0,0,0,.4); transition: transform .2s; }
@@ -119,9 +118,22 @@ ol { list-style: none; }
 .tape-path { transition: opacity .4s; }
 .no-tape .tape-path, .no-tape .pack, .no-tape .sheen, .no-tape .song-tape { opacity: 0 !important; }
 
+/* without a tape the left side is empty: a reel only comes with a tape */
+#left-mount { transition: transform .55s cubic-bezier(.3, 1.25, .5, 1), opacity .3s; }
+.no-tape #left-mount { opacity: 0; transform: translateY(-110px); pointer-events: none; transition: transform .4s ease-in, opacity .35s; }
+.slot { opacity: 0; pointer-events: none; transition: opacity .3s; }
+.no-tape .slot { opacity: 1; pointer-events: auto; cursor: pointer; transition: opacity .4s .3s; }
+.slot-ring { fill: rgba(29, 33, 35, .1); stroke: var(--ink); stroke-width: 2; stroke-dasharray: 7 6; }
+.slot-arrow { fill: var(--red); animation: beckon 1.8s ease-in-out infinite; }
+@keyframes beckon { 50% { transform: translateY(-5px); } }
+.slot text { fill: var(--ink); text-anchor: middle; }
+.slot-big { font: 600 19px var(--caps); letter-spacing: .04em; text-transform: uppercase; }
+.slot-small { font: 400 12.5px var(--label); }
+.shelf.nudge .tape-box { animation: nudge .5s ease-in-out; }
+@keyframes nudge { 30% { transform: translateY(-9px); } 65% { transform: translateY(2px); } }
+
 .deck-label { position: absolute; z-index: 4; left: 50%; top: 50%; width: max-content; transform: translate(-50%, -50%); padding: 5px 12px; border-radius: 3px; font-size: .8rem; color: #f5ecd6; background: #23282b; pointer-events: none; opacity: 0; }
-.deck-empty { transition: opacity .3s; }
-.no-tape .deck-empty { opacity: 1; }
+.player:not(.no-tape) #deck-empty { display: none; }
 /* the delay keeps it from flashing up for songs that are nearly there */
 .deck-loading { top: auto; bottom: 0; transform: translate(-50%, 0); }
 .loading .deck-loading { opacity: 1; transition: opacity .2s .3s; }
@@ -272,11 +284,10 @@ ol { list-style: none; }
 
 /* ---------- How to add the app on an iPhone ---------- */
 
-.install { position: absolute; top: 6px; left: 50%; z-index: 6; display: flex; align-items: center; gap: 12px; width: min(94%, 460px); transform: translateX(-50%); padding: 10px 4px 10px 12px; border-radius: 8px; background: #fbf6e6; font-size: .82rem; line-height: 1.4; box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+.install { position: absolute; bottom: 0; left: 50%; z-index: 6; display: flex; align-items: center; gap: 10px; width: min(94%, 440px); transform: translateX(-50%); padding: 5px 2px 5px 10px; border-radius: 8px; background: #fbf6e6; font-size: .76rem; line-height: 1.3; box-shadow: 0 8px 22px rgba(0,0,0,.5); }
 .live .install { display: none; }
-.install img { border-radius: 11px; flex: none; }
+.install img { width: 38px; height: 38px; border-radius: 9px; flex: none; }
 .install div { flex: 1; min-width: 0; }
-.install strong { font-size: .9rem; }
 .install svg { vertical-align: -3px; color: #0a64c8; }
 .install button { flex: none; align-self: flex-start; width: 44px; height: 44px; margin: -6px 0; border: 0; background: none; font-size: 1.5rem; color: #75592f; cursor: pointer; }
 
@@ -303,5 +314,6 @@ ol { list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .view, .art img, .beam, .lyrics, .reel-bay::before, .tape-box, .key, .eye-light { transition: none !important; }
-  .live.projecting.playing:not(.titles-over) .beam, .playing #reel-left .song-tape { animation: none; }
+  .live.projecting.playing:not(.titles-over) .beam, .playing #reel-left .song-tape, .slot-arrow, .shelf.nudge .tape-box { animation: none; }
+  #left-mount, .slot { transition: none !important; }
 }
