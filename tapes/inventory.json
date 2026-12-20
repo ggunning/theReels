@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T09:29:08.802Z",
+  "generated": "2026-12-20T09:38:14.242Z",
   "repo": "ggunning/theReels",
   "branch": "main",
   "pagesUrl": "https://ggunning.github.io/theReels/",
@@ -59,6 +59,21 @@
           ]
         },
         {
+          "title": "Talk between two songs",
+          "file": "exchange/audio/02-talk-between-two-songs.mp3",
+          "size": 457832,
+          "hash": "a1001ed523fef53c",
+          "duration": 29.15,
+          "url": "tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/02-talk-between-two-songs.mp3",
+          "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/02-talk-between-two-songs.mp3",
+          "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/02-talk-between-two-songs.mp3",
+          "infoUrl": "tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/02-talk-between-two-songs.json?v=069b9a0c53dcbec8",
+          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/02-talk-between-two-songs.json",
+          "art": [
+            "tapes/tape-06-reel-to-reel-in-the-years/exchange/art/02.jpg?v=63fcc4ff2bdaafb3"
+          ]
+        },
+        {
           "title": "Who's Sorry Now?",
           "file": "exchange/audio/03-whos-sorry-now.mp3",
           "size": 850496,
@@ -71,6 +86,21 @@
           "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/03-whos-sorry-now.json",
           "art": [
             "tapes/tape-06-reel-to-reel-in-the-years/exchange/art/03.jpg?v=8ea58a801f849077"
+          ]
+        },
+        {
+          "title": "Talk and laughter at the party",
+          "file": "exchange/audio/04-talk-and-laughter-at-the-party.mp3",
+          "size": 1879304,
+          "hash": "b2459640bfc6abaa",
+          "duration": 114.3,
+          "url": "tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/04-talk-and-laughter-at-the-party.mp3",
+          "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/04-talk-and-laughter-at-the-party.mp3",
+          "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/04-talk-and-laughter-at-the-party.mp3",
+          "infoUrl": "tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/04-talk-and-laughter-at-the-party.json?v=9981d2a1470b987f",
+          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/04-talk-and-laughter-at-the-party.json",
+          "art": [
+            "tapes/tape-06-reel-to-reel-in-the-years/exchange/art/04.jpg?v=f47e6320c3d40386"
           ]
         },
         {
@@ -248,7 +278,7 @@
           "url": "tapes/tape-07-tom-and-annies-house/exchange/audio/01-counting-in.mp3",
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/audio/01-counting-in.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-07-tom-and-annies-house/exchange/audio/01-counting-in.mp3",
-          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/01-counting-in.json?v=c797fa19d1c0b5ef",
+          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/01-counting-in.json?v=29c94eab2ffb1a75",
           "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/lyrics/01-counting-in.json"
         },
         {
@@ -260,7 +290,7 @@
           "url": "tapes/tape-07-tom-and-annies-house/exchange/audio/02-noise-and-two-whistling-tones.mp3",
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/audio/02-noise-and-two-whistling-tones.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-07-tom-and-annies-house/exchange/audio/02-noise-and-two-whistling-tones.mp3",
-          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/02-noise-and-two-whistling-tones.json?v=cff87bbcfe30c135",
+          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/02-noise-and-two-whistling-tones.json?v=e9bf75d4fdcf0bc0",
           "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/lyrics/02-noise-and-two-whistling-tones.json"
         },
         {
@@ -296,7 +326,7 @@
           "url": "tapes/tape-07-tom-and-annies-house/exchange/audio/05-fooling-about-near-the-microphone.mp3",
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/audio/05-fooling-about-near-the-microphone.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-07-tom-and-annies-house/exchange/audio/05-fooling-about-near-the-microphone.mp3",
-          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/05-fooling-about-near-the-microphone.json?v=da3afe40256fe78f",
+          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/05-fooling-about-near-the-microphone.json?v=b9467e27e58b72ec",
           "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/lyrics/05-fooling-about-near-the-microphone.json"
         },
         {
@@ -308,7 +338,7 @@
           "url": "tapes/tape-07-tom-and-annies-house/exchange/audio/06-scraps-before-the-microphone-test.mp3",
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/audio/06-scraps-before-the-microphone-test.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-07-tom-and-annies-house/exchange/audio/06-scraps-before-the-microphone-test.mp3",
-          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/06-scraps-before-the-microphone-test.json?v=3c6a7f2ac9c74c96",
+          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/06-scraps-before-the-microphone-test.json?v=43191ba07a94e4c4",
           "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/lyrics/06-scraps-before-the-microphone-test.json"
         },
         {
@@ -320,7 +350,7 @@
           "url": "tapes/tape-07-tom-and-annies-house/exchange/audio/07-trying-the-microphone.mp3",
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/audio/07-trying-the-microphone.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-07-tom-and-annies-house/exchange/audio/07-trying-the-microphone.mp3",
-          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/07-trying-the-microphone.json?v=792405375a56fd96",
+          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/07-trying-the-microphone.json?v=78facd83f224b78c",
           "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/lyrics/07-trying-the-microphone.json"
         },
         {
@@ -332,7 +362,7 @@
           "url": "tapes/tape-07-tom-and-annies-house/exchange/audio/08-older-recording-6-seconds.mp3",
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/audio/08-older-recording-6-seconds.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-07-tom-and-annies-house/exchange/audio/08-older-recording-6-seconds.mp3",
-          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/08-older-recording-6-seconds.json?v=71b2b24a31fa9d11",
+          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/08-older-recording-6-seconds.json?v=abc01e7f9ce316f8",
           "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/lyrics/08-older-recording-6-seconds.json"
         },
         {
@@ -344,7 +374,7 @@
           "url": "tapes/tape-07-tom-and-annies-house/exchange/audio/09-coaxing-a-small-child-to-say-hello.mp3",
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/audio/09-coaxing-a-small-child-to-say-hello.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-07-tom-and-annies-house/exchange/audio/09-coaxing-a-small-child-to-say-hello.mp3",
-          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/09-coaxing-a-small-child-to-say-hello.json?v=436991943a5005fb",
+          "infoUrl": "tapes/tape-07-tom-and-annies-house/exchange/lyrics/09-coaxing-a-small-child-to-say-hello.json?v=e9e2487f7cec8258",
           "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-07-tom-and-annies-house/exchange/lyrics/09-coaxing-a-small-child-to-say-hello.json"
         },
         {
