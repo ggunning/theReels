@@ -1,5 +1,5 @@
-// Facts about the current track, and its lyrics over the turning reels, read from
-// the song's "hifireels-song" JSON file.
+// Facts about the current track, and its lyrics projected above the reels, read
+// from the song's "hifireels-song" JSON file.
 //
 // Kept apart from app.js on purpose: whatever is wrong with a song's JSON, the
 // worst that can happen is that these stay hidden. Playback never waits
@@ -14,7 +14,7 @@ window.ReelsSongCard = (() => {
 
   const $ = id => document.getElementById(id);
   const card = $('song-card'), toggle = $('btn-lyrics'), box = $('lyrics'), list = $('lyrics-lines');
-  const bay = $('reel-bay');
+  const machine = document.querySelector('.player'), playing = document.querySelector('.view-playing');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let player = null;       // { audio, seek, mode } supplied by app.js
@@ -160,14 +160,16 @@ window.ReelsSongCard = (() => {
   }
 
   // While the next song's file is on its way the (empty) panel stays as it was, so
-  // the deck doesn't change size between two songs with lyrics.
+  // the projection doesn't flicker between two songs with lyrics.
   function showLyrics({ waiting = false } = {}) {
     const available = !!(song && song.lyrics);
     if (!waiting) {
       toggle.hidden = !available;
       toggle.replaceChildren(make('span', '', shown ? 'Hide lyrics' : 'Show lyrics'));
       box.hidden = !(available && shown);
-      bay.classList.toggle('with-lyrics', !box.hidden);
+      // the facts open the projection like a title card, or stand on their own
+      if (box.hidden) playing.append(card); else box.prepend(card);
+      machine.classList.toggle('projecting', !box.hidden);
     }
     highlight(-1);
     anchor = null;
@@ -214,9 +216,10 @@ window.ReelsSongCard = (() => {
   // Scrolls the lyrics box only (never the page), leaving the current line
   // near the top so the next ones are in view.
   function follow(i) {
+    if (!box.clientHeight) { anchor = null; return; } // another view is showing
     if (i === anchor || performance.now() < holdUntil) return;
     const jump = anchor === null || reducedMotion.matches || player.mode() !== 'play';
-    const top = i < 0 ? 0 : rows[i].node.offsetTop - box.clientHeight * 0.25;
+    const top = i < 0 ? 0 : rows[i].node.offsetTop - box.clientHeight * 0.3;
     box.scrollTo({ top: Math.max(0, top), behavior: jump ? 'auto' : 'smooth' });
     anchor = i;
   }
@@ -255,6 +258,9 @@ window.ReelsSongCard = (() => {
     remember();
     showLyrics();
   });
+
+  // The magic eye does the same as the button.
+  $('eye').addEventListener('click', () => { if (!toggle.hidden) toggle.click(); });
 
   // The lyrics are a single Tab stop; the up and down arrows move between lines.
   function setTabStop(i) {

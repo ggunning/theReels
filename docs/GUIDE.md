@@ -58,7 +58,7 @@ Songs are downloaded whole and played from the local copy. iPhones only stream
 from servers that can send part of a file, which Cloudflare Pages doesn't do.
 
 - The current song and the next one are downloaded automatically and saved.
-- **Keep this tape on my phone**, under the track list, saves the whole tape for
+- **Keep this tape on my phone**, above the track list, saves the whole tape for
   use without a connection. Press it again later to remove the songs.
 - A song is only downloaded again when its file changes: the inventory holds a
   fingerprint (`hash`) of each one.
@@ -130,6 +130,26 @@ Add a `tape.json` to set what's printed on the box (all fields are optional):
 `tracks` is only needed to rename a track or force an order. Listed tracks
 play first in that order and the rest follow by filename.
 
+### Cover art
+
+Put pictures in an `art` folder inside the tape folder. They can be JPG, PNG, WebP,
+AVIF, GIF or SVG; about 1000 pixels wide is plenty.
+
+```
+tapes/tape-06-reel-to-reel-in-the-years/art/
+  cover.jpg            the tape: shown on the shelf
+  cover-2.jpg          more pictures of the tape
+  04.jpg               song 4
+  04-2.jpg             another one for song 4
+```
+
+- A name that starts with a song's number belongs to that song. Any other name
+  belongs to the tape. Pictures are shown in the order of their names.
+- A song with several pictures changes between them every 12 seconds.
+- A song without its own picture shows the tape's. If the tape has none either, the
+  player draws a 1950s-style cover (`js/art.js`).
+- Run `npm run inventory` after adding pictures.
+
 ### Song facts and lyrics (from Hifireels)
 
 Songs in a Hifireels folder have these already. For a loose audio file, put the
@@ -142,10 +162,10 @@ name:
 04 - Danny Boy.lrc      for other music players, not used here
 ```
 
-The player then shows a card under the deck with the song's title, when and by
-whom it was written, its famous version and who sings it here. If the file has
-lyrics, they appear over the turning reels. **Hide lyrics** puts them away, and the
-choice is remembered on that device.
+While the song plays, the magic eye between the reels projects its lyrics onto the
+song's picture. They open with the title, when and by whom the song was written, its
+famous version and who sings it here. **Hide lyrics**, or a tap on the eye, shows the
+picture with those facts instead. The choice is remembered on that device.
 
 - The line being sung is highlighted. Single words are only highlighted in lines
   marked `"sure": "good"` whose words match the text of the line.
@@ -216,16 +236,19 @@ can open it on your phone over the same Wi-Fi.
 - Lock-screen and headphone controls work (play/pause/next/previous).
 - Controls: **Play** toggles play/pause, **Stop**, **Rew / F.Fwd** wind through
   the tape at speed (press again to release), **Eject** puts the tape back on
-  the shelf. Tap a track on the card to jump to it.
+  the shelf.
+- **Tapes**, **Songs** and **Playing** at the top change what's shown above the reels.
+  The music plays on. Tap a song in the list to jump to it.
 
 ## Project layout
 
 ```
 index.html               the deck
-css/style.css            1950s styling (walnut, cream enamel, chrome)
+css/style.css            1950s styling (walnut, cream keys, chrome)
 js/config.js             repo name, audio source
-js/app.js                player, reels animation, VU meter, inventory loading
-js/lyrics.js             song facts, and lyrics over the reels
+js/app.js                player, reels animation, magic eye, inventory loading
+js/lyrics.js             song facts, and the projected lyrics
+js/art.js                pictures, and drawn covers where there are none
 js/install.js            how to add the app on an iPhone
 icons/                   home screen icons, made from icon.svg
 js/downloads.js          downloads and saves songs

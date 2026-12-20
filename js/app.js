@@ -8,7 +8,8 @@
 
   const $ = id => document.getElementById(id);
   const audio = $('audio');
-  const cabinet = document.querySelector('.cabinet');
+  const cabinet = document.querySelector('.player');
+  const art = window.ReelsArt; // pictures, js/art.js
   const songCard = window.ReelsSongCard; // facts and lyrics, js/lyrics.js
   const downloads = window.ReelsDownloads; // local copies of songs, js/downloads.js
 
@@ -45,6 +46,23 @@
     const m = Math.floor(s / 60), r = Math.floor(s % 60);
     return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
   };
+
+  // =====================================================================
+  // Views: the space above the reels shows the tapes, a tape's songs, or
+  // what's playing
+  // =====================================================================
+
+  function setView(name) {
+    cabinet.dataset.view = name;
+    for (const b of document.querySelectorAll('.views button')) {
+      b.disabled = b.dataset.show !== 'tapes' && !state.tape;
+      b.setAttribute('aria-pressed', String(b.dataset.show === name));
+    }
+  }
+  document.querySelector('.views').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) setView(b.dataset.show);
+  });
 
   // =====================================================================
   // Inventory
@@ -128,7 +146,8 @@
     const shelf = Object.hasOwn(shelves, id) ? shelves[id] : null;
     if (!shelf) {
       if (id) status(`There's no shelf called "${id}", so here's the main library.`);
-      return allTapes.filter(t => !t.hidden);
+      // blank tapes go to the back of the shelf
+      return allTapes.filter(t => !t.hidden).sort((a, b) => !a.tracks.length - !b.tracks.length);
     }
 
     const title = shelf.title || id;
@@ -138,7 +157,7 @@
     document.querySelector('link[rel="manifest"]').href = `manifests/${id}.webmanifest`;
     document.querySelector('meta[name="apple-mobile-web-app-title"]').content = title;
 
-    if (shelf.tapes === 'all') return allTapes;
+    if (shelf.tapes === 'all') return [...allTapes].sort((a, b) => !a.tracks.length - !b.tracks.length);
     return (shelf.tapes || []).map(tid => allTapes.find(t => t.id === tid)).filter(Boolean);
   }
 
@@ -150,33 +169,27 @@
     const shelf = $('shelf');
     shelf.replaceChildren();
     if (!state.tapes.length) {
-      shelf.append(el('p', { class: 'loading' }, 'The shelf is empty. Add a folder to tapes/ and rebuild the inventory.'));
+      shelf.append(el('p', { class: 'loading-note' }, 'The shelf is empty. Add a folder to tapes/ and rebuild the inventory.'));
       return;
     }
-    const MAX_LISTED = 8;
     for (const tape of state.tapes) {
-      const listed = tape.tracks.slice(0, MAX_LISTED);
-      const box = el('button', {
-        class: 'tape-box',
+      const pictures = art.forTape(tape);
+      shelf.append(el('button', {
+        class: `tape-box${pictures.length > 1 ? ' several' : ''}`,
         style: `--box:${tape.color}`,
         'data-id': tape.id,
-        'aria-label': `Load tape ${tape.title}`,
-        onclick: () => loadTape(tape, { scroll: true }),
+        'aria-label': `${tape.title}, ${tape.tracks.length ? `${tape.tracks.length} songs` : 'blank tape'}`,
+        onclick: () => {
+          if (tape === state.tape) setView('songs'); // already threaded: don't stop it
+          else loadTape(tape);
+        },
       },
-        el('div', { class: 'box-head' },
-          el('span', { class: 'maker' }, 'Magnetic Recording Tape'),
-          el('span', { class: 'reel-size' }, 'Hi-Fi Reel')),
-        el('div', { class: 'box-label' },
-          el('h3', {}, tape.title),
-          tape.artist ? el('div', { class: 'artist' }, tape.artist) : null,
-          tape.tracks.length
-            ? el('ol', {}, listed.map(t => el('li', {}, t.title)))
-            : el('p', { class: 'blank' }, '— blank tape —'),
-          tape.tracks.length > MAX_LISTED ? el('p', { class: 'more' }, `+ ${tape.tracks.length - MAX_LISTED} more`) : null,
-          el('div', { class: 'foot' },
-            el('span', {}, '7″ · 1200 ft'),
-            el('span', {}, tape.year || ''))));
-      shelf.append(box);
+        pictures.slice(0, 3).reverse().map(src => el('img', { src, alt: '', draggable: 'false' })),
+        el('span', { class: 'box-label' },
+          el('span', { class: 'box-title' }, tape.title),
+          el('span', { class: 'box-foot' }, [
+            tape.tracks.length ? `${tape.tracks.length} songs` : 'Blank tape', tape.year,
+          ].filter(Boolean).join(' · ')))));
     }
     markLoadedBox();
   }
@@ -190,7 +203,7 @@
   // Loading tapes and tracks
   // =====================================================================
 
-  function loadTape(tape, { scroll = false, autoplay = false } = {}) {
+  function loadTape(tape, { autoplay = false } = {}) {
     stopWinding();
     unloadTrack();
     state.tape = tape;
@@ -198,6 +211,7 @@
     state.durations = tape.tracks.map(() => NaN);
     setMode('stop');
     cabinet.classList.remove('no-tape');
+    setView('songs');
     $('np-tape').textContent = tape.title + (tape.artist ? ` · ${tape.artist}` : '');
 
     const url = new URL(location.href);
@@ -217,7 +231,6 @@
       status(`This tape is blank — add audio files to ${tape.folder}/`);
     }
     updateCounter();
-    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function ejectTape() {
@@ -229,14 +242,13 @@
     cabinet.classList.add('no-tape');
     $('np-tape').textContent = '—';
     $('np-track').textContent = 'Select a tape';
-    $('reel-card').hidden = true;
     const url = new URL(location.href);
     url.searchParams.delete('tape');
     history.replaceState(null, '', url);
     markLoadedBox();
     updateCounter();
     status('');
-    document.querySelector('.shelf').scrollIntoView({ behavior: 'smooth' });
+    setView('tapes');
   }
 
   // A breath of silence. iPhones only let a page start sound in answer to a
@@ -327,6 +339,7 @@
 
     songCard?.load(infoUrl(t)); // not awaited: the song plays with or without it
     $('np-track').textContent = `${i + 1}. ${t.title}`;
+    showArt(art.forTrack(tape, t));
     highlightTrack();
     updateMediaSession();
   }
@@ -353,22 +366,52 @@
 
   function renderReelCard() {
     const tape = state.tape;
-    const card = $('reel-card');
     const list = $('rc-tracks');
     $('rc-title').textContent = tape.title;
+    $('rc-about').textContent = [tape.artist, tape.year].filter(Boolean).join(' · ');
+    $('rc-art').replaceChildren(...art.forTape(tape).map(src => el('img', { src, alt: '' })));
     list.replaceChildren();
     if (!tape.tracks.length) {
-      list.append(el('p', { class: 'blank' }, 'Nothing recorded on this tape yet.'));
+      list.append(el('li', { class: 'blank' }, 'Nothing recorded on this tape yet.'));
     }
     tape.tracks.forEach((t, i) => {
       list.append(el('li', { 'data-i': i },
-        el('button', { onclick: () => { stopWinding(); setTrack(i, true); } },
-          el('span', {}, t.title),
+        el('button', { onclick: () => { stopWinding(); setView('playing'); setTrack(i, true); } },
+          el('img', { src: art.forTrack(tape, t)[0], alt: '', loading: 'lazy' }),
+          el('span', { class: 'name' }, `${i + 1}. ${t.title}`),
           el('span', { class: 'dur' }, ''))));
     });
-    card.hidden = false;
+    list.scrollTop = 0;
     highlightTrack();
     renderKeep();
+  }
+
+  // ---------- Pictures behind the song ----------
+  const PICTURE_MS = 12000;
+  let pictures = [], picture = 0, pictureTimer = null;
+
+  function showArt(list) {
+    clearInterval(pictureTimer);
+    pictures = list;
+    picture = 0;
+    fadeTo(pictures[0]);
+    if (pictures.length > 1) {
+      pictureTimer = setInterval(() => {
+        if (state.mode !== 'play') return;
+        picture = (picture + 1) % pictures.length;
+        fadeTo(pictures[picture]);
+      }, PICTURE_MS);
+    }
+  }
+
+  function fadeTo(src) {
+    const box = $('art');
+    if (box.lastElementChild?.getAttribute('src') === src) return;
+    const next = el('img', { src, alt: '' });
+    next.addEventListener('error', () => next.remove());
+    box.append(next);
+    while (box.children.length > 2) box.firstElementChild.remove();
+    requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('on')));
   }
 
   // ---------- Keep this tape on my phone ----------
@@ -410,6 +453,7 @@
     let note = '';
     try {
       await downloads.keepAll(tape.tracks, {
+        extras: tape.art,
         signal: job.controller.signal,
         onProgress: i => { if (state.tape === tape) btn.textContent = `Saving ${i + 1} of ${tape.tracks.length}… · Stop`; },
       });
@@ -568,15 +612,18 @@
     setMode('stop');
   });
 
-  $('btn-play').addEventListener('click', togglePlay);
+  $('btn-play').addEventListener('click', () => {
+    if (state.mode !== 'play' && state.tape?.tracks.length) setView('playing');
+    togglePlay();
+  });
   $('btn-stop').addEventListener('click', stop);
   $('btn-ff').addEventListener('click', () => wind(1));
   $('btn-rew').addEventListener('click', () => wind(-1));
   $('btn-eject').addEventListener('click', ejectTape);
 
   const vol = $('volume');
-  if (IS_IOS) {
-    vol.parentElement.hidden = true; // iOS only allows the hardware buttons
+  if (IS_IOS || matchMedia('(pointer: coarse)').matches) {
+    vol.parentElement.hidden = true; // phones have buttons for it (and iOS allows nothing else)
   } else {
     audio.volume = Number(vol.value);
     vol.addEventListener('input', () => { audio.volume = Number(vol.value); });
@@ -747,24 +794,23 @@
   }
 
   // =====================================================================
-  // VU meter + counter
+  // Magic eye + counter
   // =====================================================================
 
-  const VU_MIN = -50, VU_MAX = 50;
-  (function drawTicks() {
-    const g = document.querySelector('.vu-ticks');
-    for (let i = 0; i <= 10; i++) {
-      const deg = VU_MIN + (i / 10) * (VU_MAX - VU_MIN) - 90;
-      const [x1, y1] = polar(52, deg), [x2, y2] = polar(i % 5 === 0 ? 44 : 47, deg);
-      g.append(svg('line', { x1: 60 + x1, y1: 66 + y1, x2: 60 + x2, y2: 66 + y2, stroke: i >= 8 ? '#b3261e' : '#3b2a12' }));
-    }
-  })();
+  // The magic eye: a glowing disc with a shadow that closes as the sound gets
+  // louder, like the tuning indicator tubes in old radios and tape recorders.
+  const EYE_OPEN = 130, EYE_SHUT = 6; // width of the shadow in degrees
+  function drawEye(level) {
+    const half = (EYE_OPEN + (EYE_SHUT - EYE_OPEN) * Math.min(1, level * 1.15)) / 2;
+    const [x1, y1] = polar(25.5, 90 - half), [x2, y2] = polar(25.5, 90 + half);
+    $('eye-shadow').setAttribute('d', `M0 0L${x1.toFixed(1)} ${y1.toFixed(1)}A25.5 25.5 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z`);
+  }
 
   let analyser = null, vuBuf = null, vuLevel = 0;
 
-  // A Web Audio analyser drives the needle from the real signal. iOS suspends
+  // A Web Audio analyser drives the eye from the real signal. iOS suspends
   // Web Audio in the background (which would mute the lock-screen playback),
-  // so there the needle is animated instead.
+  // so there the eye is animated instead.
   function setupAnalyser() {
     if (analyser || IS_IOS || !window.AudioContext) return;
     try {
@@ -791,11 +837,10 @@
         target = 0.55 + 0.25 * Math.sin(performance.now() / 170) * Math.sin(performance.now() / 410) + (Math.random() - 0.5) * 0.25;
       }
     }
-    // VU ballistics: quick rise, slower fall
+    // quick rise, slower fall
     const k = target > vuLevel ? 14 : 4;
     vuLevel += (target - vuLevel) * Math.min(1, dt * k);
-    const deg = VU_MIN + vuLevel * (VU_MAX - VU_MIN);
-    $('vu-needle').style.transform = `rotate(${deg.toFixed(1)}deg)`;
+    drawEye(vuLevel);
   }
 
   let lastPos = 0;
@@ -813,7 +858,7 @@
   // Boot
   // =====================================================================
 
-  cabinet.classList.add('no-tape');
+  setView('tapes');
   requestAnimationFrame(frame);
 
   Promise.all([loadInventory(), loadShelves()]).then(([allTapes, shelves]) => {
@@ -824,7 +869,7 @@
     if (tape) loadTape(tape);
     downloads?.prune(allTapes.flatMap(t => t.tracks));
   }).catch(err => {
-    $('shelf').replaceChildren(el('p', { class: 'loading' }, 'Could not reach the tape library.'));
+    $('shelf').replaceChildren(el('p', { class: 'loading-note' }, 'Could not reach the tape library.'));
     status(err.message);
   });
 

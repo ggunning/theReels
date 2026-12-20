@@ -37,6 +37,8 @@ const MANIFEST_FILE = path.join(ROOT, 'manifest.webmanifest');
 const MANIFESTS_DIR = path.join(OUT, 'manifests');
 
 const AUDIO_EXT = new Set(['.mp3', '.m4a', '.aac', '.ogg', '.oga', '.opus', '.webm', '.flac', '.wav']);
+const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.svg']);
+const WARN_IMAGE_BYTES = 1024 * 1024;  // phones download these too
 const WARN_BYTES = 25 * 1024 * 1024;   // Cloudflare Pages won't publish files over this
 const MAX_BYTES = 100 * 1024 * 1024;   // GitHub rejects pushes with files over this
 
@@ -162,9 +164,28 @@ async function exportedSongs(dir, sub, list, problems) {
     if (t.bytes && size !== t.bytes) problems.warnings.push(`${path.basename(dir)}/${file} is ${size} bytes, tracks.json says ${t.bytes} - copy the folder again.`);
     const info = t.details ? inside(t.details) : null;
     const song = info ? await readSong(path.join(dir, info), problems) : null;
-    songs.push({ file, info, song, title: t.title || titleFromFilename(file), duration: t.duration, rights: t.rights || 'unknown' });
+    songs.push({ number: t.number, file, info, song, title: t.title || titleFromFilename(file), duration: t.duration, rights: t.rights || 'unknown' });
   }
   return songs;
+}
+
+// Pictures in the tape's art/ folder. A name that starts with a song's number
+// belongs to that song ("04.jpg", "04-2.jpg"), all others to the tape.
+async function findArt(dir, folder, problems) {
+  const files = (await readdir(path.join(dir, 'art')).catch(() => []))
+    .filter(f => IMAGE_EXT.has(path.extname(f).toLowerCase()))
+    .sort((a, b) => naturalSort(path.parse(a).name, path.parse(b).name)); // cover, cover-2, cover-3
+  const tape = [], songs = new Map();
+  for (const f of files) {
+    const rel = `tapes/${folder}/art/${f}`;
+    const { size } = await stat(path.join(ROOT, rel));
+    if (size > WARN_IMAGE_BYTES) problems.warnings.push(`${rel} is ${(size / 1048576).toFixed(1)} MB - make it smaller, 1000 pixels wide is plenty.`);
+    const url = urlPath('tapes', folder, 'art', f);
+    const number = f.match(/^(\d{1,3})(?!\d)/)?.[1];
+    if (number) songs.set(Number(number), [...(songs.get(Number(number)) || []), { rel, url }]);
+    else tape.push({ rel, url });
+  }
+  return { tape, songs };
 }
 
 async function buildTape(folder, info, problems) {
@@ -179,8 +200,12 @@ async function buildTape(folder, info, problems) {
   if (list && list.format !== 'hifireels-exchange') throw new Error(`tapes/${folder}: tracks.json is not a hifireels-exchange file.`);
   const songs = list ? await exportedSongs(dir, sub, list, problems) : await looseSongs(dir, meta, problems);
 
+  const art = await findArt(dir, folder, problems);
+  if (DIST) for (const a of art.tape) await copyInto(path.join(ROOT, a.rel), a.rel);
+
   const tracks = [];
-  for (const s of songs) {
+  for (const [i, s] of songs.entries()) {
+    const songArt = art.songs.get(s.number ?? i + 1) || [];
     const free = !s.rights || s.rights === 'free';
     if (DIST && !free && meta.publishAll !== true) {
       problems.heldBack.push(`${folder}: "${s.title}" (${s.rights})`);
@@ -208,9 +233,11 @@ async function buildTape(folder, info, problems) {
         infoUrl,
         infoRawUrl: info.rawBase + infoUrl,
       }),
+      ...(songArt.length && { art: songArt.map(a => a.url) }),
     });
 
     if (DIST) {
+      for (const a of songArt) await copyInto(path.join(ROOT, a.rel), a.rel);
       await copyInto(full, rel);
       // lyrics still under copyright never leave this computer or the repo
       if (s.song) await writeInto(`tapes/${folder}/${s.info}`, free ? s.song : { ...s.song, lyrics: null });
@@ -225,6 +252,7 @@ async function buildTape(folder, info, problems) {
     color: meta.color || '#8b2e24',
     notes: meta.notes || '',
     hidden: meta.hidden === true,
+    ...(art.tape.length && { art: art.tape.map(a => a.url) }),
     folder: `tapes/${folder}`,
     githubUrl: `https://github.com/${info.repo}/tree/${info.branch}/tapes/${encodeURIComponent(folder)}`,
     tracks,

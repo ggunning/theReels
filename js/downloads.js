@@ -44,8 +44,8 @@ window.ReelsDownloads = (() => {
     } catch { return false; } // out of space: it still plays from memory
   }
 
-  // The facts and lyrics file, so that's there offline too.
-  async function saveInfo(url) {
+  // Files that go with a song (facts, lyrics, pictures), so they're there offline.
+  async function saveExtra(url) {
     if (!canSave || !url) return;
     try {
       const app = await caches.open(APP);
@@ -97,7 +97,7 @@ window.ReelsDownloads = (() => {
       if (old) return { blob: old, stored: true };
       const blob = await fetchSong(t, entry);
       const stored = await save(k, blob);
-      saveInfo(t.infoUrl);
+      for (const url of [t.infoUrl, ...(t.art || [])]) saveExtra(url);
       return { blob, stored };
     })().finally(() => { if (inFlight.get(k) === entry) inFlight.delete(k); });
     inFlight.set(k, entry);
@@ -150,7 +150,8 @@ window.ReelsDownloads = (() => {
     } catch { return 0; }
   }
 
-  async function keepAll(tracks, { onProgress, signal }) {
+  async function keepAll(tracks, { onProgress, signal, extras = [] }) {
+    extras.forEach(saveExtra);
     navigator.storage?.persist?.().catch(() => {}); // ask not to be cleared out
     for (let i = 0; i < tracks.length; i++) {
       if (signal.aborted) return;

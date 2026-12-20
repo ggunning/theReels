@@ -7,26 +7,23 @@ Pick a tape off the shelf, press Play and watch the reels turn.
 
 ### [▶ Open the player](https://ggunning.github.io/theReels/?tape=tape-06-reel-to-reel-in-the-years)
 
-<a href="https://ggunning.github.io/theReels/?tape=tape-06-reel-to-reel-in-the-years"><img src="docs/images/player.jpg" width="380" alt="The Reels playing Danny Boy: two tape reels, a glowing VU meter, a tape counter and chunky cream buttons, with a card about the song underneath"></a>
+<a href="https://ggunning.github.io/theReels/?tape=tape-06-reel-to-reel-in-the-years"><img src="docs/images/player.jpg" width="340" alt="The Reels playing Danny Boy: two tape reels with a glowing green magic eye between them, which projects the song's title and story above"></a>
+<img src="docs/images/tapes.jpg" width="340" alt="The tape library: tape boxes with 1950s-style covers standing above the reels and the cream piano keys">
 
 </div>
 
 ## What it does
 
 - 🎞️ **Real reels.** The tape winds from one reel to the other as you listen, and the motors spin up and coast down.
-- 📼 **A shelf of tapes.** Every box has its songs on the label. Tap one to thread it up.
-- 🎤 **Lyrics that follow along,** with the reels turning behind them. Tap any line to jump to it, or hide them and just watch the tape.
+- 📼 **A library of tapes.** Swipe through the covers and tap one to thread it up.
+- 🟢 **A magic eye.** The green tube between the reels flickers with the music, like the ones in old radios, and projects the lyrics in its beam.
+- 🎤 **Lyrics that follow along.** Tap any line to jump to it, or tap the eye to put them away.
+- 🎨 **Cover art** for every tape and song, drawn in 1950s style when there's no picture.
 - 📖 **A little history.** Who wrote the song, when, and whose version made it famous.
 - ✈️ **Plays offline.** Keep a tape on your phone and take it anywhere.
 - 🔒 **Works from the lock screen** and from your headphone buttons.
 
 ## Now on the shelf
-
-<div align="center">
-
-<img src="docs/images/tapes.jpg" width="380" alt="Track list of the tape Reel to Reel in the Years, with ten songs and their lengths">
-
-</div>
 
 **Reel to Reel in the Years**: ten songs from old tape recordings, from *Home Boys Home* to *Pennies from Heaven*.
 
