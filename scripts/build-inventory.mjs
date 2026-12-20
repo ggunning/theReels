@@ -205,7 +205,16 @@ async function buildTape(folder, info, problems) {
 
   const tracks = [];
   for (const [i, s] of songs.entries()) {
-    const songArt = art.songs.get(s.number ?? i + 1) || [];
+    const number = s.number ?? i + 1;
+    const songArt = art.songs.get(number) || [];
+    // the owner can settle songs Hifireels couldn't ("unknown"), not protected ones
+    if ((meta.freeSongs || []).includes(number)) {
+      if (s.rights === 'protected') problems.warnings.push(`${folder}: "${s.title}" is protected, "freeSongs" doesn't change that.`);
+      else {
+        s.rights = 'free';
+        if (s.song) s.song = { ...s.song, rights: 'free' };
+      }
+    }
     const free = !s.rights || s.rights === 'free';
     if (DIST && !free && meta.publishAll !== true) {
       problems.heldBack.push(`${folder}: "${s.title}" (${s.rights})`);

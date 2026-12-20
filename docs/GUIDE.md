@@ -108,7 +108,9 @@ Then run `npm run inventory`. Order, titles, facts and lyrics come from
 **Rights:** on this computer every song plays with its lyrics. `npm run build`,
 which makes the public site, leaves out songs marked `protected` or `unknown`
 and lists them. To publish those recordings too, put `"publishAll": true` in
-`tape.json`. Their lyrics stay out either way.
+`tape.json`. Their lyrics stay out either way. If you know that a song marked
+`unknown` is free, add its number, as in `"freeSongs": [8]`, and its lyrics are
+published too.
 
 ### A new tape
 
