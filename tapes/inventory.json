@@ -1,45 +1,9 @@
 {
-  "generated": "2026-12-20T00:46:58.919Z",
+  "generated": "2026-12-20T01:28:44.444Z",
   "repo": "ggunning/theReels",
   "branch": "main",
   "pagesUrl": "https://ggunning.github.io/theReels/",
   "tapes": [
-    {
-      "id": "tape-01-midnight-sessions",
-      "title": "Midnight Sessions",
-      "artist": "Various Artists",
-      "year": "1957",
-      "color": "#8b2e24",
-      "notes": "Late night recordings. Drop audio files in this folder.",
-      "hidden": false,
-      "folder": "tapes/tape-01-midnight-sessions",
-      "githubUrl": "https://github.com/ggunning/theReels/tree/main/tapes/tape-01-midnight-sessions",
-      "tracks": []
-    },
-    {
-      "id": "tape-02-sunday-drive",
-      "title": "Sunday Drive",
-      "artist": "Various Artists",
-      "year": "1958",
-      "color": "#2f6b6a",
-      "notes": "Songs for the open road.",
-      "hidden": false,
-      "folder": "tapes/tape-02-sunday-drive",
-      "githubUrl": "https://github.com/ggunning/theReels/tree/main/tapes/tape-02-sunday-drive",
-      "tracks": []
-    },
-    {
-      "id": "tape-03-lounge-favourites",
-      "title": "Lounge Favourites",
-      "artist": "Various Artists",
-      "year": "1959",
-      "color": "#c08a2b",
-      "notes": "Cocktail hour classics.",
-      "hidden": false,
-      "folder": "tapes/tape-03-lounge-favourites",
-      "githubUrl": "https://github.com/ggunning/theReels/tree/main/tapes/tape-03-lounge-favourites",
-      "tracks": []
-    },
     {
       "id": "tape-04-tom-watson",
       "title": "Tom Watson",
@@ -72,6 +36,9 @@
       "color": "#7a3b52",
       "notes": "",
       "hidden": false,
+      "art": [
+        "tapes/tape-06-reel-to-reel-in-the-years/art/cover.jpg"
+      ],
       "folder": "tapes/tape-06-reel-to-reel-in-the-years",
       "githubUrl": "https://github.com/ggunning/theReels/tree/main/tapes/tape-06-reel-to-reel-in-the-years",
       "tracks": [
@@ -85,7 +52,10 @@
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/01-home-boys-home.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/01-home-boys-home.mp3",
           "infoUrl": "tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/01-home-boys-home.json",
-          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/01-home-boys-home.json"
+          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/01-home-boys-home.json",
+          "art": [
+            "tapes/tape-06-reel-to-reel-in-the-years/art/01.jpg"
+          ]
         },
         {
           "title": "Noes Demure",
@@ -97,7 +67,10 @@
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/02-noes-demure.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/02-noes-demure.mp3",
           "infoUrl": "tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/02-noes-demure.json",
-          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/02-noes-demure.json"
+          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/02-noes-demure.json",
+          "art": [
+            "tapes/tape-06-reel-to-reel-in-the-years/art/02.jpg"
+          ]
         },
         {
           "title": "From the Candy Store on the Corner to the Chapel on the Hill",
@@ -109,7 +82,10 @@
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/03-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/03-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.mp3",
           "infoUrl": "tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/03-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.json",
-          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/03-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.json"
+          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/03-from-the-candy-store-on-the-corner-to-the-chapel-on-the-hill.json",
+          "art": [
+            "tapes/tape-06-reel-to-reel-in-the-years/art/03.jpg"
+          ]
         },
         {
           "title": "Danny Boy",
@@ -121,7 +97,10 @@
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/04-danny-boy.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/04-danny-boy.mp3",
           "infoUrl": "tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/04-danny-boy.json",
-          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/04-danny-boy.json"
+          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/04-danny-boy.json",
+          "art": [
+            "tapes/tape-06-reel-to-reel-in-the-years/art/04.jpg"
+          ]
         },
         {
           "title": "I May Never Pass This Way Again",
@@ -133,7 +112,10 @@
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/05-i-may-never-pass-this-way-again.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/05-i-may-never-pass-this-way-again.mp3",
           "infoUrl": "tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/05-i-may-never-pass-this-way-again.json",
-          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/05-i-may-never-pass-this-way-again.json"
+          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/05-i-may-never-pass-this-way-again.json",
+          "art": [
+            "tapes/tape-06-reel-to-reel-in-the-years/art/05.jpg"
+          ]
         },
         {
           "title": "The Holy Ground",
@@ -145,7 +127,10 @@
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/06-the-holy-ground.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/06-the-holy-ground.mp3",
           "infoUrl": "tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/06-the-holy-ground.json",
-          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/06-the-holy-ground.json"
+          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/06-the-holy-ground.json",
+          "art": [
+            "tapes/tape-06-reel-to-reel-in-the-years/art/06.jpg"
+          ]
         },
         {
           "title": "Courting in the Kitchen",
@@ -157,7 +142,10 @@
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/07-courting-in-the-kitchen.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/07-courting-in-the-kitchen.mp3",
           "infoUrl": "tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/07-courting-in-the-kitchen.json",
-          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/07-courting-in-the-kitchen.json"
+          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/07-courting-in-the-kitchen.json",
+          "art": [
+            "tapes/tape-06-reel-to-reel-in-the-years/art/07.jpg"
+          ]
         },
         {
           "title": "The Day We Went to Rothesay, O",
@@ -169,7 +157,10 @@
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/08-the-day-we-went-to-rothesay-o.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/08-the-day-we-went-to-rothesay-o.mp3",
           "infoUrl": "tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/08-the-day-we-went-to-rothesay-o.json",
-          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/08-the-day-we-went-to-rothesay-o.json"
+          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/08-the-day-we-went-to-rothesay-o.json",
+          "art": [
+            "tapes/tape-06-reel-to-reel-in-the-years/art/08.jpg"
+          ]
         },
         {
           "title": "The Cobbler",
@@ -181,7 +172,10 @@
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/09-the-cobbler.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/09-the-cobbler.mp3",
           "infoUrl": "tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/09-the-cobbler.json",
-          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/09-the-cobbler.json"
+          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/09-the-cobbler.json",
+          "art": [
+            "tapes/tape-06-reel-to-reel-in-the-years/art/09.jpg"
+          ]
         },
         {
           "title": "Pennies from Heaven",
@@ -193,7 +187,10 @@
           "rawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/10-pennies-from-heaven.mp3",
           "githubUrl": "https://github.com/ggunning/theReels/blob/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/audio/10-pennies-from-heaven.mp3",
           "infoUrl": "tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/10-pennies-from-heaven.json",
-          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/10-pennies-from-heaven.json"
+          "infoRawUrl": "https://raw.githubusercontent.com/ggunning/theReels/main/tapes/tape-06-reel-to-reel-in-the-years/exchange/lyrics/10-pennies-from-heaven.json",
+          "art": [
+            "tapes/tape-06-reel-to-reel-in-the-years/art/10.jpg"
+          ]
         }
       ]
     }

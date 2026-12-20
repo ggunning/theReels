@@ -30,7 +30,7 @@ createServer(async (req, res) => {
     let rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (rel.endsWith('/')) rel += 'index.html';
     const file = path.join(ROOT, rel);
-    if (!file.startsWith(ROOT) || rel.includes('/.')) { res.writeHead(403).end(); return; }
+    if (!file.startsWith(ROOT) || /[\\/]\./.test(rel)) { res.writeHead(403).end(); return; }
 
     const { size } = await stat(file);
     const headers = {

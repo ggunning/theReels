@@ -75,7 +75,7 @@ from servers that can send part of a file, which Cloudflare Pages doesn't do.
 
 ## Adding music
 
-1. Put the audio files in a tape folder, e.g. `tapes/tape-01-midnight-sessions/`.
+1. Put the audio files in a tape folder, e.g. `tapes/tape-06-reel-to-reel-in-the-years/`.
    - Formats: `.mp3` (best everywhere), `.m4a`/`.aac`, `.ogg`/`.opus`, `.flac`, `.wav`.
      Use compressed MP3 or M4A. WAV and FLAC are large, and iPhones won't play OGG or Opus.
    - Track order follows the filenames, so number them:
