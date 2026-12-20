@@ -1,4 +1,4 @@
-// Facts about the current track, and its lyrics projected above the reels, read
+// Facts about the current track, and its lyrics projected over the reels, read
 // from the song's "hifireels-song" JSON file.
 //
 // Kept apart from app.js on purpose: whatever is wrong with a song's JSON, the
@@ -9,12 +9,13 @@ window.ReelsSongCard = (() => {
 
   const LEAD = 0.2;          // switch to a line this long before it starts (s)
   const LINGER = 1.2;        // drop the highlight once a pause lasts longer (s)
+  const TITLE = 12;          // how long the facts stay for a song without lyrics (s)
   const HAND_SCROLL = 4000;  // leave the lyrics alone after a scroll by hand (ms)
   const STORE_KEY = 'reels.lyrics-open';
 
   const $ = id => document.getElementById(id);
   const card = $('song-card'), toggle = $('btn-lyrics'), box = $('lyrics'), list = $('lyrics-lines');
-  const machine = document.querySelector('.player'), playing = document.querySelector('.view-playing');
+  const machine = document.querySelector('.player');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let player = null;       // { audio, seek, mode } supplied by app.js
@@ -162,14 +163,13 @@ window.ReelsSongCard = (() => {
   // While the next song's file is on its way the (empty) panel stays as it was, so
   // the projection doesn't flicker between two songs with lyrics.
   function showLyrics({ waiting = false } = {}) {
-    const available = !!(song && song.lyrics);
+    const lyrics = !!(song && song.lyrics);
     if (!waiting) {
-      toggle.hidden = !available;
+      toggle.hidden = !lyrics;
       toggle.replaceChildren(make('span', '', shown ? 'Hide lyrics' : 'Show lyrics'));
-      box.hidden = !(available && shown);
-      // the facts open the projection like a title card, or stand on their own
-      if (box.hidden) playing.append(card); else box.prepend(card);
+      box.hidden = !shown || (!lyrics && card.hidden);
       machine.classList.toggle('projecting', !box.hidden);
+      machine.classList.remove('titles-over');
     }
     highlight(-1);
     anchor = null;
@@ -216,7 +216,6 @@ window.ReelsSongCard = (() => {
   // Scrolls the lyrics box only (never the page), leaving the current line
   // near the top so the next ones are in view.
   function follow(i) {
-    if (!box.clientHeight) { anchor = null; return; } // another view is showing
     if (i === anchor || performance.now() < holdUntil) return;
     const jump = anchor === null || reducedMotion.matches || player.mode() !== 'play';
     const top = i < 0 ? 0 : rows[i].node.offsetTop - box.clientHeight * 0.3;
@@ -227,8 +226,10 @@ window.ReelsSongCard = (() => {
   // Called on every animation frame. The audio element is the only clock, so
   // pausing, seeking and changing songs need no handling of their own.
   function tick() {
-    if (!player || box.hidden || !song || !song.lyrics || !song.lyrics.timed) return;
+    if (!player || box.hidden || !song) return;
     const t = player.audio.currentTime;
+    if (!song.lyrics) { machine.classList.toggle('titles-over', t > TITLE); return; }
+    if (!song.lyrics.timed) return;
     let i = -1;
     rows.forEach((r, n) => { if (r.button && r.line.start - LEAD <= t) i = n; });
     const end = i < 0 ? null : rows[i].line.end;

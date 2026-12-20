@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Reels</title>
   <meta name="description" content="A 1950s reel-to-reel tape player. Pick a tape from the shelf and thread it up.">
-  <meta name="theme-color" content="#2a1810">
+  <meta name="theme-color" content="#1b1e1f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -26,11 +26,10 @@
       <nav class="views" aria-label="View">
         <button type="button" data-show="tapes">Tapes</button>
         <button type="button" data-show="songs" disabled>Songs</button>
-        <button type="button" data-show="playing" disabled>Playing</button>
       </nav>
     </header>
 
-    <!-- ===== Above the reels: the library, a tape's songs, or what's playing ===== -->
+    <!-- ===== Top third: the library, or the songs of the loaded tape ===== -->
     <div class="stage">
 
       <section class="view view-tapes" aria-labelledby="shelf-title">
@@ -39,43 +38,16 @@
       </section>
 
       <section class="view view-songs" aria-labelledby="rc-title">
-        <div class="tape-head">
-          <div id="rc-art" class="rc-art"></div>
-          <div>
-            <h2 id="rc-title"></h2>
-            <p id="rc-about"></p>
-          </div>
+        <div class="cover">
+          <div id="art" class="art" aria-hidden="true"></div>
+          <h2 id="rc-title"></h2>
+          <p id="rc-about"></p>
         </div>
         <ol id="rc-tracks" class="tracks" role="list"></ol>
       </section>
-
-      <section class="view view-playing" aria-label="Now playing">
-        <div id="art" class="art" aria-hidden="true"></div>
-        <div class="beam" aria-hidden="true"></div>
-        <div id="lyrics" class="lyrics" role="group" aria-label="Lyrics" hidden>
-          <ol id="lyrics-lines" role="list"></ol>
-        </div>
-        <div id="song-card" class="song-card" hidden>
-          <h2 id="song-title">About this song</h2>
-          <dl id="song-facts"></dl>
-        </div>
-      </section>
-
-      <p id="status" class="status" role="status"></p>
-      <aside id="install" class="install" hidden aria-label="Add The Reels to your Home Screen">
-        <img src="icons/apple-touch-icon.png" width="48" height="48" alt="">
-        <div>
-          <strong>Add The Reels to your Home Screen</strong>
-          <p id="install-how">Tap Share
-            <svg viewBox="0 0 20 24" width="14" height="17" aria-hidden="true"><path d="M10 15V2M5.5 6 10 1.5 14.5 6M6 9H2.5v13h15V9H14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-            (it may be under &bull;&bull;&bull;), then <b>Add to Home Screen</b>.</p>
-          <p id="install-safari" hidden>Open this page in Safari first, then use Share and <b>Add to Home Screen</b>.</p>
-        </div>
-        <button id="install-close" type="button" aria-label="Close">&times;</button>
-      </aside>
     </div>
 
-    <!-- ===== The reels, with the magic eye between them ===== -->
+    <!-- ===== The reels, with the lyrics projected over them ===== -->
     <div class="reel-bay">
       <svg id="deck" viewBox="0 0 400 240" role="img" aria-label="Tape reels">
         <defs>
@@ -95,6 +67,14 @@
                 <stop offset=".55" stop-color="#d6d6d6"/>
                 <stop offset="1" stop-color="#7a7a7a"/>
               </linearGradient>
+              <radialGradient id="g-shade">
+                <stop offset=".8" stop-color="#000" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#000" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="g-glow">
+                <stop offset=".55" stop-color="#3cff8c" stop-opacity=".75"/>
+                <stop offset="1" stop-color="#3cff8c" stop-opacity="0"/>
+              </radialGradient>
               <radialGradient id="g-eye" cx="50%" cy="50%" r="50%">
                 <stop offset=".25" stop-color="#0e5a33"/>
                 <stop offset=".6" stop-color="#3dff94"/>
@@ -112,36 +92,63 @@
         <rect x="160" y="206" width="80" height="28" rx="5" fill="url(#g-chrome)" stroke="#555" stroke-width=".8"/>
         <rect x="170" y="213" width="60" height="4" rx="2" fill="#5b5b5b" opacity=".6"/>
         <rect x="170" y="221" width="60" height="4" rx="2" fill="#5b5b5b" opacity=".6"/>
-        <!-- magic eye: the shadow closes as the sound gets louder (js/app.js) -->
-        <g id="eye" class="eye" transform="translate(200 34)">
-          <circle r="32" fill="url(#g-chrome)" stroke="#333" stroke-width="1"/>
-          <circle r="27" fill="#07130c"/>
-          <g class="eye-light">
-            <circle r="25" fill="url(#g-eye)"/>
-            <path id="eye-shadow" fill="#06331c"/>
-          </g>
-          <circle r="8.5" fill="#15110d" stroke="#000"/>
-          <path d="M-17-12A21 21 0 0 1-4-20" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
-        </g>
       </svg>
       <p id="deck-empty" class="deck-label deck-empty">Pick a tape from the library</p>
       <p class="deck-label deck-loading"><span id="deck-loading" role="status"></span> <span id="deck-progress" aria-hidden="true"></span></p>
+      <div class="beam" aria-hidden="true"></div>
+      <div id="lyrics" class="lyrics" role="group" aria-label="Lyrics" hidden>
+        <div id="song-card" class="song-card" hidden>
+          <h2 id="song-title">About this song</h2>
+          <dl id="song-facts"></dl>
+        </div>
+        <ol id="lyrics-lines" role="list"></ol>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <aside id="install" class="install" hidden aria-label="Add The Reels to your Home Screen">
+        <img src="icons/apple-touch-icon.png" width="48" height="48" alt="">
+        <div>
+          <strong>Add The Reels to your Home Screen</strong>
+          <p id="install-how">Tap Share
+            <svg viewBox="0 0 20 24" width="14" height="17" aria-hidden="true"><path d="M10 15V2M5.5 6 10 1.5 14.5 6M6 9H2.5v13h15V9H14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            (it may be under &bull;&bull;&bull;), then <b>Add to Home Screen</b>.</p>
+          <p id="install-safari" hidden>Open this page in Safari first, then use Share and <b>Add to Home Screen</b>.</p>
+        </div>
+        <button id="install-close" type="button" aria-label="Close">&times;</button>
+      </aside>
     </div>
 
     <!-- ===== Controls ===== -->
     <div class="controls">
       <div class="readout">
-        <div class="counter" aria-label="Tape counter">
-          <span class="drum" id="c0">0</span><span class="drum" id="c1">0</span><span class="sep">:</span><span class="drum" id="c2">0</span><span class="drum" id="c3">0</span>
-        </div>
         <div class="now-playing">
           <div id="np-tape" class="np-tape">&mdash;</div>
           <div id="np-track" class="np-track">Select a tape</div>
         </div>
-        <div class="volume">
-          <input id="volume" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume">
+        <!-- magic eye: the shadow closes as the sound gets louder (js/app.js) -->
+        <div class="eye-mount">
+          <svg viewBox="-34 -34 68 68" aria-hidden="true">
+            <circle class="eye-glow" r="52" fill="url(#g-glow)"/>
+            <g id="eye" class="eye">
+            <circle r="32" fill="url(#g-chrome)" stroke="#333" stroke-width="1"/>
+            <circle r="27" fill="#07130c"/>
+            <g class="eye-light">
+              <circle r="25" fill="url(#g-eye)"/>
+              <path id="eye-shadow" fill="#06331c"/>
+            </g>
+            <circle r="8.5" fill="#15110d" stroke="#000"/>
+            <path d="M-17-12A21 21 0 0 1-4-20" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+          </svg>
+          <button id="btn-lyrics" class="lyrics-toggle" type="button" aria-controls="lyrics" hidden>Hide lyrics</button>
         </div>
-        <button id="btn-lyrics" class="lyrics-toggle" type="button" aria-controls="lyrics" hidden>Hide lyrics</button>
+        <div class="dials">
+          <div class="volume">
+            <input id="volume" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume">
+          </div>
+          <div class="counter" aria-label="Tape counter">
+            <span class="drum" id="c0">0</span><span class="drum" id="c1">0</span><span class="sep">:</span><span class="drum" id="c2">0</span><span class="drum" id="c3">0</span>
+          </div>
+        </div>
       </div>
       <nav class="keys" aria-label="Transport">
         <button class="key" id="btn-rew"   aria-label="Previous song"><span>&#9664;&#9664;</span><small>Rew</small></button>

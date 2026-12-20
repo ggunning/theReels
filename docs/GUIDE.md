@@ -165,10 +165,12 @@ name:
 04 - Danny Boy.lrc      for other music players, not used here
 ```
 
-While the song plays, the magic eye between the reels projects its lyrics onto the
-song's picture. They open with the title, when and by whom the song was written, its
-famous version and who sings it here. **Hide lyrics**, or a tap on the eye, shows the
-picture with those facts instead. The choice is remembered on that device.
+The songs of the tape are listed at the top, next to the current song's picture.
+While a song plays, the magic eye above **Stop** projects its lyrics over the turning
+reels. They open with the title, when and by whom the song was written, its famous
+version and who sings it here. A song without lyrics shows just that, for its first
+12 seconds. **Hide lyrics**, or a tap on the eye, switches the projection off. The
+choice is remembered on that device.
 
 - The line being sung is highlighted. Single words are only highlighted in lines
   marked `"sure": "good"` whose words match the text of the line.
@@ -241,14 +243,14 @@ can open it on your phone over the same Wi-Fi.
   previous or next song, **Eject** puts the tape back on the shelf.
 - The soft glow on the left reel is the tape the current song will still use up, and
   on the right reel what it has used. Its width follows the song's length.
-- **Tapes**, **Songs** and **Playing** at the top change what's shown above the reels.
-  The music plays on. Tap a song in the list to jump to it.
+- **Tapes** and **Songs** at the top switch between the library and the loaded tape's
+  songs. The music plays on. Tap a song in the list to play it.
 
 ## Project layout
 
 ```
 index.html               the deck
-css/style.css            1950s styling (walnut, cream keys, chrome)
+css/style.css            the look: metal faceplate, bakelite keys, projection
 js/config.js             repo name, audio source
 js/app.js                player, reels animation, magic eye, inventory loading
 js/lyrics.js             song facts, and the projected lyrics

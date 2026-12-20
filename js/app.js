@@ -48,8 +48,7 @@
   };
 
   // =====================================================================
-  // Views: the space above the reels shows the tapes, a tape's songs, or
-  // what's playing
+  // The top of the machine shows the tapes or the loaded tape's songs
   // =====================================================================
 
   function setView(name) {
@@ -370,15 +369,13 @@
     const list = $('rc-tracks');
     $('rc-title').textContent = tape.title;
     $('rc-about').textContent = [tape.artist, tape.year].filter(Boolean).join(' · ');
-    $('rc-art').replaceChildren(...art.forTape(tape).map(src => el('img', { src, alt: '' })));
     list.replaceChildren();
     if (!tape.tracks.length) {
       list.append(el('li', { class: 'blank' }, 'Nothing recorded on this tape yet.'));
     }
     tape.tracks.forEach((t, i) => {
       list.append(el('li', { 'data-i': i },
-        el('button', { onclick: () => { setView('playing'); setTrack(i, true); } },
-          el('img', { src: art.forTrack(tape, t)[0], alt: '', loading: 'lazy' }),
+        el('button', { onclick: () => setTrack(i, true) },
           el('span', { class: 'name' }, `${i + 1}. ${t.title}`),
           el('span', { class: 'dur' }, ''))));
     });
@@ -386,7 +383,7 @@
     highlightTrack();
   }
 
-  // ---------- Pictures behind the song ----------
+  // ---------- Pictures of the song ----------
   const PICTURE_MS = 12000;
   let pictures = [], picture = 0, pictureTimer = null;
 
@@ -427,8 +424,15 @@
   window.addEventListener('online', keepTape); // pick up what was missed
 
   function highlightTrack() {
-    document.querySelectorAll('#rc-tracks li').forEach(li =>
-      li.classList.toggle('current', Number(li.dataset.i) === state.index));
+    const list = $('rc-tracks');
+    for (const li of list.children) {
+      const current = Number(li.dataset.i) === state.index;
+      li.classList.toggle('current', current);
+      if (!current) continue;
+      // keep it in sight, with the song before it above
+      const top = li.offsetTop - li.offsetHeight;
+      if (li.offsetTop < list.scrollTop || li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top;
+    }
   }
 
   // =====================================================================
@@ -438,6 +442,7 @@
   function setMode(mode) {
     state.mode = mode;
     cabinet.classList.toggle('playing', mode === 'play');
+    cabinet.classList.toggle('live', mode !== 'stop'); // the eye projects
     $('btn-play').classList.toggle('down', mode === 'play');
     if ('mediaSession' in navigator) {
       navigator.mediaSession.playbackState = mode === 'play' ? 'playing' : (mode === 'stop' ? 'none' : 'paused');
@@ -549,10 +554,7 @@
     setMode('stop');
   });
 
-  $('btn-play').addEventListener('click', () => {
-    if (state.mode !== 'play' && state.tape?.tracks.length) setView('playing');
-    togglePlay();
-  });
+  $('btn-play').addEventListener('click', togglePlay);
   $('btn-stop').addEventListener('click', stop);
   $('btn-ff').addEventListener('click', () => changeSong(1));
   $('btn-rew').addEventListener('click', () => changeSong(-1));
@@ -663,6 +665,7 @@
     hub.append(svg('circle', { class: 'hub-hole', r: 5.5 }));
 
     spin.append(pack, song, sheen, flange, rim, hub);
+    group.append(svg('circle', { class: 'shade', cx: 2, cy: 7, r: R_FLANGE + 8 }));
     group.append(spin);
     return { spin, pack, song, sheen, cx, cy, turn, angle: Math.random() * 360 };
   }
