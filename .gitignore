@@ -29,3 +29,12 @@ log-service/data/
 # made by the build
 /codes/
 /tapes/inventory.json
+
+# Albums exported on 22 December 2026: kept on this computer only, not on GitHub or the site
+/tapes/tape-08-additional/
+/tapes/tape-09-kay-gunning-and-the-shadows/
+/tapes/tape-10-mr-watson/
+/tapes/tape-11-red-base/
+/tapes/tape-12-bobby-watson/
+/tapes/tape-13-noel-ave-maria/
+/tapes/tape-14-gray-and-white-basf-tape/

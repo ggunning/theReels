@@ -20,7 +20,8 @@
 //
 // The "code" in tape.json is what listeners need to get the tape. There is no
 // list of codes on the site. codes/by-folder/ gives devices that had a tape
-// before codes existed the code for it.
+// before codes existed the code for it. tapes/groups.json gives codes that open
+// several albums at once: { "<code>": ["<code>", ...] }, or "all" for every album.
 
 import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile, stat } from 'node:fs/promises';
 import { execSync } from 'node:child_process';
@@ -34,6 +35,7 @@ const DIST = process.argv.includes('--dist');
 const OUT = DIST ? path.join(ROOT, 'dist') : ROOT;
 const SITE_FILES = ['index.html', 'icon.svg', 'icons', 'manifest.webmanifest', 'sw.js', 'css', 'js'];
 const CODES_DIR = path.join(OUT, 'codes');
+const GROUPS_FILE = path.join(TAPES_DIR, 'groups.json');
 
 const AUDIO_EXT = new Set(['.mp3', '.m4a', '.aac', '.ogg', '.oga', '.opus', '.webm', '.flac', '.wav']);
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.svg']);
@@ -173,7 +175,8 @@ async function exportedSongs(dir, sub, list, meta, problems) {
   for (const t of [...list.tracks].sort((a, b) => a.number - b.number)) {
     const file = inside(t.audio);
     const size = (await stat(path.join(dir, file)).catch(() => null))?.size;
-    if (size === undefined && (meta.leaveOut || []).includes(t.title)) continue; // not in the public repo
+    const published = meta.publishAll === true || t.rights === 'free' || (meta.freeSongs || []).includes(t.title);
+    if (size === undefined && ((meta.leaveOut || []).includes(t.title) || !published)) continue; // not in the public repo
     if (size === undefined) { problems.errors.push(`${path.basename(dir)}/${file} is listed in tracks.json but missing.`); continue; }
     if (t.bytes && size !== t.bytes) problems.warnings.push(`${path.basename(dir)}/${file} is ${size} bytes, tracks.json says ${t.bytes} - copy the folder again.`);
     let info = t.details ? inside(t.details) : null;
@@ -308,14 +311,16 @@ async function buildTape(folder, info, problems) {
     githubUrl: `https://github.com/${info.repo}/tree/${info.branch}/tapes/${encodeURIComponent(folder)}`,
     tracks,
   };
-  return { code: meta.code, tape };
+  // an album that only has songs that can't be published isn't put online at all
+  return { code: meta.code, tape, held: DIST && !tracks.length && (list?.tracks?.length || songs.length) > 0 };
 }
 
 async function writeCodes(albums, problems) {
   await rm(CODES_DIR, { recursive: true, force: true }); // drop removed albums and old codes
   const taken = new Map();
-  for (const { code, tape } of albums) {
-    if (!code) problems.warnings.push(`${tape.folder}/tape.json has no "code", so nobody can open this tape.`);
+  for (const { code, tape, held } of albums) {
+    if (held) problems.heldBack.push(`${tape.folder}: the whole album, as none of its songs can be published`);
+    else if (!code) problems.warnings.push(`${tape.folder}/tape.json has no "code", so nobody can open this tape.`);
     else if (!/^[a-z0-9]+$/.test(code)) problems.errors.push(`${tape.folder}/tape.json: the code "${code}" may only have lowercase letters and numbers.`);
     else if (taken.has(code)) problems.errors.push(`${tape.folder} has the same code as ${taken.get(code)}: "${code}".`);
     else {
@@ -324,6 +329,20 @@ async function writeCodes(albums, problems) {
       await writeInto(`codes/by-folder/${tape.id}.json`, { code });
     }
   }
+  const groups = (await readJson(GROUPS_FILE)) || {};
+  for (const [code, list] of Object.entries(groups)) {
+    const codes = list === 'all' ? [...taken.keys()] : list;
+    if (!/^[a-z0-9]+$/.test(code)) problems.errors.push(`tapes/groups.json: the code "${code}" may only have lowercase letters and numbers.`);
+    else if (taken.has(code)) problems.errors.push(`tapes/groups.json: "${code}" is already the code of ${taken.get(code)}.`);
+    else if (!Array.isArray(codes)) problems.errors.push(`tapes/groups.json: "${code}" needs a list of album codes, or "all".`);
+    else {
+      const missing = codes.filter(c => !taken.has(c));
+      if (missing.length) problems.warnings.push(`tapes/groups.json: "${code}" names codes no album has: ${missing.join(', ')}.`);
+      await writeInto(`codes/${code}.json`, { codes: codes.filter(c => taken.has(c)) });
+      console.log(`  group "${code}": ${codes.filter(c => taken.has(c)).length} albums`);
+    }
+  }
+  return Object.keys(groups);
 }
 
 async function main() {
@@ -345,8 +364,9 @@ async function main() {
   for (const folder of folders) albums.push(await buildTape(folder, info, problems));
 
   await writeInto('tapes/inventory.json', { generated: new Date().toISOString(), app: await siteFingerprint() });
-  await writeCodes(albums, problems);
+  const groups = await writeCodes(albums, problems);
 
+  for (const code of groups) console.log(`  every album in the group: ${info.pagesUrl}?code=${code}`);
   for (const { code, tape } of albums) {
     console.log(`  "${tape.title}", ${tape.tracks.length} song(s)`);
     if (code) console.log(`      ${info.pagesUrl}?code=${code}`);

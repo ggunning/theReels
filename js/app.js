@@ -101,21 +101,35 @@
     return res.json();
   }
 
-  // Gets the albums with these codes. An album only counts as gone if the site
+  // A code opens one album, or a group of them ({ codes: [...] }). Resolves to
+  // [{ code, tape }], with tape null for an album the site doesn't have and
+  // undefined for one that couldn't be reached.
+  async function openCode(code) {
+    const found = await getJson(albumUrl(code)).catch(() => undefined);
+    if (!Array.isArray(found?.codes)) return [{ code, tape: found }];
+    return Promise.all(found.codes.map(async c => ({ code: c, tape: await getJson(albumUrl(c)).catch(() => undefined) })));
+  }
+
+  // Gets the albums of these codes. An album only counts as gone if the site
   // itself is there; otherwise "complete" is false and nothing may be deleted.
   async function fetchLibrary(codes, known = []) {
     const [site, ...found] = await Promise.all([
       getJson(CFG.inventoryUrl || 'tapes/inventory.json').catch(() => null),
-      ...codes.map(code => getJson(albumUrl(code)).catch(() => undefined)),
+      ...codes.map(openCode),
     ]);
     const albums = [], gone = [];
     let complete = !!site;
+    const add = album => { if (!albums.some(a => a.tape.id === album.tape.id)) albums.push(album); };
     codes.forEach((code, i) => {
-      if (found[i]) { albums.push({ code, tape: found[i] }); return; }
-      if (found[i] === null && site) { gone.push(code); return; }
-      complete = false;
-      const old = known.find(a => a.code === code);
-      if (old) albums.push(old);
+      if (found[i].length === 1 && found[i][0].code === code && found[i][0].tape === null && site) { gone.push(code); return; }
+      for (const a of found[i]) {
+        if (a.tape) add(a);
+        else if (a.tape === undefined || !site) {
+          complete = false;
+          const old = known.find(k => k.code === a.code);
+          if (old) add(old);
+        }
+      }
     });
     return { app: site?.app, albums, gone, complete };
   }
@@ -146,13 +160,14 @@
     go.disabled = true;
     error.textContent = '';
     try {
-      const tape = await getJson(albumUrl(code));
-      if (!tape) {
+      const found = await openCode(code);
+      if (found[0]?.tape === null && found[0].code === code) {
         error.textContent = 'No album has that code. Check the spelling and try again.';
         addCode.select();
         return;
       }
-      if (addBox.open) addAlbum(code, tape); // not if it was cancelled meanwhile
+      if (found.some(a => a.tape === undefined)) throw new Error('unreachable');
+      if (addBox.open) addAlbum(code, found.filter(a => a.tape)); // not if it was cancelled meanwhile
     } catch {
       error.textContent = "Can't reach the library. Check your connection and try again.";
     } finally {
@@ -160,20 +175,20 @@
     }
   });
 
-  function addAlbum(code, tape) {
-    if (!library.albums.some(a => a.code === code)) {
-      library.albums.push({ code, tape });
-      saveCodes([...savedCodes() || [], code]);
-      downloads?.saveExtra(albumUrl(code));
-    }
+  function addAlbum(code, albums) {
+    const fresh = albums.filter(a => !library.albums.some(k => k.tape.id === a.tape.id));
+    library.albums.push(...fresh);
+    const codes = savedCodes() || [];
+    if (!codes.includes(code)) saveCodes([...codes, code]);
+    for (const c of [code, ...albums.map(a => a.code)]) downloads?.saveExtra(albumUrl(c));
     showLibrary();
     addBox.close();
     setView('tapes');
     status('');
-    const box = document.querySelector(`.tape-box[data-id="${CSS.escape(tape.id)}"]`);
-    box.scrollIntoView({ inline: 'center', block: 'nearest' });
-    box.classList.add('new');
-    box.focus({ preventScroll: true });
+    const boxes = (fresh.length ? fresh : albums).map(a => document.querySelector(`.tape-box[data-id="${CSS.escape(a.tape.id)}"]`)).filter(Boolean);
+    boxes[0]?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    boxes.forEach(b => b.classList.add('new'));
+    boxes[0]?.focus({ preventScroll: true });
   }
 
   const trackUrl = t => (CFG.audioSource === 'raw' && t.rawUrl ? t.rawUrl : t.url);
@@ -925,7 +940,7 @@
     const tapes = library.albums.map(a => a.tape);
     const tracks = tapes.flatMap(t => t.tracks);
     const extras = [...tapes, ...tracks].flatMap(x => [x.infoUrl, ...(x.art || [])]).filter(Boolean);
-    extras.push(...library.albums.map(a => albumUrl(a.code)));
+    extras.push(...[...library.albums.map(a => a.code), ...savedCodes() || []].map(albumUrl));
     const changed = await downloads.prune(tracks, extras);
     if (changed.length) downloads.keepAll(changed, { signal: new AbortController().signal });
   }
@@ -991,7 +1006,7 @@
     library = { albums: found.albums, app: found.app };
     if (found.app) checkedAt = Date.now();
     if (sure) saveCodes(codes.filter(c => !found.gone.includes(c)));
-    found.albums.forEach(a => downloads?.saveExtra(albumUrl(a.code)));
+    [...found.albums.map(a => a.code), ...codes].forEach(c => downloads?.saveExtra(albumUrl(c)));
     showLibrary();
 
     const tape = state.tapes.find(t => t.id === params.get('tape'));

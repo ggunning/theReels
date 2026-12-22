@@ -19,6 +19,7 @@ Add these to the site's address, `https://ggunning.github.io/theReels/`:
 | nothing | the albums this device already has, or just the **+** |
 | `?code=<code>` | the same, and adds the album with that code |
 | `?code=<code>,<code>` | adds several albums |
+| `?code=<group code>` | adds every album of a group, see below |
 
 See [album codes](#album-codes). `npm run inventory` prints the link of every album.
 
@@ -116,7 +117,8 @@ and lists them. To publish those recordings too, put `"publishAll": true` in
 `unknown` is free, add its title, as in `"freeSongs": ["The Cobbler"]`, and its lyrics are
 published too. `"leaveOut": ["..."]` keeps a recording off the public site altogether.
 `"holdLyrics": ["..."]` keeps the lyrics of a song off the public site
-whatever its mark says; the recording is still published. To keep the words out of a
+whatever its mark says; the recording is still published. Recordings that aren't published should stay out of a public repo too: list their
+files in `.gitignore`, as is done for the albums from `tape-08` on. To keep the words out of a
 public repo as well, list the song's `.json` and `.lrc` in `.gitignore` and put a copy of
 the `.json` with `"lyrics": null` in the tape's `facts` folder.
 
@@ -212,6 +214,14 @@ in lowercase letters and numbers. Every album needs its own:
 - An iPhone's Home Screen app doesn't share anything with Safari. So on iPhones the codes
   stay in the address, and the icon opens with the same albums.
 - An album without a code can't be opened by anyone. The inventory script warns about it.
+- `tapes/groups.json` gives codes that open several albums at once. `"all"` opens every
+  album, including ones added later; a list of album codes opens just those:
+
+  ```json
+  { "hereitalls": "all", "family": ["tomandannie", "ballads"] }
+  ```
+
+- Albums of which no song can be published aren't put online, nor in `"all"`.
 
 Codes are **not a lock**. The site has no list of them, but this repo is public, and the
 codes and songs can be found in it.
